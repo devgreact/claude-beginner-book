@@ -38,6 +38,32 @@ div.sourceCode {
   background: #f8fafc;
 }
 
+/* 긴 프롬프트는 가로 스크롤 대신 줄바꿈 */
+div.sourceCode pre,
+div.sourceCode pre code,
+pre.text,
+pre code {
+  white-space: pre-wrap !important;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+}
+div.sourceCode pre code > span {
+  display: inline;
+}
+
+/* 복사 버튼: 마우스를 올리지 않아도 항상 보이게 */
+.code-copy-outer-scaffold {
+  position: relative;
+}
+.code-copy-outer-scaffold pre {
+  padding-right: 2.8rem; /* 버튼과 글자가 겹치지 않게 */
+}
+.code-copy-button {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 /* ===== 표 ===== */
 table {
   font-size: 15px;
