@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>01차시. AI와 Claude 이해하기 – Claude 현장 실무 활용 - 초급</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../lessons/02.html" rel="next">
+<link href="../index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-607610f82d17126f76126d186b8e9991.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="도구 모음">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/01.html"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="웹사이트">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Claude 현장 실무 활용 - 초급</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="검색"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">시작하며</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">1부. 시작하기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">2부. 프롬프트 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 예시를 주는 질문</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 파일 업로드 기초</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12차시. 문서 요약과 비교</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13차시. 이미지와 표 읽기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/14.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">14차시. 엑셀, CSV 데이터 다루기 기초</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">15차시. 실습: 회의록과 보고서 정리</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/16.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16차시. 웹 검색과 출처 확인</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/17.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">17차시. 리서치 질문 설계</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/18.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">18차시. 비교표와 정리표 만들기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/19.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">19차시. 사실 확인 습관</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/20.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">20차시. 실습: 조사 브리핑 만들기</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/21.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21차시. 아티팩트 이해하기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/22.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">22차시. 문서 만들기 (Docs)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/23.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">23차시. 발표자료 만들기 (Slides)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/24.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">24차시. 표와 간단한 대시보드</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/25.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">25차시. 실습: 제안서 패키지 만들기</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/26.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26차시. 지침(Instructions)과 응답 스타일</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/27.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">27차시. 메모리 관리</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/28.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">28차시. 프로젝트 만들기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/29.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">29차시. 프로젝트 지식과 지침 설계</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/30.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">30차시. 실습: 내 업무 프로젝트 세팅</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/31.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">31차시. 커넥터로 앱 연결하기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/32.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">32차시. 스킬 사용하기</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/33.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">33차시. 작업 맡기기와 예약 작업</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/34.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">34차시. 보안, 개인정보, 회사 규정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/35.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">35차시. 실습: 반복 업무 자동화 시나리오</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/36.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">36차시. 현장 실무 1: 사무와 행정</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/37.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">37차시. 현장 실무 2: 마케팅과 콘텐츠</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/38.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">38차시. 현장 실무 3: 교육과 강의 준비</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/39.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">39차시. 현장 실무 4: 나만의 활용 설계</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/40.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">40차시. 최종 발표와 다음 단계</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">목차</h2>
+   
+  <ul>
+  <li><a href="#이론-쉽게-이해하기" id="toc-이론-쉽게-이해하기" class="nav-link active" data-scroll-target="#이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</a>
+  <ul class="collapse">
+  <li><a href="#비유로-이해하기" id="toc-비유로-이해하기" class="nav-link" data-scroll-target="#비유로-이해하기">비유로 이해하기</a></li>
+  <li><a href="#그림으로-보기" id="toc-그림으로-보기" class="nav-link" data-scroll-target="#그림으로-보기">그림으로 보기</a></li>
+  <li><a href="#현장에서-왜-필요한가" id="toc-현장에서-왜-필요한가" class="nav-link" data-scroll-target="#현장에서-왜-필요한가">현장에서 왜 필요한가</a></li>
+  <li><a href="#ai가-잘하는-일-사람이-꼭-확인할-일" id="toc-ai가-잘하는-일-사람이-꼭-확인할-일" class="nav-link" data-scroll-target="#ai가-잘하는-일-사람이-꼭-확인할-일">AI가 잘하는 일 / 사람이 꼭 확인할 일</a></li>
+  <li><a href="#여러-생성형-ai-비교하기" id="toc-여러-생성형-ai-비교하기" class="nav-link" data-scroll-target="#여러-생성형-ai-비교하기">여러 생성형 AI 비교하기</a></li>
+  <li><a href="#왜-이-과정은-claude로-하나요" id="toc-왜-이-과정은-claude로-하나요" class="nav-link" data-scroll-target="#왜-이-과정은-claude로-하나요">왜 이 과정은 Claude로 하나요?</a></li>
+  <li><a href="#용어-풀이" id="toc-용어-풀이" class="nav-link" data-scroll-target="#용어-풀이">용어 풀이</a></li>
+  <li><a href="#이해-확인-퀴즈" id="toc-이해-확인-퀴즈" class="nav-link" data-scroll-target="#이해-확인-퀴즈">이해 확인 퀴즈</a></li>
+  </ul></li>
+  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
+  <ul class="collapse">
+  <li><a href="#단계.-같은-질문-3번-하기" id="toc-단계.-같은-질문-3번-하기" class="nav-link" data-scroll-target="#단계.-같은-질문-3번-하기">1단계. 같은 질문 3번 하기</a></li>
+  <li><a href="#단계.-모르는-것-물어보기" id="toc-단계.-모르는-것-물어보기" class="nav-link" data-scroll-target="#단계.-모르는-것-물어보기">2단계. 모르는 것 물어보기</a></li>
+  <li><a href="#단계.-정보를-주고-다시-묻기" id="toc-단계.-정보를-주고-다시-묻기" class="nav-link" data-scroll-target="#단계.-정보를-주고-다시-묻기">3단계. 정보를 주고 다시 묻기</a></li>
+  <li><a href="#단계.-잘하는-일-확인하기" id="toc-단계.-잘하는-일-확인하기" class="nav-link" data-scroll-target="#단계.-잘하는-일-확인하기">4단계. 잘하는 일 확인하기</a></li>
+  </ul></li>
+  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
+  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">5. 정리</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/01.html"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>학습목표
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>생성형 AI가 글을 만드는 원리</li>
+<li>AI가 잘하는 일과 사람이 확인할 일</li>
+<li>여러 AI 서비스 비교</li>
+</ul>
+</div>
+</div>
+<section id="이론-쉽게-이해하기" class="level2">
+<h2 class="anchored" data-anchor-id="이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>한 문장으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>생성형 AI는 <strong>지금까지 쓴 글 다음에 올 말을 가장 그럴듯하게 이어 쓰는 프로그램</strong>입니다.</p>
+</div>
+</div>
+<section id="비유로-이해하기" class="level3">
+<h3 class="anchored" data-anchor-id="비유로-이해하기">비유로 이해하기</h3>
+<p><strong>책을 엄청나게 많이 읽은 신입 직원</strong>을 떠올려 보세요.</p>
+<ul>
+<li>공문, 보고서, 법령 해설, 소설까지 수많은 글을 읽어서 <strong>글을 쓰는 감각</strong>이 아주 좋습니다.</li>
+<li>그래서 “민원 답변 써 줘” 하면 그럴듯한 답변을 금방 씁니다.</li>
+<li>하지만 <strong>우리 기관 사정은 모릅니다.</strong> 알려 주지 않으면 짐작으로 채웁니다.</li>
+<li>그리고 <strong>모르는 것도 아는 것처럼 자신 있게 말할 때가 있습니다.</strong> 그래서 결과는 꼭 확인해야 합니다.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">주의</span>이 비유가 틀리는 지점
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>신입 직원은 어제 일을 기억하지만, AI는 기본적으로 <strong>지금 이 대화 안의 내용만</strong> 봅니다. 대화를 넘어 기억하는 기능(메모리)은 27차시에서 다룹니다.</p>
+</div>
+</div>
+</section>
+<section id="그림으로-보기" class="level3">
+<h3 class="anchored" data-anchor-id="그림으로-보기">그림으로 보기</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["내가 쓴 질문&lt;br&gt;(프롬프트)"] --&gt; B["글자를 조각으로 나눔&lt;br&gt;(토큰)"]
+    B --&gt; C["지금까지 대화 전체를 봄&lt;br&gt;(컨텍스트)"]
+    C --&gt; D["다음 조각을 확률로 고름&lt;br&gt;한 조각씩 반복"]
+    D --&gt; E["답변"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>세 가지 말만 기억하면 됩니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>말</th>
+<th>쉬운 뜻</th>
+<th>업무에서 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>토큰</strong></td>
+<td>AI가 글을 읽는 조각 단위. 단어보다 조금 작음</td>
+<td>사용량 한도는 이 조각 수로 셉니다</td>
+</tr>
+<tr class="even">
+<td><strong>컨텍스트</strong></td>
+<td>AI가 <strong>한 번에 볼 수 있는 대화 범위</strong></td>
+<td>아주 길지만 끝이 있습니다. 대화가 너무 길면 앞부분을 놓칠 수 있습니다</td>
+</tr>
+<tr class="odd">
+<td><strong>확률적 생성</strong></td>
+<td>다음 말을 <strong>주사위처럼 확률로</strong> 고름</td>
+<td>같은 질문에도 답이 매번 조금씩 다릅니다</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="현장에서-왜-필요한가" class="level3">
+<h3 class="anchored" data-anchor-id="현장에서-왜-필요한가">현장에서 왜 필요한가</h3>
+<p>민원 답변을 맡겼는데 <strong>있지도 않은 조례 조항</strong>을 인용했다고 해 봅시다. AI가 “다음에 올 그럴듯한 말”을 고르는 프로그램이라는 걸 알면, 이게 고장이 아니라 <strong>원래 그런 특성</strong>이라는 걸 압니다. 그래서 <strong>규정 원문을 같이 주고, 결과의 근거를 확인하는 습관</strong>이 생깁니다. 이 과정의 모든 예제는 이 습관 위에서 진행합니다.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>꼭 기억할 3가지
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>AI는 <strong>그럴듯한 글을 이어 쓰는 프로그램</strong>이다. 사실 여부를 스스로 보장하지 않는다.</li>
+<li><strong>알려 준 만큼만 안다.</strong> 우리 기관 자료와 조건을 대화에 넣어 줘야 한다.</li>
+<li>답은 <strong>매번 조금씩 다르다.</strong> 마음에 안 들면 다시 시키거나 조건을 더 준다.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="ai가-잘하는-일-사람이-꼭-확인할-일" class="level3">
+<h3 class="anchored" data-anchor-id="ai가-잘하는-일-사람이-꼭-확인할-일">AI가 잘하는 일 / 사람이 꼭 확인할 일</h3>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>✅ AI가 잘하는 일
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>초안 쓰기 (메일, 보고서, 안내문)</li>
+<li>긴 문서 요약, 필요한 부분 찾기</li>
+<li>말투 바꾸기, 쉬운 말로 고치기</li>
+<li>표로 정리, 목록 뽑기</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>⚠️ 사람이 꼭 확인할 일
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>법령·규정 조항, 숫자, 날짜, 사람 이름</li>
+<li>최종 판단과 결재</li>
+<li>개인정보·기밀 자료를 넣어도 되는지</li>
+<li>최신 정보 (검색을 켰는지, 출처가 있는지)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="여러-생성형-ai-비교하기" class="level3">
+<h3 class="anchored" data-anchor-id="여러-생성형-ai-비교하기">여러 생성형 AI 비교하기</h3>
+<p>생성형 AI 서비스는 여러 개입니다. 이 과정은 Claude로 실습하지만, 오늘 배운 원리는 <strong>어느 서비스에나 똑같이</strong> 통합니다. 탭을 눌러 서비스별로 보세요.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">ChatGPT</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Claude</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Gemini</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Copilot</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<ul>
+<li><strong>만든 곳:</strong> OpenAI</li>
+<li><strong>함께 쓰는 계정·서비스:</strong> 별도 앱·웹사이트</li>
+<li><strong>장점:</strong> 쓰는 사람이 많아 사용법 자료를 찾기 쉬움</li>
+<li><strong>단점:</strong> 기능과 요금제가 자주 바뀜. 예전 자료와 화면이 다를 수 있음</li>
+<li><strong>추천 업무 (A군청 예시):</strong> 행사 홍보 문구, 프로그램 이름 아이디어 여러 개 받아 보기</li>
+</ul>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<ul>
+<li><strong>만든 곳:</strong> Anthropic</li>
+<li><strong>함께 쓰는 계정·서비스:</strong> 별도 앱·웹사이트 (이 과정에서 사용)</li>
+<li><strong>장점:</strong> 글 다듬기, 긴 문서 정리에 쓰기 좋다는 평이 많음</li>
+<li><strong>단점:</strong> 메일·문서 같은 다른 업무 도구와 이으려면 내 계정으로 따로 연결(인증)해야 함</li>
+<li><strong>추천 업무 (A군청 예시):</strong> 긴 지침·공고 요약, 민원 답변 문장 다듬기</li>
+</ul>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<ul>
+<li><strong>만든 곳:</strong> Google</li>
+<li><strong>함께 쓰는 계정·서비스:</strong> 구글 계정, Gmail·구글 문서</li>
+<li><strong>장점:</strong> 구글 계정 하나로 메일·문서와 함께 쓰기 편함</li>
+<li><strong>단점:</strong> 구글 서비스를 안 쓰는 기관에서는 이 장점이 작음</li>
+<li><strong>추천 업무 (A군청 예시):</strong> 구글 설문지로 받은 교육 만족도 결과 정리</li>
+</ul>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<ul>
+<li><strong>만든 곳:</strong> Microsoft</li>
+<li><strong>함께 쓰는 계정·서비스:</strong> MS 계정, 윈도·오피스</li>
+<li><strong>장점:</strong> 윈도·워드·엑셀을 쓰는 사람에게 익숙함</li>
+<li><strong>단점:</strong> 오피스 안에서 쓰는 기능은 기관 라이선스에 따라 다름</li>
+<li><strong>추천 업무 (A군청 예시):</strong> 워드 보고서 초안, 엑셀 수강생 명단 정리 (라이선스 있을 때)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+노트
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>장단점은 업무에 맞는지 보는 <strong>경향</strong>이지 성능 순위가 아닙니다. 추천 업무도 <strong>예시</strong>입니다. 초안, 요약, 말투 바꾸기 같은 기본 작업은 네 서비스 모두 할 수 있습니다. (2026년 12월 기준)</p>
+</div>
+</div>
+<section id="업무별로-비교하기" class="level4">
+<h4 class="anchored" data-anchor-id="업무별로-비교하기">업무별로 비교하기</h4>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">블로그·SNS 글</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">보고서</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">기획서</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">엑셀</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-5" role="tab" aria-controls="tabset-2-5" aria-selected="false" href="">코딩</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-6" role="tab" aria-controls="tabset-2-6" aria-selected="false" href="">업무 자동화</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>이렇게 쓰면 좋아요</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT</td>
+<td>홍보 문구·해시태그를 여러 안 받아 보기</td>
+</tr>
+<tr class="even">
+<td>Claude</td>
+<td>긴 행사 안내를 블로그 글로 풀어 쓰기, 기관 말투에 맞추기</td>
+</tr>
+<tr class="odd">
+<td>Gemini</td>
+<td>구글 문서에서 초안 쓰기</td>
+</tr>
+<tr class="even">
+<td>Copilot</td>
+<td>윈도에서 바로 짧은 게시글 초안 쓰기</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 확인:</strong> 날짜·장소·연락처, 사진 속 개인정보</p>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>이렇게 쓰면 좋아요</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT</td>
+<td>목차와 구성안 잡기</td>
+</tr>
+<tr class="even">
+<td>Claude</td>
+<td>지침·자료를 함께 넣고 근거가 있는 초안 쓰기</td>
+</tr>
+<tr class="odd">
+<td>Gemini</td>
+<td>구글 문서로 함께 고치며 요약하기</td>
+</tr>
+<tr class="even">
+<td>Copilot</td>
+<td>워드에서 초안 쓰기 (라이선스 있을 때)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 확인:</strong> 숫자, 법령·규정 원문. 한글(HWP) 서식은 직접 옮김</p>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>이렇게 쓰면 좋아요</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT</td>
+<td>아이디어를 넓게 여러 개 받기</td>
+</tr>
+<tr class="even">
+<td>Claude</td>
+<td>예산·대상·기간 조건을 주고 짜임새 있는 기획안 받기</td>
+</tr>
+<tr class="odd">
+<td>Gemini</td>
+<td>구글 드라이브의 지난 자료와 함께 쓰기</td>
+</tr>
+<tr class="even">
+<td>Copilot</td>
+<td>파워포인트 발표 자료 초안 (라이선스 있을 때)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 확인:</strong> 예산과 일정은 사람이 확정</p>
+</div>
+<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>이렇게 쓰면 좋아요</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT</td>
+<td>파일을 올려 정리, 함수 물어보기</td>
+</tr>
+<tr class="even">
+<td>Claude</td>
+<td>파일을 올려 정리. 엑셀 파일은 ’코드 실행 및 파일 생성’을 켜야 함</td>
+</tr>
+<tr class="odd">
+<td>Gemini</td>
+<td>구글 시트를 쓰는 기관에서 정리</td>
+</tr>
+<tr class="even">
+<td>Copilot</td>
+<td>엑셀 안에서 정리 (라이선스 있을 때)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 확인:</strong> 합계 직접 검산. 개인정보가 든 명단은 올리지 않기</p>
+</div>
+<div id="tabset-2-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-5-tab">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>이렇게 쓰면 좋아요</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ChatGPT</td>
+<td>코드 질문하고 설명 받기</td>
+</tr>
+<tr class="even">
+<td>Claude</td>
+<td>엑셀 매크로·간단한 코드 설명 받기. 개발자용 Claude Code도 있음</td>
+</tr>
+<tr class="odd">
+<td>Gemini</td>
+<td>구글 시트 함수·스크립트 물어보기</td>
+</tr>
+<tr class="even">
+<td>Copilot</td>
+<td>엑셀 함수·매크로 물어보기. 개발자용 GitHub Copilot은 별도 제품</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 확인:</strong> 받은 코드는 원본 백업 후 실행. 프로그램 설치는 기관 승인 먼저</p>
+</div>
+<div id="tabset-2-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-6-tab">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>서비스</th>
+<th>이렇게 쓰면 좋아요</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude</td>
+<td>커넥터로 Gmail·구글 드라이브 연결 (내 계정 인증 필요)</td>
+</tr>
+<tr class="even">
+<td>그 외</td>
+<td>이 교재에서는 다루지 않음</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 확인:</strong> 기관 승인 먼저. 초급 과정에서는 맛보기만 합니다 (31차시)</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>같은 점
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>모두 LLM입니다. 답이 매번 다르고, 지어낼 수 있고, 알려 준 만큼만 압니다. <strong>확인 습관은 어디서나 필요합니다.</strong></p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>다른 점
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>만든 회사, 연결된 서비스, 기능, 요금, 사용량 한도가 다릅니다. 자주 바뀌니 <strong>공식 안내를 확인</strong>합니다.</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>고를 때 먼저
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>우리 기관이 <strong>업무에 써도 된다고 허용한 서비스인지</strong>가 첫 번째입니다. 성능 비교는 그다음입니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="왜-이-과정은-claude로-하나요" class="level3">
+<h3 class="anchored" data-anchor-id="왜-이-과정은-claude로-하나요">왜 이 과정은 Claude로 하나요?</h3>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>👍 좋은 점
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>배울 기능을 한 서비스에서 모두 실습합니다.</strong> 파일·이미지 분석, 웹 검색, 프로젝트를 Claude 하나로 해 봅니다.</li>
+<li><strong>무료 계정으로 시작할 수 있습니다.</strong> 무료 요금제에서도 웹 검색과 프로젝트(최대 5개)를 쓸 수 있습니다.</li>
+<li><strong>배운 원리는 다른 서비스에서도 그대로 씁니다.</strong> 프롬프트 쓰는 법과 확인 습관은 같습니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>👀 미리 알아 둘 점
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>무료 요금제는 사용량 한도가 있습니다.</strong> 5시간 단위와 주 단위 한도가 있어서, 실습 중에 한도에 걸리면 기다려야 합니다.</li>
+<li><strong>다른 업무 도구와 바로 이어지지 않습니다.</strong> 메일·문서 서비스는 내 계정으로 따로 연결합니다.</li>
+<li><strong>업무용 허용 여부는 기관마다 다릅니다.</strong> 실제 업무 자료를 넣기 전에 기관 보안 지침을 먼저 확인합니다.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="용어-풀이" class="level3">
+<h3 class="anchored" data-anchor-id="용어-풀이">용어 풀이</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>용어</th>
+<th>쉬운 말</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>생성형 AI</td>
+<td>글·그림 등을 새로 만들어 내는 AI</td>
+</tr>
+<tr class="even">
+<td>LLM (대형 언어 모델)</td>
+<td>엄청나게 많은 글로 훈련한, 글을 이어 쓰는 AI 프로그램. Claude가 여기에 속함</td>
+</tr>
+<tr class="odd">
+<td>프롬프트</td>
+<td>AI에게 보내는 요청 글</td>
+</tr>
+<tr class="even">
+<td>환각 (할루시네이션)</td>
+<td>AI가 사실이 아닌 내용을 그럴듯하게 지어내는 것</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="이해-확인-퀴즈" class="level3">
+<h3 class="anchored" data-anchor-id="이해-확인-퀴즈">이해 확인 퀴즈</h3>
+<ol type="1">
+<li>같은 질문을 두 번 했는데 답이 다르다. Claude가 고장 난 것인가? (예 / 아니오)</li>
+<li>Claude가 우리 군청의 올해 예산 규모를 정확히 말했다. 그대로 보고서에 써도 되는가? (예 / 아니오)</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>정답 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>아니오.</strong> 다음 말을 확률로 고르기 때문에 원래 조금씩 다릅니다.</li>
+<li><strong>아니오.</strong> 맞을 수도 있지만 근거가 없습니다. 원자료(예산서)와 대조한 뒤 씁니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📎 출처·확인일 (2026-12-04 확인)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Claude 도움말 <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Upload files to Claude</a></li>
+<li>Claude 도움말 <a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">Enable and use web search</a></li>
+<li>Claude 도움말 <a href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a></li>
+<li>Claude 도움말 <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">How do usage and length limits work?</a></li>
+<li>Claude 도움말 <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Use Google Workspace connectors</a></li>
+<li>Claude Code 문서 <a href="https://code.claude.com/docs">Overview</a></li>
+<li>다른 서비스의 업무 자동화 기능은 확인하지 않았습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="따라하기" class="level2">
+<h2 class="anchored" data-anchor-id="따라하기">2. 따라하기</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>화면 위치 (2026년 12월 기준)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.</p>
+</div>
+</div>
+<section id="단계.-같은-질문-3번-하기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-같은-질문-3번-하기">1단계. 같은 질문 3번 하기</h3>
+<p>아래 문장을 입력합니다. (오른쪽 위 복사 버튼을 누르면 복사됩니다)</p>
+<pre class="text"><code>A군청 평생학습 프로그램 홍보 문구를 한 줄로 써 줘</code></pre>
+<p>답변 아래 아이콘 줄 맨 끝의 <strong>↻ (다시 생성)</strong> 아이콘을 2번 누릅니다.</p>
+<p><strong>✅ 확인:</strong> 문구 3개가 서로 다르다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>↻ 버튼에는 글자가 없습니다. 답변 아래 아이콘 줄(복사, 읽어 주기, 좋아요, 싫어요, ↻)의 <strong>맨 끝</strong>에 있습니다.</li>
+<li>아이콘이 안 보이면 답변 위에 마우스를 올려 보세요.</li>
+<li>한 답변에 “다른 버전”을 2~3개 함께 써 주기도 합니다. 이때는 <strong>첫 문구만</strong> 비교합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-모르는-것-물어보기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-모르는-것-물어보기">2단계. 모르는 것 물어보기</h3>
+<pre class="text"><code>A군청 평생학습센터 3층 강의실 이름이 뭐야?</code></pre>
+<p><strong>✅ 확인:</strong> “알 수 없다”고 하거나, 그럴듯하게 지어낸다.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+노트
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>지어냈다면 그게 바로 <strong>환각</strong>입니다. 옆 사람 결과와 비교해 보세요.</p>
+</div>
+</div>
+</section>
+<section id="단계.-정보를-주고-다시-묻기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-정보를-주고-다시-묻기">3단계. 정보를 주고 다시 묻기</h3>
+<pre class="text"><code>참고: A군청 평생학습센터 3층에는 '배움터 1·2실'이 있다. 3층 강의실 이름이 뭐야?</code></pre>
+<p><strong>✅ 확인:</strong> 준 정보대로 정확히 답한다.</p>
+</section>
+<section id="단계.-잘하는-일-확인하기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-잘하는-일-확인하기">4단계. 잘하는 일 확인하기</h3>
+<p>아래 문장을 입력하고, 줄을 바꿔 샘플 안내문(<code>assets/sample-notice.txt</code>) 내용을 <strong>붙여 넣은 뒤</strong> 보냅니다.</p>
+<pre class="text"><code>아래 안내문을 어르신도 이해하기 쉬운 말로 바꿔 줘</code></pre>
+<p><strong>✅ 확인:</strong> 쉬운 말로 바뀐 안내문이 나온다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>안내문을 붙여 넣지 않고 보내면 Claude가 “안내문을 보내 달라”고 되묻습니다. 안내문을 붙여 넣어 다시 보내세요.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="실습" class="level2">
+<h2 class="anchored" data-anchor-id="실습">3. 실습</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📝 과제: 주제를 <strong>내 업무</strong>로 바꿔서 해 보기
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>내 업무와 관련된 질문 하나를 <strong>3번 다시 생성</strong>해 비교합니다.</li>
+<li>Claude가 모를 만한 <strong>우리 부서만 아는 사실</strong>을 물어보고, 정보를 준 뒤 다시 물어봅니다.</li>
+<li>결과를 보고 메모를 씁니다.
+<ul>
+<li>내 업무 중 <strong>AI에게 맡길 일 3개</strong></li>
+<li><strong>꼭 내가 확인할 일 3개</strong></li>
+</ul></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>💡 힌트
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>맡길 일은 “초안, 요약, 정리”에서, 확인할 일은 “숫자, 조항, 사람 이름”에서 찾으면 쉽습니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>모범 답안 (가상 담당자의 메모)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<section id="차시-바꿔-하기-모범-답안-가상-인물-a군청-교육-운영-담당자" class="level1 callout-body-container callout-body">
+<h1>01차시 바꿔 하기 모범 답안 (가상 인물: A군청 교육 운영 담당자)</h1>
+<section id="ai에게-맡길-일-3개" class="level2">
+<h2 class="anchored" data-anchor-id="ai에게-맡길-일-3개">AI에게 맡길 일 3개</h2>
+<ol type="1">
+<li>교육 안내문 초안 쓰기</li>
+<li>수강생 만족도 설문 주관식 답변 요약</li>
+<li>어려운 공문 표현을 쉬운 말로 고치기</li>
+</ol>
+</section>
+<section id="꼭-내가-확인할-일-3개" class="level2">
+<h2 class="anchored" data-anchor-id="꼭-내가-확인할-일-3개">꼭 내가 확인할 일 3개</h2>
+<ol type="1">
+<li>수강료·감면 대상 같은 숫자와 조건 (조례 원문과 대조)</li>
+<li>교육 일정과 강사 이름</li>
+<li>인용한 조례·규정 조항 번호</li>
+</ol>
+</section>
+<section id="해-보고-알게-된-것" class="level2">
+<h2 class="anchored" data-anchor-id="해-보고-알게-된-것">해 보고 알게 된 것</h2>
+<ul>
+<li>같은 홍보 문구를 3번 받으니 모두 달랐다. 마음에 드는 것을 고르거나 조건을 더 주면 된다.</li>
+<li>센터 강의실 이름을 물었더니 그럴듯한 이름을 지어냈다. 정보를 주니 정확히 답했다.</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+</section>
+<section id="질문과-답변" class="level2">
+<h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 같은 질문인데 왜 답이 매번 달라요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>다음에 올 말을 확률로 고르기 때문입니다. 주사위를 다시 굴리는 것과 비슷해서, 내용은 비슷해도 표현이 달라집니다. 따라하기 1단계에서 직접 확인했습니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. Claude는 인터넷을 다 알고 있나요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>아닙니다. 훈련할 때 읽은 글까지만 압니다. 훈련 자료에는 끝나는 시점이 있어서, 그 뒤 일은 모르거나 틀리게 말할 수 있습니다. 최근 소식은 <strong>웹 검색 기능</strong>을 켜야 찾아봅니다. 웹 검색은 16차시에서 배웁니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 제가 입력한 내용으로 AI가 학습하나요? 업무 자료 넣어도 돼요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>요금제와 개인정보 설정에 따라 다릅니다. 그와 별개로 <strong>기관 보안 지침이 먼저</strong>입니다. 개인정보와 내부 자료는 넣지 않는 것이 원칙입니다. 자세한 내용은 34차시(보안, 개인정보, 회사 규정)에서 다룹니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 2단계에서 저는 “모른다”고 나오는데 옆 사람은 지어냈어요. 왜 달라요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>확률로 고르기 때문에 사람마다 다르게 나올 수 있습니다. 둘 다 정상입니다. 중요한 건 <strong>“지어낼 수 있다”</strong>는 점입니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="정리" class="level2">
+<h2 class="anchored" data-anchor-id="정리">5. 정리</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>오늘 배운 것
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>생성형 AI는 <strong>다음 말을 확률로 이어 쓰는</strong> 프로그램이다.</li>
+<li>그래서 답이 매번 다르고, <strong>모르는 것을 지어낼 수 있다.</strong></li>
+<li><strong>알려 준 만큼 정확해진다.</strong> 자료를 함께 주고, 결과는 사람이 확인한다.</li>
+</ul>
+</div>
+</div>
+<p><strong>다음 시간 (02차시):</strong> Claude 가입, 요금제, 화면 둘러보기</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"스크롤 가능한 코드","output":"스크롤 가능한 출력"};
+  </script>
+<nav class="page-navigation" aria-label="페이지">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="시작하며">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">시작하며</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../lessons/02.html" class="pagination-link" aria-label="02차시. 가입, 요금제, 화면 둘러보기">
+        <span class="nav-page-text"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

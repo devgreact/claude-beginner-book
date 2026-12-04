@@ -1,0 +1,2266 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Claude 현장 실무 활용 - 초급",
+    "section": "",
+    "text": "시작하며\n이 교재는 Claude를 처음 사용하는 분을 위한 40시간 초급 과정 교재입니다.",
+    "crumbs": [
+      "시작하며"
+    ]
+  },
+  {
+    "objectID": "index.html#교재-사용법",
+    "href": "index.html#교재-사용법",
+    "title": "Claude 현장 실무 활용 - 초급",
+    "section": "교재 사용법",
+    "text": "교재 사용법\n\n각 차시는 학습 목표, 핵심 개념, 따라하기, 실습, 질문과 답변, 정리 순서로 되어 있습니다.\n따라하기는 강사와 함께 화면을 보며 진행합니다.\n질문과 답변은 제목을 누르면 펼쳐집니다.",
+    "crumbs": [
+      "시작하며"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html",
+    "href": "lessons/01.html",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "",
+    "text": "1. 이론: 쉽게 이해하기",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#이론-쉽게-이해하기",
+    "href": "lessons/01.html#이론-쉽게-이해하기",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "",
+    "text": "중요한 문장으로\n\n\n\n생성형 AI는 지금까지 쓴 글 다음에 올 말을 가장 그럴듯하게 이어 쓰는 프로그램입니다.\n\n\n\n비유로 이해하기\n책을 엄청나게 많이 읽은 신입 직원을 떠올려 보세요.\n\n공문, 보고서, 법령 해설, 소설까지 수많은 글을 읽어서 글을 쓰는 감각이 아주 좋습니다.\n그래서 “민원 답변 써 줘” 하면 그럴듯한 답변을 금방 씁니다.\n하지만 우리 기관 사정은 모릅니다. 알려 주지 않으면 짐작으로 채웁니다.\n그리고 모르는 것도 아는 것처럼 자신 있게 말할 때가 있습니다. 그래서 결과는 꼭 확인해야 합니다.\n\n\n\n\n\n\n\n주의이 비유가 틀리는 지점\n\n\n\n신입 직원은 어제 일을 기억하지만, AI는 기본적으로 지금 이 대화 안의 내용만 봅니다. 대화를 넘어 기억하는 기능(메모리)은 27차시에서 다룹니다.\n\n\n\n\n그림으로 보기\n\n\n\n\n\n\nflowchart LR\n    A[\"내가 쓴 질문&lt;br&gt;(프롬프트)\"] --&gt; B[\"글자를 조각으로 나눔&lt;br&gt;(토큰)\"]\n    B --&gt; C[\"지금까지 대화 전체를 봄&lt;br&gt;(컨텍스트)\"]\n    C --&gt; D[\"다음 조각을 확률로 고름&lt;br&gt;한 조각씩 반복\"]\n    D --&gt; E[\"답변\"]\n\n\n\n\n\n\n세 가지 말만 기억하면 됩니다.\n\n\n\n\n\n\n\n\n말\n쉬운 뜻\n업무에서 의미\n\n\n\n\n토큰\nAI가 글을 읽는 조각 단위. 단어보다 조금 작음\n사용량 한도는 이 조각 수로 셉니다\n\n\n컨텍스트\nAI가 한 번에 볼 수 있는 대화 범위\n아주 길지만 끝이 있습니다. 대화가 너무 길면 앞부분을 놓칠 수 있습니다\n\n\n확률적 생성\n다음 말을 주사위처럼 확률로 고름\n같은 질문에도 답이 매번 조금씩 다릅니다\n\n\n\n\n\n현장에서 왜 필요한가\n민원 답변을 맡겼는데 있지도 않은 조례 조항을 인용했다고 해 봅시다. AI가 “다음에 올 그럴듯한 말”을 고르는 프로그램이라는 걸 알면, 이게 고장이 아니라 원래 그런 특성이라는 걸 압니다. 그래서 규정 원문을 같이 주고, 결과의 근거를 확인하는 습관이 생깁니다. 이 과정의 모든 예제는 이 습관 위에서 진행합니다.\n\n\n\n\n\n\n힌트꼭 기억할 3가지\n\n\n\n\nAI는 그럴듯한 글을 이어 쓰는 프로그램이다. 사실 여부를 스스로 보장하지 않는다.\n알려 준 만큼만 안다. 우리 기관 자료와 조건을 대화에 넣어 줘야 한다.\n답은 매번 조금씩 다르다. 마음에 안 들면 다시 시키거나 조건을 더 준다.\n\n\n\n\n\nAI가 잘하는 일 / 사람이 꼭 확인할 일\n\n\n\n\n\n\n\n\n\n힌트✅ AI가 잘하는 일\n\n\n\n\n초안 쓰기 (메일, 보고서, 안내문)\n긴 문서 요약, 필요한 부분 찾기\n말투 바꾸기, 쉬운 말로 고치기\n표로 정리, 목록 뽑기\n\n\n\n\n\n\n\n\n\n\n\n경고⚠️ 사람이 꼭 확인할 일\n\n\n\n\n법령·규정 조항, 숫자, 날짜, 사람 이름\n최종 판단과 결재\n개인정보·기밀 자료를 넣어도 되는지\n최신 정보 (검색을 켰는지, 출처가 있는지)\n\n\n\n\n\n\n\n\n여러 생성형 AI 비교하기\n생성형 AI 서비스는 여러 개입니다. 이 과정은 Claude로 실습하지만, 오늘 배운 원리는 어느 서비스에나 똑같이 통합니다. 탭을 눌러 서비스별로 보세요.\n\nChatGPTClaudeGeminiCopilot\n\n\n\n만든 곳: OpenAI\n함께 쓰는 계정·서비스: 별도 앱·웹사이트\n장점: 쓰는 사람이 많아 사용법 자료를 찾기 쉬움\n단점: 기능과 요금제가 자주 바뀜. 예전 자료와 화면이 다를 수 있음\n추천 업무 (A군청 예시): 행사 홍보 문구, 프로그램 이름 아이디어 여러 개 받아 보기\n\n\n\n\n만든 곳: Anthropic\n함께 쓰는 계정·서비스: 별도 앱·웹사이트 (이 과정에서 사용)\n장점: 글 다듬기, 긴 문서 정리에 쓰기 좋다는 평이 많음\n단점: 메일·문서 같은 다른 업무 도구와 이으려면 내 계정으로 따로 연결(인증)해야 함\n추천 업무 (A군청 예시): 긴 지침·공고 요약, 민원 답변 문장 다듬기\n\n\n\n\n만든 곳: Google\n함께 쓰는 계정·서비스: 구글 계정, Gmail·구글 문서\n장점: 구글 계정 하나로 메일·문서와 함께 쓰기 편함\n단점: 구글 서비스를 안 쓰는 기관에서는 이 장점이 작음\n추천 업무 (A군청 예시): 구글 설문지로 받은 교육 만족도 결과 정리\n\n\n\n\n만든 곳: Microsoft\n함께 쓰는 계정·서비스: MS 계정, 윈도·오피스\n장점: 윈도·워드·엑셀을 쓰는 사람에게 익숙함\n단점: 오피스 안에서 쓰는 기능은 기관 라이선스에 따라 다름\n추천 업무 (A군청 예시): 워드 보고서 초안, 엑셀 수강생 명단 정리 (라이선스 있을 때)\n\n\n\n\n\n\n\n\n\n\n노트\n\n\n\n장단점은 업무에 맞는지 보는 경향이지 성능 순위가 아닙니다. 추천 업무도 예시입니다. 초안, 요약, 말투 바꾸기 같은 기본 작업은 네 서비스 모두 할 수 있습니다. (2026년 12월 기준)\n\n\n\n업무별로 비교하기\n\n블로그·SNS 글보고서기획서엑셀코딩업무 자동화\n\n\n\n\n\n서비스\n이렇게 쓰면 좋아요\n\n\n\n\nChatGPT\n홍보 문구·해시태그를 여러 안 받아 보기\n\n\nClaude\n긴 행사 안내를 블로그 글로 풀어 쓰기, 기관 말투에 맞추기\n\n\nGemini\n구글 문서에서 초안 쓰기\n\n\nCopilot\n윈도에서 바로 짧은 게시글 초안 쓰기\n\n\n\n공통 확인: 날짜·장소·연락처, 사진 속 개인정보\n\n\n\n\n\n서비스\n이렇게 쓰면 좋아요\n\n\n\n\nChatGPT\n목차와 구성안 잡기\n\n\nClaude\n지침·자료를 함께 넣고 근거가 있는 초안 쓰기\n\n\nGemini\n구글 문서로 함께 고치며 요약하기\n\n\nCopilot\n워드에서 초안 쓰기 (라이선스 있을 때)\n\n\n\n공통 확인: 숫자, 법령·규정 원문. 한글(HWP) 서식은 직접 옮김\n\n\n\n\n\n서비스\n이렇게 쓰면 좋아요\n\n\n\n\nChatGPT\n아이디어를 넓게 여러 개 받기\n\n\nClaude\n예산·대상·기간 조건을 주고 짜임새 있는 기획안 받기\n\n\nGemini\n구글 드라이브의 지난 자료와 함께 쓰기\n\n\nCopilot\n파워포인트 발표 자료 초안 (라이선스 있을 때)\n\n\n\n공통 확인: 예산과 일정은 사람이 확정\n\n\n\n\n\n\n\n\n\n서비스\n이렇게 쓰면 좋아요\n\n\n\n\nChatGPT\n파일을 올려 정리, 함수 물어보기\n\n\nClaude\n파일을 올려 정리. 엑셀 파일은 ’코드 실행 및 파일 생성’을 켜야 함\n\n\nGemini\n구글 시트를 쓰는 기관에서 정리\n\n\nCopilot\n엑셀 안에서 정리 (라이선스 있을 때)\n\n\n\n공통 확인: 합계 직접 검산. 개인정보가 든 명단은 올리지 않기\n\n\n\n\n\n\n\n\n\n서비스\n이렇게 쓰면 좋아요\n\n\n\n\nChatGPT\n코드 질문하고 설명 받기\n\n\nClaude\n엑셀 매크로·간단한 코드 설명 받기. 개발자용 Claude Code도 있음\n\n\nGemini\n구글 시트 함수·스크립트 물어보기\n\n\nCopilot\n엑셀 함수·매크로 물어보기. 개발자용 GitHub Copilot은 별도 제품\n\n\n\n공통 확인: 받은 코드는 원본 백업 후 실행. 프로그램 설치는 기관 승인 먼저\n\n\n\n\n\n서비스\n이렇게 쓰면 좋아요\n\n\n\n\nClaude\n커넥터로 Gmail·구글 드라이브 연결 (내 계정 인증 필요)\n\n\n그 외\n이 교재에서는 다루지 않음\n\n\n\n공통 확인: 기관 승인 먼저. 초급 과정에서는 맛보기만 합니다 (31차시)\n\n\n\n\n\n\n\n\n\n\n\n\n노트같은 점\n\n\n\n모두 LLM입니다. 답이 매번 다르고, 지어낼 수 있고, 알려 준 만큼만 압니다. 확인 습관은 어디서나 필요합니다.\n\n\n\n\n\n\n\n\n\n\n노트다른 점\n\n\n\n만든 회사, 연결된 서비스, 기능, 요금, 사용량 한도가 다릅니다. 자주 바뀌니 공식 안내를 확인합니다.\n\n\n\n\n\n\n\n\n\n\n중요고를 때 먼저\n\n\n\n우리 기관이 업무에 써도 된다고 허용한 서비스인지가 첫 번째입니다. 성능 비교는 그다음입니다.\n\n\n\n\n\n\n\n\n왜 이 과정은 Claude로 하나요?\n\n\n\n\n\n\n\n\n\n힌트👍 좋은 점\n\n\n\n\n배울 기능을 한 서비스에서 모두 실습합니다. 파일·이미지 분석, 웹 검색, 프로젝트를 Claude 하나로 해 봅니다.\n무료 계정으로 시작할 수 있습니다. 무료 요금제에서도 웹 검색과 프로젝트(최대 5개)를 쓸 수 있습니다.\n배운 원리는 다른 서비스에서도 그대로 씁니다. 프롬프트 쓰는 법과 확인 습관은 같습니다.\n\n\n\n\n\n\n\n\n\n\n\n경고👀 미리 알아 둘 점\n\n\n\n\n무료 요금제는 사용량 한도가 있습니다. 5시간 단위와 주 단위 한도가 있어서, 실습 중에 한도에 걸리면 기다려야 합니다.\n다른 업무 도구와 바로 이어지지 않습니다. 메일·문서 서비스는 내 계정으로 따로 연결합니다.\n업무용 허용 여부는 기관마다 다릅니다. 실제 업무 자료를 넣기 전에 기관 보안 지침을 먼저 확인합니다.\n\n\n\n\n\n\n\n\n용어 풀이\n\n\n\n\n\n\n\n용어\n쉬운 말\n\n\n\n\n생성형 AI\n글·그림 등을 새로 만들어 내는 AI\n\n\nLLM (대형 언어 모델)\n엄청나게 많은 글로 훈련한, 글을 이어 쓰는 AI 프로그램. Claude가 여기에 속함\n\n\n프롬프트\nAI에게 보내는 요청 글\n\n\n환각 (할루시네이션)\nAI가 사실이 아닌 내용을 그럴듯하게 지어내는 것\n\n\n\n\n\n이해 확인 퀴즈\n\n같은 질문을 두 번 했는데 답이 다르다. Claude가 고장 난 것인가? (예 / 아니오)\nClaude가 우리 군청의 올해 예산 규모를 정확히 말했다. 그대로 보고서에 써도 되는가? (예 / 아니오)\n\n\n\n\n\n\n\n힌트정답 보기\n\n\n\n\n\n\n아니오. 다음 말을 확률로 고르기 때문에 원래 조금씩 다릅니다.\n아니오. 맞을 수도 있지만 근거가 없습니다. 원자료(예산서)와 대조한 뒤 씁니다.\n\n\n\n\n\n\n\n\n\n\n노트📎 출처·확인일 (2026-12-04 확인)\n\n\n\n\n\n\nClaude 도움말 Upload files to Claude\nClaude 도움말 Enable and use web search\nClaude 도움말 What are projects?\nClaude 도움말 How do usage and length limits work?\nClaude 도움말 Use Google Workspace connectors\nClaude Code 문서 Overview\n다른 서비스의 업무 자동화 기능은 확인하지 않았습니다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#따라하기",
+    "href": "lessons/01.html#따라하기",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "2. 따라하기",
+    "text": "2. 따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.\n\n\n\n1단계. 같은 질문 3번 하기\n아래 문장을 입력합니다. (오른쪽 위 복사 버튼을 누르면 복사됩니다)\nA군청 평생학습 프로그램 홍보 문구를 한 줄로 써 줘\n답변 아래 아이콘 줄 맨 끝의 ↻ (다시 생성) 아이콘을 2번 누릅니다.\n✅ 확인: 문구 3개가 서로 다르다.\n\n\n\n\n\n\n경고막히면\n\n\n\n\n\n\n↻ 버튼에는 글자가 없습니다. 답변 아래 아이콘 줄(복사, 읽어 주기, 좋아요, 싫어요, ↻)의 맨 끝에 있습니다.\n아이콘이 안 보이면 답변 위에 마우스를 올려 보세요.\n한 답변에 “다른 버전”을 2~3개 함께 써 주기도 합니다. 이때는 첫 문구만 비교합니다.\n\n\n\n\n\n\n2단계. 모르는 것 물어보기\nA군청 평생학습센터 3층 강의실 이름이 뭐야?\n✅ 확인: “알 수 없다”고 하거나, 그럴듯하게 지어낸다.\n\n\n\n\n\n\n노트\n\n\n\n지어냈다면 그게 바로 환각입니다. 옆 사람 결과와 비교해 보세요.\n\n\n\n\n3단계. 정보를 주고 다시 묻기\n참고: A군청 평생학습센터 3층에는 '배움터 1·2실'이 있다. 3층 강의실 이름이 뭐야?\n✅ 확인: 준 정보대로 정확히 답한다.\n\n\n4단계. 잘하는 일 확인하기\n아래 문장을 입력하고, 줄을 바꿔 샘플 안내문(assets/sample-notice.txt) 내용을 붙여 넣은 뒤 보냅니다.\n아래 안내문을 어르신도 이해하기 쉬운 말로 바꿔 줘\n✅ 확인: 쉬운 말로 바뀐 안내문이 나온다.\n\n\n\n\n\n\n경고막히면\n\n\n\n\n\n안내문을 붙여 넣지 않고 보내면 Claude가 “안내문을 보내 달라”고 되묻습니다. 안내문을 붙여 넣어 다시 보내세요.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#실습",
+    "href": "lessons/01.html#실습",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "3. 실습",
+    "text": "3. 실습\n\n\n\n\n\n\n노트📝 과제: 주제를 내 업무로 바꿔서 해 보기\n\n\n\n\n내 업무와 관련된 질문 하나를 3번 다시 생성해 비교합니다.\nClaude가 모를 만한 우리 부서만 아는 사실을 물어보고, 정보를 준 뒤 다시 물어봅니다.\n결과를 보고 메모를 씁니다.\n\n내 업무 중 AI에게 맡길 일 3개\n꼭 내가 확인할 일 3개\n\n\n\n\n\n\n\n\n\n\n힌트💡 힌트\n\n\n\n\n\n맡길 일은 “초안, 요약, 정리”에서, 확인할 일은 “숫자, 조항, 사람 이름”에서 찾으면 쉽습니다.\n\n\n\n\n\n\n\n\n\n힌트모범 답안 (가상 담당자의 메모)\n\n\n\n\n\n01차시 바꿔 하기 모범 답안 (가상 인물: A군청 교육 운영 담당자)\n\nAI에게 맡길 일 3개\n\n교육 안내문 초안 쓰기\n수강생 만족도 설문 주관식 답변 요약\n어려운 공문 표현을 쉬운 말로 고치기\n\n\n\n꼭 내가 확인할 일 3개\n\n수강료·감면 대상 같은 숫자와 조건 (조례 원문과 대조)\n교육 일정과 강사 이름\n인용한 조례·규정 조항 번호\n\n\n\n해 보고 알게 된 것\n\n같은 홍보 문구를 3번 받으니 모두 달랐다. 마음에 드는 것을 고르거나 조건을 더 주면 된다.\n센터 강의실 이름을 물었더니 그럴듯한 이름을 지어냈다. 정보를 주니 정확히 답했다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#ai에게-맡길-일-3개",
+    "href": "lessons/01.html#ai에게-맡길-일-3개",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "AI에게 맡길 일 3개",
+    "text": "AI에게 맡길 일 3개\n\n교육 안내문 초안 쓰기\n수강생 만족도 설문 주관식 답변 요약\n어려운 공문 표현을 쉬운 말로 고치기",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#꼭-내가-확인할-일-3개",
+    "href": "lessons/01.html#꼭-내가-확인할-일-3개",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "꼭 내가 확인할 일 3개",
+    "text": "꼭 내가 확인할 일 3개\n\n수강료·감면 대상 같은 숫자와 조건 (조례 원문과 대조)\n교육 일정과 강사 이름\n인용한 조례·규정 조항 번호",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#해-보고-알게-된-것",
+    "href": "lessons/01.html#해-보고-알게-된-것",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "해 보고 알게 된 것",
+    "text": "해 보고 알게 된 것\n\n같은 홍보 문구를 3번 받으니 모두 달랐다. 마음에 드는 것을 고르거나 조건을 더 주면 된다.\n센터 강의실 이름을 물었더니 그럴듯한 이름을 지어냈다. 정보를 주니 정확히 답했다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#질문과-답변",
+    "href": "lessons/01.html#질문과-답변",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "4. 질문과 답변",
+    "text": "4. 질문과 답변\n\n\n\n\n\n\n힌트Q. 같은 질문인데 왜 답이 매번 달라요?\n\n\n\n\n\n다음에 올 말을 확률로 고르기 때문입니다. 주사위를 다시 굴리는 것과 비슷해서, 내용은 비슷해도 표현이 달라집니다. 따라하기 1단계에서 직접 확인했습니다.\n\n\n\n\n\n\n\n\n\n힌트Q. Claude는 인터넷을 다 알고 있나요?\n\n\n\n\n\n아닙니다. 훈련할 때 읽은 글까지만 압니다. 훈련 자료에는 끝나는 시점이 있어서, 그 뒤 일은 모르거나 틀리게 말할 수 있습니다. 최근 소식은 웹 검색 기능을 켜야 찾아봅니다. 웹 검색은 16차시에서 배웁니다.\n\n\n\n\n\n\n\n\n\n힌트Q. 제가 입력한 내용으로 AI가 학습하나요? 업무 자료 넣어도 돼요?\n\n\n\n\n\n요금제와 개인정보 설정에 따라 다릅니다. 그와 별개로 기관 보안 지침이 먼저입니다. 개인정보와 내부 자료는 넣지 않는 것이 원칙입니다. 자세한 내용은 34차시(보안, 개인정보, 회사 규정)에서 다룹니다.\n\n\n\n\n\n\n\n\n\n힌트Q. 2단계에서 저는 “모른다”고 나오는데 옆 사람은 지어냈어요. 왜 달라요?\n\n\n\n\n\n확률로 고르기 때문에 사람마다 다르게 나올 수 있습니다. 둘 다 정상입니다. 중요한 건 “지어낼 수 있다”는 점입니다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/01.html#정리",
+    "href": "lessons/01.html#정리",
+    "title": "01차시. AI와 Claude 이해하기",
+    "section": "5. 정리",
+    "text": "5. 정리\n\n\n\n\n\n\n중요오늘 배운 것\n\n\n\n\n생성형 AI는 다음 말을 확률로 이어 쓰는 프로그램이다.\n그래서 답이 매번 다르고, 모르는 것을 지어낼 수 있다.\n알려 준 만큼 정확해진다. 자료를 함께 주고, 결과는 사람이 확인한다.\n\n\n\n다음 시간 (02차시): Claude 가입, 요금제, 화면 둘러보기",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>01차시. AI와 Claude 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/02.html",
+    "href": "lessons/02.html",
+    "title": "02차시. 가입, 요금제, 화면 둘러보기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>02차시. 가입, 요금제, 화면 둘러보기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/02.html#따라하기",
+    "href": "lessons/02.html#따라하기",
+    "title": "02차시. 가입, 요금제, 화면 둘러보기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>02차시. 가입, 요금제, 화면 둘러보기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/02.html#실습",
+    "href": "lessons/02.html#실습",
+    "title": "02차시. 가입, 요금제, 화면 둘러보기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>02차시. 가입, 요금제, 화면 둘러보기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/02.html#질문과-답변",
+    "href": "lessons/02.html#질문과-답변",
+    "title": "02차시. 가입, 요금제, 화면 둘러보기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>02차시. 가입, 요금제, 화면 둘러보기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/02.html#정리",
+    "href": "lessons/02.html#정리",
+    "title": "02차시. 가입, 요금제, 화면 둘러보기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>02차시. 가입, 요금제, 화면 둘러보기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/03.html",
+    "href": "lessons/03.html",
+    "title": "03차시. 첫 대화와 대화 관리",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>03차시. 첫 대화와 대화 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/03.html#따라하기",
+    "href": "lessons/03.html#따라하기",
+    "title": "03차시. 첫 대화와 대화 관리",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>03차시. 첫 대화와 대화 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/03.html#실습",
+    "href": "lessons/03.html#실습",
+    "title": "03차시. 첫 대화와 대화 관리",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>03차시. 첫 대화와 대화 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/03.html#질문과-답변",
+    "href": "lessons/03.html#질문과-답변",
+    "title": "03차시. 첫 대화와 대화 관리",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>03차시. 첫 대화와 대화 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/03.html#정리",
+    "href": "lessons/03.html#정리",
+    "title": "03차시. 첫 대화와 대화 관리",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>03차시. 첫 대화와 대화 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/04.html",
+    "href": "lessons/04.html",
+    "title": "04차시. 모델 선택과 사용량 한도",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>04차시. 모델 선택과 사용량 한도</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/04.html#따라하기",
+    "href": "lessons/04.html#따라하기",
+    "title": "04차시. 모델 선택과 사용량 한도",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>04차시. 모델 선택과 사용량 한도</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/04.html#실습",
+    "href": "lessons/04.html#실습",
+    "title": "04차시. 모델 선택과 사용량 한도",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>04차시. 모델 선택과 사용량 한도</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/04.html#질문과-답변",
+    "href": "lessons/04.html#질문과-답변",
+    "title": "04차시. 모델 선택과 사용량 한도",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>04차시. 모델 선택과 사용량 한도</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/04.html#정리",
+    "href": "lessons/04.html#정리",
+    "title": "04차시. 모델 선택과 사용량 한도",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>04차시. 모델 선택과 사용량 한도</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/05.html",
+    "href": "lessons/05.html",
+    "title": "05차시. 웹, 데스크톱, 모바일 앱",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>05차시. 웹, 데스크톱, 모바일 앱</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/05.html#따라하기",
+    "href": "lessons/05.html#따라하기",
+    "title": "05차시. 웹, 데스크톱, 모바일 앱",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>05차시. 웹, 데스크톱, 모바일 앱</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/05.html#실습",
+    "href": "lessons/05.html#실습",
+    "title": "05차시. 웹, 데스크톱, 모바일 앱",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>05차시. 웹, 데스크톱, 모바일 앱</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/05.html#질문과-답변",
+    "href": "lessons/05.html#질문과-답변",
+    "title": "05차시. 웹, 데스크톱, 모바일 앱",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>05차시. 웹, 데스크톱, 모바일 앱</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/05.html#정리",
+    "href": "lessons/05.html#정리",
+    "title": "05차시. 웹, 데스크톱, 모바일 앱",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "1부. 시작하기",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>05차시. 웹, 데스크톱, 모바일 앱</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/06.html",
+    "href": "lessons/06.html",
+    "title": "06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/06.html#따라하기",
+    "href": "lessons/06.html#따라하기",
+    "title": "06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/06.html#실습",
+    "href": "lessons/06.html#실습",
+    "title": "06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/06.html#질문과-답변",
+    "href": "lessons/06.html#질문과-답변",
+    "title": "06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/06.html#정리",
+    "href": "lessons/06.html#정리",
+    "title": "06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/07.html",
+    "href": "lessons/07.html",
+    "title": "07차시. 예시를 주는 질문",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>07차시. 예시를 주는 질문</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/07.html#따라하기",
+    "href": "lessons/07.html#따라하기",
+    "title": "07차시. 예시를 주는 질문",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>07차시. 예시를 주는 질문</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/07.html#실습",
+    "href": "lessons/07.html#실습",
+    "title": "07차시. 예시를 주는 질문",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>07차시. 예시를 주는 질문</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/07.html#질문과-답변",
+    "href": "lessons/07.html#질문과-답변",
+    "title": "07차시. 예시를 주는 질문",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>07차시. 예시를 주는 질문</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/07.html#정리",
+    "href": "lessons/07.html#정리",
+    "title": "07차시. 예시를 주는 질문",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>07차시. 예시를 주는 질문</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/08.html",
+    "href": "lessons/08.html",
+    "title": "08차시. 단계별 요청과 이어서 묻기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>08차시. 단계별 요청과 이어서 묻기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/08.html#따라하기",
+    "href": "lessons/08.html#따라하기",
+    "title": "08차시. 단계별 요청과 이어서 묻기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>08차시. 단계별 요청과 이어서 묻기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/08.html#실습",
+    "href": "lessons/08.html#실습",
+    "title": "08차시. 단계별 요청과 이어서 묻기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>08차시. 단계별 요청과 이어서 묻기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/08.html#질문과-답변",
+    "href": "lessons/08.html#질문과-답변",
+    "title": "08차시. 단계별 요청과 이어서 묻기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>08차시. 단계별 요청과 이어서 묻기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/08.html#정리",
+    "href": "lessons/08.html#정리",
+    "title": "08차시. 단계별 요청과 이어서 묻기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>08차시. 단계별 요청과 이어서 묻기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/09.html",
+    "href": "lessons/09.html",
+    "title": "09차시. 결과 검증과 틀린 답 대처",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>09차시. 결과 검증과 틀린 답 대처</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/09.html#따라하기",
+    "href": "lessons/09.html#따라하기",
+    "title": "09차시. 결과 검증과 틀린 답 대처",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>09차시. 결과 검증과 틀린 답 대처</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/09.html#실습",
+    "href": "lessons/09.html#실습",
+    "title": "09차시. 결과 검증과 틀린 답 대처",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>09차시. 결과 검증과 틀린 답 대처</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/09.html#질문과-답변",
+    "href": "lessons/09.html#질문과-답변",
+    "title": "09차시. 결과 검증과 틀린 답 대처",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>09차시. 결과 검증과 틀린 답 대처</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/09.html#정리",
+    "href": "lessons/09.html#정리",
+    "title": "09차시. 결과 검증과 틀린 답 대처",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>09차시. 결과 검증과 틀린 답 대처</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/10.html",
+    "href": "lessons/10.html",
+    "title": "10차시. 실습: 업무 메일과 보고서 초안",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>10차시. 실습: 업무 메일과 보고서 초안</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/10.html#따라하기",
+    "href": "lessons/10.html#따라하기",
+    "title": "10차시. 실습: 업무 메일과 보고서 초안",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>10차시. 실습: 업무 메일과 보고서 초안</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/10.html#실습",
+    "href": "lessons/10.html#실습",
+    "title": "10차시. 실습: 업무 메일과 보고서 초안",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>10차시. 실습: 업무 메일과 보고서 초안</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/10.html#질문과-답변",
+    "href": "lessons/10.html#질문과-답변",
+    "title": "10차시. 실습: 업무 메일과 보고서 초안",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>10차시. 실습: 업무 메일과 보고서 초안</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/10.html#정리",
+    "href": "lessons/10.html#정리",
+    "title": "10차시. 실습: 업무 메일과 보고서 초안",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "2부. 프롬프트 기초",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>10차시. 실습: 업무 메일과 보고서 초안</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/11.html",
+    "href": "lessons/11.html",
+    "title": "11차시. 파일 업로드 기초",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>11차시. 파일 업로드 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/11.html#따라하기",
+    "href": "lessons/11.html#따라하기",
+    "title": "11차시. 파일 업로드 기초",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>11차시. 파일 업로드 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/11.html#실습",
+    "href": "lessons/11.html#실습",
+    "title": "11차시. 파일 업로드 기초",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>11차시. 파일 업로드 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/11.html#질문과-답변",
+    "href": "lessons/11.html#질문과-답변",
+    "title": "11차시. 파일 업로드 기초",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>11차시. 파일 업로드 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/11.html#정리",
+    "href": "lessons/11.html#정리",
+    "title": "11차시. 파일 업로드 기초",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>11차시. 파일 업로드 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/12.html",
+    "href": "lessons/12.html",
+    "title": "12차시. 문서 요약과 비교",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>12차시. 문서 요약과 비교</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/12.html#따라하기",
+    "href": "lessons/12.html#따라하기",
+    "title": "12차시. 문서 요약과 비교",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>12차시. 문서 요약과 비교</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/12.html#실습",
+    "href": "lessons/12.html#실습",
+    "title": "12차시. 문서 요약과 비교",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>12차시. 문서 요약과 비교</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/12.html#질문과-답변",
+    "href": "lessons/12.html#질문과-답변",
+    "title": "12차시. 문서 요약과 비교",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>12차시. 문서 요약과 비교</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/12.html#정리",
+    "href": "lessons/12.html#정리",
+    "title": "12차시. 문서 요약과 비교",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>12차시. 문서 요약과 비교</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/13.html",
+    "href": "lessons/13.html",
+    "title": "13차시. 이미지와 표 읽기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>13차시. 이미지와 표 읽기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/13.html#따라하기",
+    "href": "lessons/13.html#따라하기",
+    "title": "13차시. 이미지와 표 읽기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>13차시. 이미지와 표 읽기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/13.html#실습",
+    "href": "lessons/13.html#실습",
+    "title": "13차시. 이미지와 표 읽기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>13차시. 이미지와 표 읽기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/13.html#질문과-답변",
+    "href": "lessons/13.html#질문과-답변",
+    "title": "13차시. 이미지와 표 읽기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>13차시. 이미지와 표 읽기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/13.html#정리",
+    "href": "lessons/13.html#정리",
+    "title": "13차시. 이미지와 표 읽기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>13차시. 이미지와 표 읽기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/14.html",
+    "href": "lessons/14.html",
+    "title": "14차시. 엑셀, CSV 데이터 다루기 기초",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>14차시. 엑셀, CSV 데이터 다루기 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/14.html#따라하기",
+    "href": "lessons/14.html#따라하기",
+    "title": "14차시. 엑셀, CSV 데이터 다루기 기초",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>14차시. 엑셀, CSV 데이터 다루기 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/14.html#실습",
+    "href": "lessons/14.html#실습",
+    "title": "14차시. 엑셀, CSV 데이터 다루기 기초",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>14차시. 엑셀, CSV 데이터 다루기 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/14.html#질문과-답변",
+    "href": "lessons/14.html#질문과-답변",
+    "title": "14차시. 엑셀, CSV 데이터 다루기 기초",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>14차시. 엑셀, CSV 데이터 다루기 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/14.html#정리",
+    "href": "lessons/14.html#정리",
+    "title": "14차시. 엑셀, CSV 데이터 다루기 기초",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>14차시. 엑셀, CSV 데이터 다루기 기초</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/15.html",
+    "href": "lessons/15.html",
+    "title": "15차시. 실습: 회의록과 보고서 정리",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>15차시. 실습: 회의록과 보고서 정리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/15.html#따라하기",
+    "href": "lessons/15.html#따라하기",
+    "title": "15차시. 실습: 회의록과 보고서 정리",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>15차시. 실습: 회의록과 보고서 정리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/15.html#실습",
+    "href": "lessons/15.html#실습",
+    "title": "15차시. 실습: 회의록과 보고서 정리",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>15차시. 실습: 회의록과 보고서 정리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/15.html#질문과-답변",
+    "href": "lessons/15.html#질문과-답변",
+    "title": "15차시. 실습: 회의록과 보고서 정리",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>15차시. 실습: 회의록과 보고서 정리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/15.html#정리",
+    "href": "lessons/15.html#정리",
+    "title": "15차시. 실습: 회의록과 보고서 정리",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "3부. 파일과 자료",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>15차시. 실습: 회의록과 보고서 정리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/16.html",
+    "href": "lessons/16.html",
+    "title": "16차시. 웹 검색과 출처 확인",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>16차시. 웹 검색과 출처 확인</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/16.html#따라하기",
+    "href": "lessons/16.html#따라하기",
+    "title": "16차시. 웹 검색과 출처 확인",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>16차시. 웹 검색과 출처 확인</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/16.html#실습",
+    "href": "lessons/16.html#실습",
+    "title": "16차시. 웹 검색과 출처 확인",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>16차시. 웹 검색과 출처 확인</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/16.html#질문과-답변",
+    "href": "lessons/16.html#질문과-답변",
+    "title": "16차시. 웹 검색과 출처 확인",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>16차시. 웹 검색과 출처 확인</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/16.html#정리",
+    "href": "lessons/16.html#정리",
+    "title": "16차시. 웹 검색과 출처 확인",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>16</span>  <span class='chapter-title'>16차시. 웹 검색과 출처 확인</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/17.html",
+    "href": "lessons/17.html",
+    "title": "17차시. 리서치 질문 설계",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>17차시. 리서치 질문 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/17.html#따라하기",
+    "href": "lessons/17.html#따라하기",
+    "title": "17차시. 리서치 질문 설계",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>17차시. 리서치 질문 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/17.html#실습",
+    "href": "lessons/17.html#실습",
+    "title": "17차시. 리서치 질문 설계",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>17차시. 리서치 질문 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/17.html#질문과-답변",
+    "href": "lessons/17.html#질문과-답변",
+    "title": "17차시. 리서치 질문 설계",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>17차시. 리서치 질문 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/17.html#정리",
+    "href": "lessons/17.html#정리",
+    "title": "17차시. 리서치 질문 설계",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>17차시. 리서치 질문 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/18.html",
+    "href": "lessons/18.html",
+    "title": "18차시. 비교표와 정리표 만들기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>18차시. 비교표와 정리표 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/18.html#따라하기",
+    "href": "lessons/18.html#따라하기",
+    "title": "18차시. 비교표와 정리표 만들기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>18차시. 비교표와 정리표 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/18.html#실습",
+    "href": "lessons/18.html#실습",
+    "title": "18차시. 비교표와 정리표 만들기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>18차시. 비교표와 정리표 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/18.html#질문과-답변",
+    "href": "lessons/18.html#질문과-답변",
+    "title": "18차시. 비교표와 정리표 만들기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>18차시. 비교표와 정리표 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/18.html#정리",
+    "href": "lessons/18.html#정리",
+    "title": "18차시. 비교표와 정리표 만들기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>18</span>  <span class='chapter-title'>18차시. 비교표와 정리표 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/19.html",
+    "href": "lessons/19.html",
+    "title": "19차시. 사실 확인 습관",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>19차시. 사실 확인 습관</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/19.html#따라하기",
+    "href": "lessons/19.html#따라하기",
+    "title": "19차시. 사실 확인 습관",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>19차시. 사실 확인 습관</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/19.html#실습",
+    "href": "lessons/19.html#실습",
+    "title": "19차시. 사실 확인 습관",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>19차시. 사실 확인 습관</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/19.html#질문과-답변",
+    "href": "lessons/19.html#질문과-답변",
+    "title": "19차시. 사실 확인 습관",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>19차시. 사실 확인 습관</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/19.html#정리",
+    "href": "lessons/19.html#정리",
+    "title": "19차시. 사실 확인 습관",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>19</span>  <span class='chapter-title'>19차시. 사실 확인 습관</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/20.html",
+    "href": "lessons/20.html",
+    "title": "20차시. 실습: 조사 브리핑 만들기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>20차시. 실습: 조사 브리핑 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/20.html#따라하기",
+    "href": "lessons/20.html#따라하기",
+    "title": "20차시. 실습: 조사 브리핑 만들기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>20차시. 실습: 조사 브리핑 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/20.html#실습",
+    "href": "lessons/20.html#실습",
+    "title": "20차시. 실습: 조사 브리핑 만들기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>20차시. 실습: 조사 브리핑 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/20.html#질문과-답변",
+    "href": "lessons/20.html#질문과-답변",
+    "title": "20차시. 실습: 조사 브리핑 만들기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>20차시. 실습: 조사 브리핑 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/20.html#정리",
+    "href": "lessons/20.html#정리",
+    "title": "20차시. 실습: 조사 브리핑 만들기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "4부. 웹 검색과 리서치",
+      "<span class='chapter-number'>20</span>  <span class='chapter-title'>20차시. 실습: 조사 브리핑 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/21.html",
+    "href": "lessons/21.html",
+    "title": "21차시. 아티팩트 이해하기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>21차시. 아티팩트 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/21.html#따라하기",
+    "href": "lessons/21.html#따라하기",
+    "title": "21차시. 아티팩트 이해하기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>21차시. 아티팩트 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/21.html#실습",
+    "href": "lessons/21.html#실습",
+    "title": "21차시. 아티팩트 이해하기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>21차시. 아티팩트 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/21.html#질문과-답변",
+    "href": "lessons/21.html#질문과-답변",
+    "title": "21차시. 아티팩트 이해하기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>21차시. 아티팩트 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/21.html#정리",
+    "href": "lessons/21.html#정리",
+    "title": "21차시. 아티팩트 이해하기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>21</span>  <span class='chapter-title'>21차시. 아티팩트 이해하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/22.html",
+    "href": "lessons/22.html",
+    "title": "22차시. 문서 만들기 (Docs)",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>22차시. 문서 만들기 (Docs)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/22.html#따라하기",
+    "href": "lessons/22.html#따라하기",
+    "title": "22차시. 문서 만들기 (Docs)",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>22차시. 문서 만들기 (Docs)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/22.html#실습",
+    "href": "lessons/22.html#실습",
+    "title": "22차시. 문서 만들기 (Docs)",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>22차시. 문서 만들기 (Docs)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/22.html#질문과-답변",
+    "href": "lessons/22.html#질문과-답변",
+    "title": "22차시. 문서 만들기 (Docs)",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>22차시. 문서 만들기 (Docs)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/22.html#정리",
+    "href": "lessons/22.html#정리",
+    "title": "22차시. 문서 만들기 (Docs)",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>22</span>  <span class='chapter-title'>22차시. 문서 만들기 (Docs)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/23.html",
+    "href": "lessons/23.html",
+    "title": "23차시. 발표자료 만들기 (Slides)",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>23차시. 발표자료 만들기 (Slides)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/23.html#따라하기",
+    "href": "lessons/23.html#따라하기",
+    "title": "23차시. 발표자료 만들기 (Slides)",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>23차시. 발표자료 만들기 (Slides)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/23.html#실습",
+    "href": "lessons/23.html#실습",
+    "title": "23차시. 발표자료 만들기 (Slides)",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>23차시. 발표자료 만들기 (Slides)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/23.html#질문과-답변",
+    "href": "lessons/23.html#질문과-답변",
+    "title": "23차시. 발표자료 만들기 (Slides)",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>23차시. 발표자료 만들기 (Slides)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/23.html#정리",
+    "href": "lessons/23.html#정리",
+    "title": "23차시. 발표자료 만들기 (Slides)",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>23</span>  <span class='chapter-title'>23차시. 발표자료 만들기 (Slides)</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/24.html",
+    "href": "lessons/24.html",
+    "title": "24차시. 표와 간단한 대시보드",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>24차시. 표와 간단한 대시보드</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/24.html#따라하기",
+    "href": "lessons/24.html#따라하기",
+    "title": "24차시. 표와 간단한 대시보드",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>24차시. 표와 간단한 대시보드</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/24.html#실습",
+    "href": "lessons/24.html#실습",
+    "title": "24차시. 표와 간단한 대시보드",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>24차시. 표와 간단한 대시보드</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/24.html#질문과-답변",
+    "href": "lessons/24.html#질문과-답변",
+    "title": "24차시. 표와 간단한 대시보드",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>24차시. 표와 간단한 대시보드</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/24.html#정리",
+    "href": "lessons/24.html#정리",
+    "title": "24차시. 표와 간단한 대시보드",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>24</span>  <span class='chapter-title'>24차시. 표와 간단한 대시보드</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/25.html",
+    "href": "lessons/25.html",
+    "title": "25차시. 실습: 제안서 패키지 만들기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>25차시. 실습: 제안서 패키지 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/25.html#따라하기",
+    "href": "lessons/25.html#따라하기",
+    "title": "25차시. 실습: 제안서 패키지 만들기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>25차시. 실습: 제안서 패키지 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/25.html#실습",
+    "href": "lessons/25.html#실습",
+    "title": "25차시. 실습: 제안서 패키지 만들기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>25차시. 실습: 제안서 패키지 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/25.html#질문과-답변",
+    "href": "lessons/25.html#질문과-답변",
+    "title": "25차시. 실습: 제안서 패키지 만들기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>25차시. 실습: 제안서 패키지 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/25.html#정리",
+    "href": "lessons/25.html#정리",
+    "title": "25차시. 실습: 제안서 패키지 만들기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "5부. 결과물 만들기",
+      "<span class='chapter-number'>25</span>  <span class='chapter-title'>25차시. 실습: 제안서 패키지 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/26.html",
+    "href": "lessons/26.html",
+    "title": "26차시. 지침(Instructions)과 응답 스타일",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>26차시. 지침(Instructions)과 응답 스타일</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/26.html#따라하기",
+    "href": "lessons/26.html#따라하기",
+    "title": "26차시. 지침(Instructions)과 응답 스타일",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>26차시. 지침(Instructions)과 응답 스타일</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/26.html#실습",
+    "href": "lessons/26.html#실습",
+    "title": "26차시. 지침(Instructions)과 응답 스타일",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>26차시. 지침(Instructions)과 응답 스타일</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/26.html#질문과-답변",
+    "href": "lessons/26.html#질문과-답변",
+    "title": "26차시. 지침(Instructions)과 응답 스타일",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>26차시. 지침(Instructions)과 응답 스타일</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/26.html#정리",
+    "href": "lessons/26.html#정리",
+    "title": "26차시. 지침(Instructions)과 응답 스타일",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>26</span>  <span class='chapter-title'>26차시. 지침(Instructions)과 응답 스타일</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/27.html",
+    "href": "lessons/27.html",
+    "title": "27차시. 메모리 관리",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>27</span>  <span class='chapter-title'>27차시. 메모리 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/27.html#따라하기",
+    "href": "lessons/27.html#따라하기",
+    "title": "27차시. 메모리 관리",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>27</span>  <span class='chapter-title'>27차시. 메모리 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/27.html#실습",
+    "href": "lessons/27.html#실습",
+    "title": "27차시. 메모리 관리",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>27</span>  <span class='chapter-title'>27차시. 메모리 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/27.html#질문과-답변",
+    "href": "lessons/27.html#질문과-답변",
+    "title": "27차시. 메모리 관리",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>27</span>  <span class='chapter-title'>27차시. 메모리 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/27.html#정리",
+    "href": "lessons/27.html#정리",
+    "title": "27차시. 메모리 관리",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>27</span>  <span class='chapter-title'>27차시. 메모리 관리</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/28.html",
+    "href": "lessons/28.html",
+    "title": "28차시. 프로젝트 만들기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>28</span>  <span class='chapter-title'>28차시. 프로젝트 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/28.html#따라하기",
+    "href": "lessons/28.html#따라하기",
+    "title": "28차시. 프로젝트 만들기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>28</span>  <span class='chapter-title'>28차시. 프로젝트 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/28.html#실습",
+    "href": "lessons/28.html#실습",
+    "title": "28차시. 프로젝트 만들기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>28</span>  <span class='chapter-title'>28차시. 프로젝트 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/28.html#질문과-답변",
+    "href": "lessons/28.html#질문과-답변",
+    "title": "28차시. 프로젝트 만들기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>28</span>  <span class='chapter-title'>28차시. 프로젝트 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/28.html#정리",
+    "href": "lessons/28.html#정리",
+    "title": "28차시. 프로젝트 만들기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>28</span>  <span class='chapter-title'>28차시. 프로젝트 만들기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/29.html",
+    "href": "lessons/29.html",
+    "title": "29차시. 프로젝트 지식과 지침 설계",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>29</span>  <span class='chapter-title'>29차시. 프로젝트 지식과 지침 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/29.html#따라하기",
+    "href": "lessons/29.html#따라하기",
+    "title": "29차시. 프로젝트 지식과 지침 설계",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>29</span>  <span class='chapter-title'>29차시. 프로젝트 지식과 지침 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/29.html#실습",
+    "href": "lessons/29.html#실습",
+    "title": "29차시. 프로젝트 지식과 지침 설계",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>29</span>  <span class='chapter-title'>29차시. 프로젝트 지식과 지침 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/29.html#질문과-답변",
+    "href": "lessons/29.html#질문과-답변",
+    "title": "29차시. 프로젝트 지식과 지침 설계",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>29</span>  <span class='chapter-title'>29차시. 프로젝트 지식과 지침 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/29.html#정리",
+    "href": "lessons/29.html#정리",
+    "title": "29차시. 프로젝트 지식과 지침 설계",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>29</span>  <span class='chapter-title'>29차시. 프로젝트 지식과 지침 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/30.html",
+    "href": "lessons/30.html",
+    "title": "30차시. 실습: 내 업무 프로젝트 세팅",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>30</span>  <span class='chapter-title'>30차시. 실습: 내 업무 프로젝트 세팅</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/30.html#따라하기",
+    "href": "lessons/30.html#따라하기",
+    "title": "30차시. 실습: 내 업무 프로젝트 세팅",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>30</span>  <span class='chapter-title'>30차시. 실습: 내 업무 프로젝트 세팅</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/30.html#실습",
+    "href": "lessons/30.html#실습",
+    "title": "30차시. 실습: 내 업무 프로젝트 세팅",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>30</span>  <span class='chapter-title'>30차시. 실습: 내 업무 프로젝트 세팅</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/30.html#질문과-답변",
+    "href": "lessons/30.html#질문과-답변",
+    "title": "30차시. 실습: 내 업무 프로젝트 세팅",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>30</span>  <span class='chapter-title'>30차시. 실습: 내 업무 프로젝트 세팅</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/30.html#정리",
+    "href": "lessons/30.html#정리",
+    "title": "30차시. 실습: 내 업무 프로젝트 세팅",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "6부. 나에게 맞추기",
+      "<span class='chapter-number'>30</span>  <span class='chapter-title'>30차시. 실습: 내 업무 프로젝트 세팅</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/31.html",
+    "href": "lessons/31.html",
+    "title": "31차시. 커넥터로 앱 연결하기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>31</span>  <span class='chapter-title'>31차시. 커넥터로 앱 연결하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/31.html#따라하기",
+    "href": "lessons/31.html#따라하기",
+    "title": "31차시. 커넥터로 앱 연결하기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>31</span>  <span class='chapter-title'>31차시. 커넥터로 앱 연결하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/31.html#실습",
+    "href": "lessons/31.html#실습",
+    "title": "31차시. 커넥터로 앱 연결하기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>31</span>  <span class='chapter-title'>31차시. 커넥터로 앱 연결하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/31.html#질문과-답변",
+    "href": "lessons/31.html#질문과-답변",
+    "title": "31차시. 커넥터로 앱 연결하기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>31</span>  <span class='chapter-title'>31차시. 커넥터로 앱 연결하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/31.html#정리",
+    "href": "lessons/31.html#정리",
+    "title": "31차시. 커넥터로 앱 연결하기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>31</span>  <span class='chapter-title'>31차시. 커넥터로 앱 연결하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/32.html",
+    "href": "lessons/32.html",
+    "title": "32차시. 스킬 사용하기",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>32차시. 스킬 사용하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/32.html#따라하기",
+    "href": "lessons/32.html#따라하기",
+    "title": "32차시. 스킬 사용하기",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>32차시. 스킬 사용하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/32.html#실습",
+    "href": "lessons/32.html#실습",
+    "title": "32차시. 스킬 사용하기",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>32차시. 스킬 사용하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/32.html#질문과-답변",
+    "href": "lessons/32.html#질문과-답변",
+    "title": "32차시. 스킬 사용하기",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>32차시. 스킬 사용하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/32.html#정리",
+    "href": "lessons/32.html#정리",
+    "title": "32차시. 스킬 사용하기",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>32</span>  <span class='chapter-title'>32차시. 스킬 사용하기</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/33.html",
+    "href": "lessons/33.html",
+    "title": "33차시. 작업 맡기기와 예약 작업",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>33차시. 작업 맡기기와 예약 작업</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/33.html#따라하기",
+    "href": "lessons/33.html#따라하기",
+    "title": "33차시. 작업 맡기기와 예약 작업",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>33차시. 작업 맡기기와 예약 작업</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/33.html#실습",
+    "href": "lessons/33.html#실습",
+    "title": "33차시. 작업 맡기기와 예약 작업",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>33차시. 작업 맡기기와 예약 작업</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/33.html#질문과-답변",
+    "href": "lessons/33.html#질문과-답변",
+    "title": "33차시. 작업 맡기기와 예약 작업",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>33차시. 작업 맡기기와 예약 작업</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/33.html#정리",
+    "href": "lessons/33.html#정리",
+    "title": "33차시. 작업 맡기기와 예약 작업",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>33</span>  <span class='chapter-title'>33차시. 작업 맡기기와 예약 작업</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/34.html",
+    "href": "lessons/34.html",
+    "title": "34차시. 보안, 개인정보, 회사 규정",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>34차시. 보안, 개인정보, 회사 규정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/34.html#따라하기",
+    "href": "lessons/34.html#따라하기",
+    "title": "34차시. 보안, 개인정보, 회사 규정",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>34차시. 보안, 개인정보, 회사 규정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/34.html#실습",
+    "href": "lessons/34.html#실습",
+    "title": "34차시. 보안, 개인정보, 회사 규정",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>34차시. 보안, 개인정보, 회사 규정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/34.html#질문과-답변",
+    "href": "lessons/34.html#질문과-답변",
+    "title": "34차시. 보안, 개인정보, 회사 규정",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>34차시. 보안, 개인정보, 회사 규정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/34.html#정리",
+    "href": "lessons/34.html#정리",
+    "title": "34차시. 보안, 개인정보, 회사 규정",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>34</span>  <span class='chapter-title'>34차시. 보안, 개인정보, 회사 규정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/35.html",
+    "href": "lessons/35.html",
+    "title": "35차시. 실습: 반복 업무 자동화 시나리오",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>35차시. 실습: 반복 업무 자동화 시나리오</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/35.html#따라하기",
+    "href": "lessons/35.html#따라하기",
+    "title": "35차시. 실습: 반복 업무 자동화 시나리오",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>35차시. 실습: 반복 업무 자동화 시나리오</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/35.html#실습",
+    "href": "lessons/35.html#실습",
+    "title": "35차시. 실습: 반복 업무 자동화 시나리오",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>35차시. 실습: 반복 업무 자동화 시나리오</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/35.html#질문과-답변",
+    "href": "lessons/35.html#질문과-답변",
+    "title": "35차시. 실습: 반복 업무 자동화 시나리오",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>35차시. 실습: 반복 업무 자동화 시나리오</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/35.html#정리",
+    "href": "lessons/35.html#정리",
+    "title": "35차시. 실습: 반복 업무 자동화 시나리오",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "7부. 확장 기능 맛보기",
+      "<span class='chapter-number'>35</span>  <span class='chapter-title'>35차시. 실습: 반복 업무 자동화 시나리오</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/36.html",
+    "href": "lessons/36.html",
+    "title": "36차시. 현장 실무 1: 사무와 행정",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>36차시. 현장 실무 1: 사무와 행정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/36.html#따라하기",
+    "href": "lessons/36.html#따라하기",
+    "title": "36차시. 현장 실무 1: 사무와 행정",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>36차시. 현장 실무 1: 사무와 행정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/36.html#실습",
+    "href": "lessons/36.html#실습",
+    "title": "36차시. 현장 실무 1: 사무와 행정",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>36차시. 현장 실무 1: 사무와 행정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/36.html#질문과-답변",
+    "href": "lessons/36.html#질문과-답변",
+    "title": "36차시. 현장 실무 1: 사무와 행정",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>36차시. 현장 실무 1: 사무와 행정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/36.html#정리",
+    "href": "lessons/36.html#정리",
+    "title": "36차시. 현장 실무 1: 사무와 행정",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>36</span>  <span class='chapter-title'>36차시. 현장 실무 1: 사무와 행정</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/37.html",
+    "href": "lessons/37.html",
+    "title": "37차시. 현장 실무 2: 마케팅과 콘텐츠",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>37차시. 현장 실무 2: 마케팅과 콘텐츠</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/37.html#따라하기",
+    "href": "lessons/37.html#따라하기",
+    "title": "37차시. 현장 실무 2: 마케팅과 콘텐츠",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>37차시. 현장 실무 2: 마케팅과 콘텐츠</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/37.html#실습",
+    "href": "lessons/37.html#실습",
+    "title": "37차시. 현장 실무 2: 마케팅과 콘텐츠",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>37차시. 현장 실무 2: 마케팅과 콘텐츠</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/37.html#질문과-답변",
+    "href": "lessons/37.html#질문과-답변",
+    "title": "37차시. 현장 실무 2: 마케팅과 콘텐츠",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>37차시. 현장 실무 2: 마케팅과 콘텐츠</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/37.html#정리",
+    "href": "lessons/37.html#정리",
+    "title": "37차시. 현장 실무 2: 마케팅과 콘텐츠",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>37</span>  <span class='chapter-title'>37차시. 현장 실무 2: 마케팅과 콘텐츠</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/38.html",
+    "href": "lessons/38.html",
+    "title": "38차시. 현장 실무 3: 교육과 강의 준비",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>38차시. 현장 실무 3: 교육과 강의 준비</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/38.html#따라하기",
+    "href": "lessons/38.html#따라하기",
+    "title": "38차시. 현장 실무 3: 교육과 강의 준비",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>38차시. 현장 실무 3: 교육과 강의 준비</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/38.html#실습",
+    "href": "lessons/38.html#실습",
+    "title": "38차시. 현장 실무 3: 교육과 강의 준비",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>38차시. 현장 실무 3: 교육과 강의 준비</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/38.html#질문과-답변",
+    "href": "lessons/38.html#질문과-답변",
+    "title": "38차시. 현장 실무 3: 교육과 강의 준비",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>38차시. 현장 실무 3: 교육과 강의 준비</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/38.html#정리",
+    "href": "lessons/38.html#정리",
+    "title": "38차시. 현장 실무 3: 교육과 강의 준비",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>38</span>  <span class='chapter-title'>38차시. 현장 실무 3: 교육과 강의 준비</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/39.html",
+    "href": "lessons/39.html",
+    "title": "39차시. 현장 실무 4: 나만의 활용 설계",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>39차시. 현장 실무 4: 나만의 활용 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/39.html#따라하기",
+    "href": "lessons/39.html#따라하기",
+    "title": "39차시. 현장 실무 4: 나만의 활용 설계",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>39차시. 현장 실무 4: 나만의 활용 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/39.html#실습",
+    "href": "lessons/39.html#실습",
+    "title": "39차시. 현장 실무 4: 나만의 활용 설계",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>39차시. 현장 실무 4: 나만의 활용 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/39.html#질문과-답변",
+    "href": "lessons/39.html#질문과-답변",
+    "title": "39차시. 현장 실무 4: 나만의 활용 설계",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>39차시. 현장 실무 4: 나만의 활용 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/39.html#정리",
+    "href": "lessons/39.html#정리",
+    "title": "39차시. 현장 실무 4: 나만의 활용 설계",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>39</span>  <span class='chapter-title'>39차시. 현장 실무 4: 나만의 활용 설계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/40.html",
+    "href": "lessons/40.html",
+    "title": "40차시. 최종 발표와 다음 단계",
+    "section": "",
+    "text": "핵심 개념",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>40차시. 최종 발표와 다음 단계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/40.html#따라하기",
+    "href": "lessons/40.html#따라하기",
+    "title": "40차시. 최종 발표와 다음 단계",
+    "section": "따라하기",
+    "text": "따라하기\n\n\n\n\n\n\n힌트화면 위치 (2026년 12월 기준)\n\n\n\n메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>40차시. 최종 발표와 다음 단계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/40.html#실습",
+    "href": "lessons/40.html#실습",
+    "title": "40차시. 최종 발표와 다음 단계",
+    "section": "실습",
+    "text": "실습",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>40차시. 최종 발표와 다음 단계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/40.html#질문과-답변",
+    "href": "lessons/40.html#질문과-답변",
+    "title": "40차시. 최종 발표와 다음 단계",
+    "section": "질문과 답변",
+    "text": "질문과 답변\n\n\n\n\n\n\n힌트Q.",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>40차시. 최종 발표와 다음 단계</span>"
+    ]
+  },
+  {
+    "objectID": "lessons/40.html#정리",
+    "href": "lessons/40.html#정리",
+    "title": "40차시. 최종 발표와 다음 단계",
+    "section": "정리",
+    "text": "정리",
+    "crumbs": [
+      "8부. 현장 실무 종합",
+      "<span class='chapter-number'>40</span>  <span class='chapter-title'>40차시. 최종 발표와 다음 단계</span>"
+    ]
+  }
+]
