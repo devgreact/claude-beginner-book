@@ -1,0 +1,100 @@
+project:
+  type: book
+
+lang: ko
+
+book:
+  title: "Claude 현장 실무 활용 - 초급"
+  subtitle: "40시간 과정 교재"
+  author: "Jung"
+  date: "2026-12"
+  search: true
+  sidebar:
+    style: docked
+    collapse-level: 3
+  chapters:
+    - index.qmd
+    - part: "1부. 시작하기"
+      chapters:
+        [
+          lessons/01.qmd,
+          lessons/02.qmd,
+          lessons/03.qmd,
+          lessons/04.qmd,
+          lessons/05.qmd,
+        ]
+    - part: "2부. 프롬프트 기초"
+      chapters:
+        [
+          lessons/06.qmd,
+          lessons/07.qmd,
+          lessons/08.qmd,
+          lessons/09.qmd,
+          lessons/10.qmd,
+        ]
+    - part: "3부. 파일과 자료"
+      chapters:
+        [
+          lessons/11.qmd,
+          lessons/12.qmd,
+          lessons/13.qmd,
+          lessons/14.qmd,
+          lessons/15.qmd,
+        ]
+    - part: "4부. 웹 검색과 리서치"
+      chapters:
+        [
+          lessons/16.qmd,
+          lessons/17.qmd,
+          lessons/18.qmd,
+          lessons/19.qmd,
+          lessons/20.qmd,
+        ]
+    - part: "5부. 결과물 만들기"
+      chapters:
+        [
+          lessons/21.qmd,
+          lessons/22.qmd,
+          lessons/23.qmd,
+          lessons/24.qmd,
+          lessons/25.qmd,
+        ]
+    - part: "6부. 나에게 맞추기"
+      chapters:
+        [
+          lessons/26.qmd,
+          lessons/27.qmd,
+          lessons/28.qmd,
+          lessons/29.qmd,
+          lessons/30.qmd,
+        ]
+    - part: "7부. 확장 기능 맛보기"
+      chapters:
+        [
+          lessons/31.qmd,
+          lessons/32.qmd,
+          lessons/33.qmd,
+          lessons/34.qmd,
+          lessons/35.qmd,
+        ]
+    - part: "8부. 현장 실무 종합"
+      chapters:
+        [
+          lessons/36.qmd,
+          lessons/37.qmd,
+          lessons/38.qmd,
+          lessons/39.qmd,
+          lessons/40.qmd,
+        ]
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    lightbox: true
+    toc: true
+    number-sections: false
+    grid:
+      sidebar-width: 320px # 왼쪽 목차 폭 (기본 250px)
+      body-width: 860px # 본문 폭
+      margin-width: 220px # 오른쪽 목차 폭

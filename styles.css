@@ -1,0 +1,110 @@
+/* ===== 글꼴 ===== */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding&display=swap");
+
+/* ===== 본문 ===== */
+body {
+  font-family: "Pretendard", sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Pretendard", sans-serif;
+  font-weight: 700;
+}
+
+/* 차시 큰 단원(## 1. 이론 등) 구분선 */
+main h2 {
+  margin-top: 3rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* ===== 코드 / 프롬프트 예시 ===== */
+code,
+pre {
+  font-family: "Nanum Gothic Coding", monospace;
+  font-size: 15px;
+}
+
+/* 따라하기 프롬프트 박스 강조 */
+div.sourceCode {
+  border-left: 4px solid #2563eb;
+  background: #f8fafc;
+}
+
+/* ===== 표 ===== */
+table {
+  font-size: 15px;
+}
+table th {
+  background: #f1f5f9;
+  white-space: nowrap;
+}
+table td {
+  vertical-align: top;
+}
+
+/* ===== 콜아웃 ===== */
+.callout {
+  border-radius: 8px;
+}
+.callout .callout-title-container {
+  font-weight: 700;
+}
+
+/* 나란히 놓인 콜아웃 높이 맞추기 */
+.quarto-layout-row .callout {
+  height: calc(100% - 1rem);
+}
+
+/* ===== 탭 ===== */
+.panel-tabset .nav-link {
+  font-weight: 600;
+}
+/* ===== 왼쪽 목차 ===== */
+.sidebar-navigation {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+/* 부(큰 단원): 배경 박스 + 굵게 */
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container {
+  background: #eef2ff;
+  border-left: 4px solid #4f46e5;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 14px;
+}
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container a,
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .menu-text {
+  font-weight: 700;
+  color: #1e1b4b;
+}
+
+/* 부와 부 사이 구분선 */
+.sidebar-navigation .sidebar-item-section + .sidebar-item-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 6px;
+}
+
+/* 차시(작은 단원): 들여쓰기 + 회색 */
+.sidebar-navigation .sidebar-section {
+  padding-left: 12px;
+  margin-top: 4px;
+}
+.sidebar-navigation .sidebar-section .sidebar-item a {
+  color: #4b5563;
+  padding: 3px 0;
+}
+
+/* 지금 보고 있는 차시 */
+.sidebar-navigation .sidebar-item a.active {
+  color: #2563eb;
+  font-weight: 700;
+}
