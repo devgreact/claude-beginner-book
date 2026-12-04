@@ -396,11 +396,12 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
   <ul class="collapse">
   <li><a href="#단계.-계정-만들기" id="toc-단계.-계정-만들기" class="nav-link" data-scroll-target="#단계.-계정-만들기">1단계. 계정 만들기</a></li>
-  <li><a href="#단계.-첫-대화-하기" id="toc-단계.-첫-대화-하기" class="nav-link" data-scroll-target="#단계.-첫-대화-하기">2단계. 첫 대화 하기</a></li>
-  <li><a href="#단계.-모델-메뉴-열어-보기" id="toc-단계.-모델-메뉴-열어-보기" class="nav-link" data-scroll-target="#단계.-모델-메뉴-열어-보기">3단계. 모델 메뉴 열어 보기</a></li>
-  <li><a href="#단계.-같은-요청을-두-모델로-보내기" id="toc-단계.-같은-요청을-두-모델로-보내기" class="nav-link" data-scroll-target="#단계.-같은-요청을-두-모델로-보내기">4단계. 같은 요청을 두 모델로 보내기</a></li>
-  <li><a href="#단계.-비교-기록하기" id="toc-단계.-비교-기록하기" class="nav-link" data-scroll-target="#단계.-비교-기록하기">5단계. 비교 기록하기</a></li>
-  <li><a href="#단계.-사용량요금제-화면-보기" id="toc-단계.-사용량요금제-화면-보기" class="nav-link" data-scroll-target="#단계.-사용량요금제-화면-보기">6단계. 사용량·요금제 화면 보기</a></li>
+  <li><a href="#단계.-화면-둘러보기" id="toc-단계.-화면-둘러보기" class="nav-link" data-scroll-target="#단계.-화면-둘러보기">2단계. 화면 둘러보기</a></li>
+  <li><a href="#단계.-첫-대화-하기" id="toc-단계.-첫-대화-하기" class="nav-link" data-scroll-target="#단계.-첫-대화-하기">3단계. 첫 대화 하기</a></li>
+  <li><a href="#단계.-모델-메뉴-열어-보기" id="toc-단계.-모델-메뉴-열어-보기" class="nav-link" data-scroll-target="#단계.-모델-메뉴-열어-보기">4단계. 모델 메뉴 열어 보기</a></li>
+  <li><a href="#단계.-같은-요청을-두-모델로-보내기" id="toc-단계.-같은-요청을-두-모델로-보내기" class="nav-link" data-scroll-target="#단계.-같은-요청을-두-모델로-보내기">5단계. 같은 요청을 두 모델로 보내기</a></li>
+  <li><a href="#단계.-비교-기록하기" id="toc-단계.-비교-기록하기" class="nav-link" data-scroll-target="#단계.-비교-기록하기">6단계. 비교 기록하기</a></li>
+  <li><a href="#단계.-사용량요금제-화면-보기" id="toc-단계.-사용량요금제-화면-보기" class="nav-link" data-scroll-target="#단계.-사용량요금제-화면-보기">7단계. 사용량·요금제 화면 보기</a></li>
   </ul></li>
   <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
   <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
@@ -443,6 +444,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>Claude 모델의 종류와 고르는 기준</li>
 <li>요금제와 사용량 한도(5시간·1주)</li>
+<li>첫 화면의 메뉴 위치 알기</li>
 <li>계정 만들고 첫 대화 하기</li>
 </ul>
 </div>
@@ -793,35 +795,100 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </section>
-<section id="단계.-첫-대화-하기" class="level3">
-<h3 class="anchored" data-anchor-id="단계.-첫-대화-하기">2단계. 첫 대화 하기</h3>
-<p>아래 문장을 입력하고 보냅니다.</p>
-<pre class="text"><code>안녕하세요. 저는 A군청 교육 운영 담당자입니다. 오늘 Claude를 처음 써 봅니다. 제 업무에서 Claude에게 맡기면 좋을 일 3가지를 한 줄씩 알려 주세요.</code></pre>
-<p><strong>✅ 확인:</strong> 한국어로 된 <strong>3줄 목록</strong>이 나오고, 왼쪽(또는 메뉴)에 대화 기록이 1개 생긴다.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<section id="단계.-화면-둘러보기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-화면-둘러보기">2단계. 화면 둘러보기</h3>
+<p>첫 화면에서 메뉴의 <strong>위치만</strong> 눈으로 확인합니다. 아직 누르지 않아도 됩니다. 오늘 쓰는 것은 ⭐ 표시가 붙은 4가지뿐입니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>위치</th>
+<th>메뉴</th>
+<th>쉬운 뜻</th>
+<th>언제 쓰나</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>왼쪽 위</td>
+<td>⭐ <strong>새로 만들기</strong></td>
+<td>새 대화 열기. 교재의 “새 대화”가 이것</td>
+<td>오늘</td>
+</tr>
+<tr class="even">
+<td>왼쪽</td>
+<td>⭐ <strong>검색</strong> (Ctrl + K)</td>
+<td>지난 대화를 찾기</td>
+<td>오늘</td>
+</tr>
+<tr class="odd">
+<td>왼쪽</td>
+<td>프로젝트</td>
+<td>자료와 지침을 모아 두는 업무 폴더</td>
+<td>29·30차시</td>
+</tr>
+<tr class="even">
+<td>왼쪽</td>
+<td>아티팩트</td>
+<td>Claude가 만든 문서·표·화면 모음</td>
+<td>이 과정에서는 안 씀</td>
+</tr>
+<tr class="odd">
+<td>왼쪽</td>
+<td>예약됨</td>
+<td>정해 둔 시간에 Claude가 할 일</td>
+<td>이 과정에서는 안 씀</td>
+</tr>
+<tr class="even">
+<td>왼쪽</td>
+<td>플러그인</td>
+<td>Claude에 기능을 더하는 곳</td>
+<td>이 과정에서는 안 씀</td>
+</tr>
+<tr class="odd">
+<td>오른쪽 위</td>
+<td>👻 유령 아이콘</td>
+<td>대화 기록에 남지 않는 <strong>임시 대화</strong></td>
+<td>알아만 두기</td>
+</tr>
+<tr class="even">
+<td>가운데</td>
+<td>⭐ <strong>입력창</strong> (＋ 버튼, 모델 이름)</td>
+<td>질문 쓰기, 파일 올리기, 모델 고르기</td>
+<td>오늘 / 08차시</td>
+</tr>
+<tr class="odd">
+<td>왼쪽 아래</td>
+<td>⭐ <strong>내 이름</strong></td>
+<td>설정, 사용량</td>
+<td>오늘 (7단계)</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>왼쪽 메뉴를 <strong>위에서부터 하나씩</strong> 짚으며 표와 맞춰 봅니다.</li>
+<li>오른쪽 위에서 👻 <strong>유령 아이콘</strong>을 찾습니다.</li>
+<li>왼쪽 아래에서 <strong>내 이름</strong>을 찾습니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 왼쪽에서 <strong>새로 만들기·검색</strong>, 오른쪽 위에서 <strong>유령 아이콘</strong>, 왼쪽 아래에서 <strong>내 이름</strong>을 찾았다.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">경고</span>막히면
+노트
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong>Enter를 누르면 바로 보내져요:</strong> 줄을 바꾸려면 <strong>Shift + Enter</strong>를 누릅니다.</li>
-<li><strong>답이 영어로 나와요:</strong> <code>한국어로 답해 주세요</code> 한 줄을 추가해 다시 보냅니다.</li>
-</ul>
+<p>임시 대화는 <strong>기록이 남지 않을 뿐</strong>, 개인정보나 내부 자료를 넣어도 된다는 뜻이 아닙니다. 넣어도 되는 자료인지는 12차시(안전한 사용)에서 배웁니다.</p>
 </div>
 </div>
-</div>
-</section>
-<section id="단계.-모델-메뉴-열어-보기" class="level3">
-<h3 class="anchored" data-anchor-id="단계.-모델-메뉴-열어-보기">3단계. 모델 메뉴 열어 보기</h3>
-<p>입력창 근처의 <strong>모델 이름</strong>(예: Sonnet)을 눌러 메뉴를 엽니다. <strong>아직 바꾸지 않고</strong> 보기만 합니다.</p>
-<p><strong>✅ 확인:</strong> 메뉴에 <strong>Haiku, Sonnet</strong>이 보인다. 무료 계정은 Opus가 잠겨 있거나 유료 표시가 있다.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -834,13 +901,63 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
+<ul>
+<li><strong>왼쪽 메뉴가 안 보여요:</strong> 창이 좁으면 메뉴가 접힙니다. 브라우저 창을 넓히거나, 왼쪽 위의 메뉴 열기 아이콘을 누릅니다.</li>
+<li><strong>메뉴가 표와 달라요:</strong> 계정 종류와 업데이트에 따라 다릅니다. 예약됨·플러그인이 없어도 정상입니다. ⭐ 4가지만 찾으면 됩니다.</li>
+<li><strong>휴대폰 화면은요?</strong> 03차시에서 봅니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-첫-대화-하기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-첫-대화-하기">3단계. 첫 대화 하기</h3>
+<p>아래 문장을 입력하고 보냅니다.</p>
+<pre class="text"><code>안녕하세요. 저는 A군청 교육 운영 담당자입니다. 오늘 Claude를 처음 써 봅니다. 제 업무에서 Claude에게 맡기면 좋을 일 3가지를 한 줄씩 알려 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 한국어로 된 <strong>3줄 목록</strong>이 나오고, 왼쪽(또는 메뉴)에 대화 기록이 1개 생긴다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Enter를 누르면 바로 보내져요:</strong> 줄을 바꾸려면 <strong>Shift + Enter</strong>를 누릅니다.</li>
+<li><strong>답이 영어로 나와요:</strong> <code>한국어로 답해 주세요</code> 한 줄을 추가해 다시 보냅니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-모델-메뉴-열어-보기" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-모델-메뉴-열어-보기">4단계. 모델 메뉴 열어 보기</h3>
+<p>입력창 근처의 <strong>모델 이름</strong>(예: Sonnet)을 눌러 메뉴를 엽니다. <strong>아직 바꾸지 않고</strong> 보기만 합니다.</p>
+<p><strong>✅ 확인:</strong> 메뉴에 <strong>Haiku, Sonnet</strong>이 보인다. 무료 계정은 Opus가 잠겨 있거나 유료 표시가 있다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>메뉴를 못 찾으면 강사 화면을 함께 보며 위치를 확인합니다.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="단계.-같은-요청을-두-모델로-보내기" class="level3">
-<h3 class="anchored" data-anchor-id="단계.-같은-요청을-두-모델로-보내기">4단계. 같은 요청을 두 모델로 보내기</h3>
+<h3 class="anchored" data-anchor-id="단계.-같은-요청을-두-모델로-보내기">5단계. 같은 요청을 두 모델로 보내기</h3>
 <p>📥 <a href="../assets/02/sample-course-info.txt" download="sample-course-info.txt">강좌 정보 내려받기</a> (강사가 메신저로 보내 준 내용을 써도 됩니다)</p>
 <p><strong>① Haiku로 보내기</strong></p>
 <ol type="1">
@@ -860,7 +977,7 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p><strong>✅ 확인:</strong> 대화 기록에 대화 2개가 생기고, 각각 <strong>안내 문자 1개</strong>가 보인다. 둘의 길이·말투·빠진 정보가 조금 다르다.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -869,7 +986,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>강좌 정보를 안 붙이고 보냈어요:</strong> Claude가 날짜·장소를 지어냅니다. 새 대화에서 다시 보냅니다.</li>
@@ -880,7 +997,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 <section id="단계.-비교-기록하기" class="level3">
-<h3 class="anchored" data-anchor-id="단계.-비교-기록하기">5단계. 비교 기록하기</h3>
+<h3 class="anchored" data-anchor-id="단계.-비교-기록하기">6단계. 비교 기록하기</h3>
 <ol type="1">
 <li>나눠 준 <strong>종이 기록지</strong>의 “1. 같은 요청을 두 모델에 보내기” 표를 채웁니다.</li>
 <li>Haiku 문자와 Sonnet 문자를 보며 5줄에 적습니다.</li>
@@ -888,7 +1005,7 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p><strong>✅ 확인:</strong> 기록지의 Haiku·Sonnet 칸이 다 채워졌다.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -897,7 +1014,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>어느 쪽이 정답이에요?</strong> 정답은 없습니다. 조건을 지켰는지, 빠진 정보가 있는지만 봅니다.</li>
@@ -908,7 +1025,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </section>
 <section id="단계.-사용량요금제-화면-보기" class="level3">
-<h3 class="anchored" data-anchor-id="단계.-사용량요금제-화면-보기">6단계. 사용량·요금제 화면 보기</h3>
+<h3 class="anchored" data-anchor-id="단계.-사용량요금제-화면-보기">7단계. 사용량·요금제 화면 보기</h3>
 <ol type="1">
 <li>왼쪽 아래 <strong>내 이름</strong> → <strong>설정</strong> → <strong>사용량</strong>으로 갑니다.</li>
 <li><strong>다시 채워지는 시각</strong>을 기록지 3번에 적습니다.</li>
@@ -929,7 +1046,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -938,7 +1055,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>무료 계정은 사용량 화면이 다를 수 있습니다. 강사 화면으로 대신 봅니다.</p>
 </div>
@@ -971,7 +1088,7 @@ ul.task-list li input[type="checkbox"] {
 [자료나 상황]을 보고 [만들 결과물]을 써 주세요.
 조건: [분량], 읽는 사람은 [대상], [말투]로.</code></pre>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -980,7 +1097,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><strong>결과물은 짧은 것을 고르세요.</strong> 안내 문자, 메일 첫 문단, 회의 공지처럼 5줄 이내가 비교하기 쉽습니다.</li>
@@ -991,7 +1108,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1000,7 +1117,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <section id="모범-답안-모델-비교-기록지-가상-담당자" class="level1 callout-body-container callout-body">
 <h1>모범 답안: 모델 비교 기록지 (가상 담당자)</h1>
 <blockquote class="blockquote">
@@ -1105,7 +1222,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="질문과-답변" class="level2">
 <h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1114,14 +1231,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>시작은 무료로도 됩니다. 다만 사용량이 적어 실습 중에 한도에 닿기 쉽고, Opus를 못 씁니다. 그래서 Pro를 권장합니다. 무료 요금제에서도 Sonnet과 Haiku를 쓸 수 있고, 프로젝트도 5개까지 만들 수 있습니다.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1130,14 +1247,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>큰 모델은 사용량을 더 빨리 씁니다. 가벼운 일까지 큰 모델로 하면 정작 중요한 일을 할 때 한도에 닿습니다. <strong>평소엔 Sonnet</strong>으로 씁니다.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1146,7 +1263,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>다시 채워질 때까지 기다리면 됩니다. 5시간 한도는 첫 메시지부터 5시간 뒤, 주간 한도는 1주일마다 채워집니다. 남은 양과 채워지는 시각은 <strong>설정 &gt; 사용량</strong>에서 봅니다.</p>
 </div>
