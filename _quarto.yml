@@ -14,7 +14,7 @@ book:
     collapse-level: 1
   chapters:
     - index.qmd
-    - part: "1부. 시작하기"
+    - part: "basic"
       chapters:
         [
           lessons/01.qmd,
@@ -30,36 +30,27 @@ book:
           lessons/11.qmd,
           lessons/12.qmd,
         ]
-    - part: "3부. 파일과 자료"
-      chapters: [lessons/13.qmd, lessons/14.qmd, lessons/15.qmd]
-    - part: "4부. 웹 검색과 리서치"
+    - part: "examples"
       chapters:
         [
+          lessons/13.qmd,
+          lessons/14.qmd,
+          lessons/15.qmd,
           lessons/16.qmd,
           lessons/17.qmd,
           lessons/18.qmd,
           lessons/19.qmd,
           lessons/20.qmd,
-        ]
-    - part: "5부. 결과물 만들기"
-      chapters:
-        [
           lessons/21.qmd,
           lessons/22.qmd,
           lessons/23.qmd,
           lessons/24.qmd,
-          lessons/25.qmd,
         ]
-    - part: "6부. 나에게 맞추기"
-      chapters:
-        [
-          lessons/26.qmd,
-          lessons/27.qmd,
-          lessons/28.qmd,
-          lessons/29.qmd,
-          lessons/30.qmd,
-        ]
-    - part: "7부. 확장 기능 맛보기"
+    - part: "job"
+      chapters: [lessons/25.qmd, lessons/26.qmd, lessons/27.qmd, lessons/28.qmd]
+    - part: "project-intro"
+      chapters: [lessons/29.qmd, lessons/30.qmd]
+    - part: "practice"
       chapters:
         [
           lessons/31.qmd,
@@ -67,16 +58,10 @@ book:
           lessons/33.qmd,
           lessons/34.qmd,
           lessons/35.qmd,
-        ]
-    - part: "8부. 현장 실무 종합"
-      chapters:
-        [
           lessons/36.qmd,
-          lessons/37.qmd,
-          lessons/38.qmd,
-          lessons/39.qmd,
-          lessons/40.qmd,
         ]
+    - part: "clinic"
+      chapters: [lessons/37.qmd, lessons/38.qmd, lessons/39.qmd, lessons/40.qmd]
 
 format:
   html:
