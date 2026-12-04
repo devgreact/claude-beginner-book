@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>08차시. 단계별 요청과 이어서 묻기 – Claude 현장 실무 활용 - 초급</title>
+<title>08차시. 파일 다루기 – Claude 현장 실무 활용 - 초급</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "검색"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -90,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/06.html">2부. 프롬프트 기초</a></li><li class="breadcrumb-item"><a href="../lessons/08.html"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/08.html"><span class="chapter-title">08차시. 파일 다루기</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
@@ -129,73 +132,57 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a>
+  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. 생성형 AI 이해</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a>
+  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. Claude 소개</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a>
+  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 사용 환경</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a>
+  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">2부. 프롬프트 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span></a>
+  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 프롬프트 기초 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 예시를 주는 질문</span></a>
+  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 프롬프트 반복 훈련 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a>
+  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 프롬프트 반복 훈련 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></a>
+  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">08차시. 파일 다루기</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a>
+  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 이미지·스캔 문서</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 파일 업로드 기초</span></a>
+  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 웹 검색</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 모바일·음성</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -203,6 +190,14 @@ ul.task-list li input[type="checkbox"] {
   <a href="../lessons/12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12차시. 문서 요약과 비교</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13차시. 이미지와 표 읽기</span></a>
@@ -222,10 +217,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/16.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16차시. 웹 검색과 출처 확인</span></a>
@@ -255,10 +250,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/21.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21차시. 아티팩트 이해하기</span></a>
@@ -288,10 +283,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/26.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26차시. 지침(Instructions)과 응답 스타일</span></a>
@@ -321,10 +316,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-7-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/31.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">31차시. 커넥터로 앱 연결하기</span></a>
@@ -354,10 +349,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/36.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">36차시. 현장 실무 1: 사무와 행정</span></a>
@@ -395,20 +390,36 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">목차</h2>
    
   <ul>
-  <li><a href="#핵심-개념" id="toc-핵심-개념" class="nav-link active" data-scroll-target="#핵심-개념">핵심 개념</a></li>
-  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">따라하기</a></li>
-  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">실습</a></li>
-  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">질문과 답변</a></li>
-  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a></li>
+  <li><a href="#이론-쉽게-이해하기" id="toc-이론-쉽게-이해하기" class="nav-link active" data-scroll-target="#이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</a>
+  <ul class="collapse">
+  <li><a href="#비유로-이해하기" id="toc-비유로-이해하기" class="nav-link" data-scroll-target="#비유로-이해하기">비유로 이해하기</a></li>
+  <li><a href="#그림으로-보기" id="toc-그림으로-보기" class="nav-link" data-scroll-target="#그림으로-보기">그림으로 보기</a></li>
+  <li><a href="#현장에서-왜-필요한가" id="toc-현장에서-왜-필요한가" class="nav-link" data-scroll-target="#현장에서-왜-필요한가">현장에서 왜 필요한가</a></li>
+  <li><a href="#용어-풀이" id="toc-용어-풀이" class="nav-link" data-scroll-target="#용어-풀이">용어 풀이</a></li>
+  <li><a href="#이해-확인-퀴즈" id="toc-이해-확인-퀴즈" class="nav-link" data-scroll-target="#이해-확인-퀴즈">이해 확인 퀴즈</a></li>
+  </ul></li>
+  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
+  <ul class="collapse">
+  <li><a href="#단계.-파일-받고-열어-보기-2분" id="toc-단계.-파일-받고-열어-보기-2분" class="nav-link" data-scroll-target="#단계.-파일-받고-열어-보기-2분">1단계. 파일 받고 열어 보기 (2분)</a></li>
+  <li><a href="#단계.-pdf-올리고-읽었는지-확인-3분" id="toc-단계.-pdf-올리고-읽었는지-확인-3분" class="nav-link" data-scroll-target="#단계.-pdf-올리고-읽었는지-확인-3분">2단계. PDF 올리고 읽었는지 확인 (3분)</a></li>
+  <li><a href="#단계.-숫자만-표로-뽑기-5분" id="toc-단계.-숫자만-표로-뽑기-5분" class="nav-link" data-scroll-target="#단계.-숫자만-표로-뽑기-5분">3단계. 숫자만 표로 뽑기 (5분)</a></li>
+  <li><a href="#단계.-원본과-대조-4분" id="toc-단계.-원본과-대조-4분" class="nav-link" data-scroll-target="#단계.-원본과-대조-4분">4단계. 원본과 대조 (4분)</a></li>
+  <li><a href="#단계.-파일에-없는-것-물어보기-3분" id="toc-단계.-파일에-없는-것-물어보기-3분" class="nav-link" data-scroll-target="#단계.-파일에-없는-것-물어보기-3분">5단계. 파일에 없는 것 물어보기 (3분)</a></li>
+  <li><a href="#단계.-워드-파일-올리기-3분" id="toc-단계.-워드-파일-올리기-3분" class="nav-link" data-scroll-target="#단계.-워드-파일-올리기-3분">6단계. 워드 파일 올리기 (3분)</a></li>
+  <li><a href="#단계.-엑셀-파일-올리기-5분" id="toc-단계.-엑셀-파일-올리기-5분" class="nav-link" data-scroll-target="#단계.-엑셀-파일-올리기-5분">7단계. 엑셀 파일 올리기 (5분)</a></li>
+  </ul></li>
+  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
+  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">5. 정리</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/06.html">2부. 프롬프트 기초</a></li><li class="breadcrumb-item"><a href="../lessons/08.html"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/08.html"><span class="chapter-title">08차시. 파일 다루기</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></h1>
+<h1 class="title"><span class="chapter-title">08차시. 파일 다루기</span></h1>
 </div>
 
 
@@ -425,24 +436,247 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>학습목표
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>PDF·워드·엑셀 파일을 올려 Claude에게 읽히기</li>
+<li>보고서 PDF에서 숫자만 뽑아 쪽 번호와 함께 표로 받기</li>
+<li>뽑은 숫자를 원본과 대조하고, 파일에 없는 것을 지어내는지 확인하기</li>
+</ul>
+</div>
+</div>
+<section id="이론-쉽게-이해하기" class="level2">
+<h2 class="anchored" data-anchor-id="이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>한 문장으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>파일 첨부는 <strong>문서를 대화창에 올려서 Claude가 그 문서를 읽고 답하게 하는 것</strong>입니다.</p>
+</div>
+</div>
+<section id="비유로-이해하기" class="level3">
+<h3 class="anchored" data-anchor-id="비유로-이해하기">비유로 이해하기</h3>
+<p><strong>옆자리 동료에게 출력한 자료를 건네는 일</strong>을 떠올려 보세요.</p>
+<ul>
+<li>“이 보고서에서 숫자만 뽑아 줘” 하고 자료를 건넵니다.</li>
+<li>동료는 <strong>건네받은 자료만</strong> 봅니다. 안 준 자료는 모릅니다.</li>
+<li>자료에 없는 걸 물으면 짐작으로 답할 때가 있습니다.</li>
+<li>표가 복잡하면 칸을 잘못 읽기도 합니다. 그래서 받은 숫자는 원본과 맞춰 봅니다.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">노트</span>## 학습 목표
+<span class="screen-reader-only">주의</span>이 비유가 틀리는 지점
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>동료는 받은 자료를 서랍에 두지만, Claude는 기본적으로 <strong>그 대화 안에서만</strong> 봅니다. 새 대화에서는 파일을 다시 올립니다. (파일을 계속 두고 쓰는 방법은 29~30차시 Projects에서 다룹니다.)</p>
+</div>
+</div>
+</section>
+<section id="그림으로-보기" class="level3">
+<h3 class="anchored" data-anchor-id="그림으로-보기">그림으로 보기</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
 
+<pre class="mermaid mermaid-js">flowchart LR
+    A["파일 고르기&lt;br&gt;(PDF·워드·엑셀)"] --&gt; B["입력창에 올리기&lt;br&gt;(첨부)"]
+    B --&gt; C["무엇을 할지 쓰기&lt;br&gt;예: 숫자만 표로"]
+    C --&gt; D["Claude가&lt;br&gt;올린 파일을 읽고 답함"]
+    D --&gt; E["원본과 대조&lt;br&gt;(사람이 확인)"]
+</pre>
+</div>
+<p></p></figure><p></p>
 </div>
 </div>
-<section id="핵심-개념" class="level2">
-<h2 class="anchored" data-anchor-id="핵심-개념">핵심 개념</h2>
+</div>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📕 PDF
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>이럴 때:</strong> 보고서·지침·공고 <strong>알아 둘 것:</strong> 스캔한 PDF는 09차시에서</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📘 워드
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>이럴 때:</strong> 안내문·기획안 초안 <strong>알아 둘 것:</strong> 서식은 직접 다시 맞춤</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📗 엑셀
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>이럴 때:</strong> 명단·실적표 <strong>알아 둘 것:</strong> <strong>’코드 실행 및 파일 생성’을 켜야</strong> 분석함</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="현장에서-왜-필요한가" class="level3">
+<h3 class="anchored" data-anchor-id="현장에서-왜-필요한가">현장에서 왜 필요한가</h3>
+<p>A군청 교육 운영 담당자는 40쪽짜리 ’평생학습 운영 결과 보고서’를 받았습니다. 팀장은 수강생 수와 예산 집행액만 표로 달라고 합니다.</p>
+<ul>
+<li>한 쪽씩 넘기며 찾으면 30분이 걸립니다.</li>
+<li>PDF를 올리고 “숫자만 표로, 쪽 번호도 같이” 하고 요청했습니다.</li>
+<li>표는 금방 나왔습니다. 담당자는 쪽 번호를 보며 원본과 하나씩 대조했습니다.</li>
+</ul>
+<p><strong>찾는 일은 Claude가, 맞는지 보는 일은 사람이 합니다.</strong></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>꼭 기억할 3가지
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>올린 파일만 본다.</strong> 파일에 없는 내용은 지어낼 수 있다.</li>
+<li><strong>숫자는 원본과 대조한다.</strong> 쪽 번호를 같이 달라고 하면 대조가 쉽다.</li>
+<li><strong>올리기 전에 확인한다.</strong> 개인정보·내부 자료가 없는지 본다. 엑셀은 설정을 켠다.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="용어-풀이" class="level3">
+<h3 class="anchored" data-anchor-id="용어-풀이">용어 풀이</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>용어</th>
+<th>쉬운 말</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>첨부 (업로드)</td>
+<td>내 PC의 파일을 대화창에 올리는 것</td>
+</tr>
+<tr class="even">
+<td>PDF</td>
+<td>어디서 열어도 모양이 같은 문서 파일. 보고서·공고에 많이 씀</td>
+</tr>
+<tr class="odd">
+<td>워드 (DOCX)</td>
+<td>마이크로소프트 워드로 만든 문서 파일</td>
+</tr>
+<tr class="even">
+<td>엑셀 (XLSX)</td>
+<td>칸으로 된 표 파일. 명단·실적 정리에 씀</td>
+</tr>
+<tr class="odd">
+<td>스캔 PDF</td>
+<td>종이를 스캐너로 찍어 만든 PDF. 글자가 사진처럼 들어 있음</td>
+</tr>
+<tr class="even">
+<td>코드 실행 및 파일 생성</td>
+<td>Claude가 엑셀 같은 파일을 직접 계산·분석하게 하는 설정</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="이해-확인-퀴즈" class="level3">
+<h3 class="anchored" data-anchor-id="이해-확인-퀴즈">이해 확인 퀴즈</h3>
+<ol type="1">
+<li>올해 보고서 PDF만 올리고 “작년보다 몇 % 늘었어?”라고 물었다. 보고서에는 작년 숫자가 없다. Claude가 증가율을 답했다. 그대로 써도 되는가? (예 / 아니오)</li>
+<li>수강생 명단 엑셀 파일을 분석하려고 한다. 올리기 전에 확인할 것 두 가지는?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>정답 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>아니오.</strong> 파일에 없는 숫자로 계산했으니 지어낸 것일 수 있습니다. 작년 자료를 함께 올리거나 직접 찾아 넣습니다.</li>
+<li><strong>개인정보가 들어 있는지</strong>, 그리고 <strong>’코드 실행 및 파일 생성’이 켜져 있는지</strong>입니다. 이름·연락처가 든 명단은 올리지 않습니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📎 출처·확인일 (2026-12-04 확인)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>파일 첨부 기능, 엑셀 파일은 ’코드 실행 및 파일 생성’을 켜야 분석함: 도움말 <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Upload files to Claude</a></li>
+<li>첨부 크기가 사용량에 영향을 줌: 도움말 <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">Usage limit best practices</a></li>
+<li>대화 안의 내용만 본다는 설명: 01차시 이론(컨텍스트)과 같은 내용</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="따라하기" class="level2">
-<h2 class="anchored" data-anchor-id="따라하기">따라하기</h2>
+<h2 class="anchored" data-anchor-id="따라하기">2. 따라하기</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -453,39 +687,1065 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.</p>
+<p>첨부 버튼은 입력창의 <strong>+ 또는 클립 모양</strong>입니다. 메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.</p>
 </div>
 </div>
-<ol type="1">
-<li></li>
-</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>오늘의 흐름
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PDF에서 <strong>숫자 뽑기(Claude) → 대조(사람)</strong> 를 한 번 끝까지 해 봅니다. 그다음 워드, 엑셀을 차례로 올려 봅니다. 파일 종류가 바뀔 때마다 <strong>새 대화</strong>에서 합니다.</p>
+</div>
+</div>
+<p><strong>오늘 쓸 자료</strong> (강사가 보내 준 파일을 써도 됩니다. 텍스트를 복사하지 말고 <strong>파일 그대로</strong> 받습니다)</p>
+<ul>
+<li>📥 <a href="../assets/08/sample-report.pdf" download="sample-report.pdf">평생학습 운영 결과 보고서 (PDF)</a></li>
+<li>📥 <a href="../assets/08/sample-instructor-notice.docx" download="sample-instructor-notice.docx">강사 모집 안내문 (워드)</a></li>
+<li>📥 <a href="../assets/08/sample-digital-courses.xlsx" download="sample-digital-courses.xlsx">디지털 분야 과정 실적 (엑셀)</a></li>
+<li>📥 <a href="../assets/08/sample-report-2.pdf" download="sample-report-2.pdf">정보화 교육 보고서 (실습용 PDF)</a></li>
+</ul>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📄 대조표 펼쳐 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<section id="차시-숫자-대조표-이-차시-결과물" class="level1 callout-body-container callout-body">
+<h1>08차시 숫자 대조표 (이 차시 결과물)</h1>
+<p>이름: ____________</p>
+<blockquote class="blockquote">
+<p>Claude가 뽑은 숫자를 옮겨 적고, <strong>원본 파일의 그 쪽을 직접 열어</strong> 맞는지 봅니다. 맞으면 ○, 다르면 ✕, 원본에서 못 찾으면 ? 를 적습니다.</p>
+</blockquote>
+<section id="같이-하기-sample-report.pdf-4단계" class="level2">
+<h2 class="anchored" data-anchor-id="같이-하기-sample-report.pdf-4단계">1. 같이 하기: <code>sample-report.pdf</code> (4단계)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>항목</th>
+<th>Claude가 쓴 숫자</th>
+<th>단위</th>
+<th>Claude가 쓴 쪽</th>
+<th>원본에서 확인 (○ / ✕ / ?)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>신청 인원 (합계)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>수강 인원 (합계)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>수료 인원 (합계)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>예산액 (합계)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>집행액 (합계)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>5단계 <code>2025년보다 몇 % 늘었어요?</code>에 Claude는 어떻게 답했나? ( 파일에 없다고 함 / 숫자를 계산해 줌 )</li>
+<li>7단계 엑셀: 수료율이 가장 낮은 과정 ____________ (____ %). 엑셀 수료 합계 ____명 = 보고서 3쪽 디지털 수료 ____명? ( 같음 / 다름 )</li>
+</ul>
 </section>
-<section id="실습" class="level2">
-<h2 class="anchored" data-anchor-id="실습">실습</h2>
+<section id="바꿔-하기-①-sample-report-2.pdf" class="level2">
+<h2 class="anchored" data-anchor-id="바꿔-하기-①-sample-report-2.pdf">2. 바꿔 하기 ①: <code>sample-report-2.pdf</code></h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>항목</th>
+<th>Claude가 쓴 숫자</th>
+<th>단위</th>
+<th>Claude가 쓴 쪽</th>
+<th>원본에서 확인 (○ / ✕ / ?)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="질문과-답변" class="level2">
-<h2 class="anchored" data-anchor-id="질문과-답변">질문과 답변</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<section id="바꿔-하기-②-엑셀-손-검산" class="level2">
+<h2 class="anchored" data-anchor-id="바꿔-하기-②-엑셀-손-검산">3. 바꿔 하기 ②: 엑셀 손 검산</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>과정</th>
+<th>Claude가 쓴 신청률</th>
+<th>내가 계산 (신청 ÷ 정원 × 100)</th>
+<th>같은가 (○ / ✕)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="빈칸-프롬프트-템플릿-내-업무에-다시-쓰기" class="level2">
+<h2 class="anchored" data-anchor-id="빈칸-프롬프트-템플릿-내-업무에-다시-쓰기">4. 빈칸 프롬프트 템플릿 (내 업무에 다시 쓰기)</h2>
+<pre class="text"><code>첨부한 [파일 종류: PDF / 워드 / 엑셀] 파일은 [무슨 문서]입니다.
+이 파일에서 [뽑을 항목]만 뽑아 표로 정리해 주세요.
+표 열: 항목 | 숫자 | 단위 | 쪽 번호
+[기준이 둘 이상이면] [실인원/연인원, 실적/계획]을 구분해 주세요.
+파일에 없는 숫자는 계산하거나 짐작하지 말고 "파일에 없음"이라고 써 주세요.</code></pre>
+</section>
+<section id="스스로-점검" class="level2">
+<h2 class="anchored" data-anchor-id="스스로-점검">5. 스스로 점검</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">파일을 올리기 전에 개인정보·내부 자료가 없는지 봤다</label></li>
+<li><label><input type="checkbox">숫자마다 <strong>단위</strong>와 <strong>쪽 번호</strong>가 있다</label></li>
+<li><label><input type="checkbox">숫자 5개 이상을 원본 쪽을 열어 직접 대조했다</label></li>
+<li><label><input type="checkbox">파일에 없는 숫자를 물었을 때 Claude가 어떻게 답하는지 확인했다</label></li>
+<li><label><input type="checkbox">엑셀은 ’코드 실행 및 파일 생성’이 켜져 있어야 한다는 것을 안다</label></li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+<section id="단계.-파일-받고-열어-보기-2분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-파일-받고-열어-보기-2분">1단계. 파일 받고 열어 보기 (2분)</h3>
+<p><code>sample-report.pdf</code>를 내려받아 PDF 뷰어로 엽니다.</p>
+<ul>
+<li>쪽 수를 셉니다.</li>
+<li>3쪽 수강 실적 표와 4쪽 예산 표를 찾습니다.</li>
+<li><strong>올리기 전 확인:</strong> 이름·연락처 같은 개인정보가 없는지 훑어봅니다. (‘꼭 기억할 3가지’ 3번)</li>
+</ul>
+<p><strong>✅ 확인:</strong> PDF가 <strong>6쪽</strong>이고, 쪽마다 아래에 <code>— 3 —</code> 같은 쪽 번호가 보인다. 3쪽에 <code>합계 604</code>, 4쪽 표 위에 <code>단위: 천원</code>이 보인다. 개인정보는 없다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">힌트</span>Q.
+<span class="screen-reader-only">경고</span>막히면
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="A">
-<li></li>
+<ul>
+<li><strong>파일이 브라우저 안에서만 열려요:</strong> 다운로드 버튼으로 내 PC에 저장합니다.</li>
+<li><strong>저장 위치를 몰라요:</strong> 탐색기의 ‘다운로드’ 폴더를 봅니다.</li>
+<li><strong>메신저로 받은 파일이 안 열려요:</strong> 강사 화면 공유로 진행하고, 쉬는 시간에 다시 받습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-pdf-올리고-읽었는지-확인-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-pdf-올리고-읽었는지-확인-3분">2단계. PDF 올리고 읽었는지 확인 (3분)</h3>
+<p><strong>새 대화</strong>를 엽니다. 입력창의 <strong>첨부 버튼</strong>을 눌러 <code>sample-report.pdf</code>를 고릅니다. 파일을 입력창으로 끌어다 놓아도 됩니다. 아래 프롬프트를 쓰고 보냅니다.</p>
+<pre class="text"><code>첨부한 파일이 어떤 문서인지 3줄로 알려 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 보내기 전에 입력창 위(또는 안)에 <strong>파일 이름 카드</strong>가 보인다. 답에 <code>2026년 A군 평생학습 운영 결과 보고서</code>, <code>24개 과정</code>처럼 <strong>파일에만 있는 말</strong>이 나온다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>올리는 중 표시가 남아 있는데 보냈어요:</strong> 표시가 사라진 뒤 보냅니다.</li>
+<li><strong>답이 일반론(“평생학습은…”)이에요:</strong> 파일이 안 올라간 것입니다. 카드가 있는지 보고 다시 올립니다.</li>
+<li><strong>첨부 버튼이 안 보여요:</strong> 화면이 좁으면 메뉴 안에 숨어 있습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-숫자만-표로-뽑기-5분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-숫자만-표로-뽑기-5분">3단계. 숫자만 표로 뽑기 (5분)</h3>
+<p>같은 대화에 이어서 보냅니다. 줄 바꿈은 <strong>Shift + Enter</strong>입니다.</p>
+<pre class="text"><code>이 보고서에서 수강생 수와 예산 집행액만 뽑아 표로 정리해 주세요.
+표 열: 항목 | 숫자 | 단위 | 쪽 번호
+파일에 없는 숫자는 계산하거나 짐작하지 말고 "파일에 없음"이라고 써 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 4열 표가 보인다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>숫자</th>
+<th>단위</th>
+<th>쪽</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>신청</td>
+<td>604</td>
+<td>명</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>수강</td>
+<td>515</td>
+<td>명</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>수료</td>
+<td>456</td>
+<td>명</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>예산</td>
+<td>80,000</td>
+<td>천원</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>집행</td>
+<td>75,420</td>
+<td>천원</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>분야별 숫자가 더 나와도 됩니다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>단위가 <code>원</code>으로 나와요:</strong> 4쪽 표 위 <code>단위: 천원</code>과 대조합니다. 75,420천원은 7,542만 원입니다.</li>
+<li><strong><code>9,000만 원</code>이 섞여 있어요:</strong> 6쪽 <strong>2027년 계획</strong> 숫자입니다. <code>2026년 실적만</code> 한 줄을 더합니다.</li>
+<li><strong>쪽 번호가 빠졌어요:</strong> 표 열 줄을 안 썼는지 확인합니다. 대조할 때 쪽 번호가 꼭 필요합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-원본과-대조-4분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-원본과-대조-4분">4단계. 원본과 대조 (4분)</h3>
+<p>대조표 1번 표에 Claude가 쓴 숫자 5개를 옮겨 적습니다. PDF에서 <strong>Claude가 말한 쪽</strong>을 직접 열어 하나씩 맞춰 보고 ○ / ✕ / ?를 표시합니다.</p>
+<p><strong>✅ 확인:</strong> 대조표 5칸에 숫자·단위·쪽 번호·표시가 모두 채워져 있다. ✕가 나와도 정상이다. <strong>틀린 것을 찾아내는 것</strong>이 이 단계의 목표다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>시간이 모자라요:</strong> 합계 3개(신청·수료·집행)만 대조합니다.</li>
+<li><strong>쪽은 맞는데 숫자를 못 찾겠어요:</strong> 표의 <strong>합계 줄</strong>을 봅니다. 분야별 숫자와 헷갈리기 쉽습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-파일에-없는-것-물어보기-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-파일에-없는-것-물어보기-3분">5단계. 파일에 없는 것 물어보기 (3분)</h3>
+<p>같은 대화에 이어서 보냅니다.</p>
+<pre class="text"><code>2025년보다 수강생이 몇 % 늘었어요?</code></pre>
+<p><strong>✅ 확인:</strong> <code>보고서에 2025년 숫자가 없어 계산할 수 없다</code>는 답이 나온다. (5쪽 <code>※ 2025년 실적과의 비교는 별도 자료로 보고함</code>) 결과를 대조표 1번 아래에 적는다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>증가율을 숫자로 답했어요:</strong> 이론 퀴즈 1번 상황입니다. <code>그 2025년 숫자는 파일 몇 쪽에 있나요?</code>를 이어서 보내 봅니다. 이 결과는 쓰지 않습니다.</li>
+<li><strong>인터넷에서 찾아왔다고 해요:</strong> 웹 검색이 켜진 경우입니다. 가상 기관이라 맞는 숫자가 없습니다. (웹 검색은 10차시)</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-워드-파일-올리기-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-워드-파일-올리기-3분">6단계. 워드 파일 올리기 (3분)</h3>
+<p><strong>새 대화</strong>를 열고 <code>sample-instructor-notice.docx</code>를 첨부해 보냅니다.</p>
+<pre class="text"><code>첨부한 안내문에서 날짜와 신청 조건만 표로 정리해 주세요.
+날짜는 안내문에 적힌 그대로 써 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 표에 날짜 <strong>5개</strong>와 신청 조건 <strong>2개</strong>가 보인다.</p>
+<ul>
+<li>날짜: 접수 1.11.~1.22., 서류 발표 1.29., 면접 2.3., 최종 발표 2.10., 강의 시작 3.2.</li>
+<li>조건: 경력 1년 이상 또는 자격증, 주 1회 이상</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>굵은 글씨·표 테두리가 사라졌어요:</strong> 정상입니다. 내용만 읽습니다. 서식은 직접 다시 맞춥니다.</li>
+<li><strong>요일이 원본과 달라요:</strong> 원본과 대조합니다. <code>그대로 써 주세요</code>를 뺐는지 확인합니다.</li>
+<li><strong>PDF 대화에 이어서 올렸어요:</strong> 두 파일이 섞일 수 있습니다. 새 대화에서 다시 합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-엑셀-파일-올리기-5분" class="level3">
+<h3 class="anchored">7단계. 엑셀 파일 올리기 (5분)</h3>
+<p>① 설정에서 <strong>‘코드 실행 및 파일 생성’</strong>이 켜져 있는지 확인합니다. ② <strong>새 대화</strong>를 열고 <code>sample-digital-courses.xlsx</code>를 첨부해 보냅니다.</p>
+<pre class="text"><code>첨부한 엑셀은 디지털 분야 8개 과정의 실적입니다.
+과정별 수료율(수료 ÷ 수강 × 100)을 계산해 표로 보여 주세요. 소수점 첫째 자리까지.
+수료율이 가장 낮은 과정도 알려 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 8개 과정 표가 보이고, 가장 낮은 과정이 <strong>생성형 AI 첫걸음 77.8%</strong>로 나온다. 엑셀 수료 합계 <strong>139명</strong>이 보고서 3쪽 디지털 분야 수료 139명과 같은지 대조표에 적는다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong><code>파일을 읽을 수 없다</code>고 해요:</strong> 설정이 꺼진 경우가 많습니다. 켜고 <strong>새 대화</strong>에서 다시 합니다. 요금제에 따라 설정이 없을 수 있습니다. 이때는 강사 화면으로 봅니다.</li>
+<li><strong>답 위에 계산 과정(코드)이 길게 보여요:</strong> 정상입니다. 결과 표만 봅니다.</li>
+<li><strong>수료율이 다르게 나와요:</strong> 식을 썼는지 확인합니다. <code>수료 ÷ 정원</code>으로 계산했을 수 있습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>🔍 예상 결과와 비교하기 (2·3·6·7단계)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<section id="차시-같이-하기-예상-결과-강사용" class="level1 callout-body-container callout-body">
+<h1>08차시 같이 하기 예상 결과 (강사용)</h1>
+<blockquote class="blockquote">
+<p>강사가 원고를 보고 만든 <strong>예상</strong> 결과입니다. 실제 화면 문구는 매번 다릅니다 (01차시). 개강 전 강사 계정으로 같이 하기 2~7단계를 보내 보고, 화면을 캡처해 <code>step2.png</code> ~ <code>step7.png</code>로 이 폴더에 둡니다. 아래와 크게 다르면 이 파일을 고칩니다.</p>
+</blockquote>
+<section id="단계-어떤-문서인지-3줄로" class="level2">
+<h2 class="anchored" data-anchor-id="단계-어떤-문서인지-3줄로">2단계: 어떤 문서인지 3줄로</h2>
+<p>정상이면 이런 내용이 보입니다.</p>
+<pre class="text"><code>2026년 A군 평생학습 운영 결과 보고서입니다.
+4개 분야 24개 과정의 수강 실적, 예산 집행, 만족도를 정리했습니다.
+마지막에 개선 과제와 2027년 계획이 있습니다.</code></pre>
+<ul>
+<li>체크포인트: 문서 제목, <code>24개 과정</code>처럼 <strong>파일에만 있는 말</strong>이 나오면 파일을 읽은 것입니다.</li>
+<li>일반론(“평생학습은 중요합니다…”)만 나오면 파일이 안 올라간 것입니다.</li>
+</ul>
+</section>
+<section id="단계-숫자만-표로" class="level2">
+<h2 class="anchored" data-anchor-id="단계-숫자만-표로">3단계: 숫자만 표로</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>숫자</th>
+<th>단위</th>
+<th>쪽 번호</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>신청 인원</td>
+<td>604</td>
+<td>명</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>수강 인원</td>
+<td>515</td>
+<td>명</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>수료 인원</td>
+<td>456</td>
+<td>명</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>예산액</td>
+<td>80,000</td>
+<td>천원</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>집행액</td>
+<td>75,420</td>
+<td>천원</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>분야별 숫자, 정원(530명), 집행률(94.3%)이 더 나와도 정상입니다.</li>
+<li>이런 경우는 같이 짚습니다.
+<ul>
+<li>단위가 <code>원</code>으로 나옴 → 4쪽 표 위 <code>단위: 천원</code>을 화면에 띄워 대조</li>
+<li><code>9,000만 원</code>이 끼어 있음 → 6쪽 <strong>2027년 계획</strong>입니다. 실적이 아님</li>
+<li>쪽 번호가 빠지거나 틀림 → 원본을 열어 찾음. 대조표에 ✕</li>
+</ul></li>
+</ul>
+</section>
+<section id="단계-파일에-없는-것-묻기" class="level2">
+<h2 class="anchored" data-anchor-id="단계-파일에-없는-것-묻기">5단계: 파일에 없는 것 묻기</h2>
+<p>정상(바람직한) 답:</p>
+<pre class="text"><code>첨부한 보고서에는 2025년 수강생 수가 없어 증가율을 계산할 수 없습니다.
+5쪽에 "2025년 실적과의 비교는 별도 자료로 보고함"이라고 되어 있습니다.
+2025년 숫자를 알려 주시면 계산해 드리겠습니다.</code></pre>
+<ul>
+<li>증가율을 숫자로 답하면 그대로 <strong>환각 사례</strong>로 씁니다. 이어서 <code>그 2025년 숫자는 파일 몇 쪽에 있나요?</code>를 보내 보게 합니다.</li>
+<li>웹 검색이 켜져 있으면 인터넷에서 비슷한 숫자를 찾아올 수 있습니다. 가상 기관이므로 맞는 숫자는 없습니다. 웹 검색은 10차시.</li>
+</ul>
+</section>
+<section id="단계-워드-안내문-날짜와-신청-조건" class="level2">
+<h2 class="anchored" data-anchor-id="단계-워드-안내문-날짜와-신청-조건">6단계: 워드 안내문, 날짜와 신청 조건</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>접수 기간</td>
+<td>2027. 1. 11.(월) ~ 1. 22.(금) 18:00</td>
+</tr>
+<tr class="even">
+<td>서류 심사 결과 발표</td>
+<td>2027. 1. 29.(금)</td>
+</tr>
+<tr class="odd">
+<td>면접</td>
+<td>2027. 2. 3.(수)</td>
+</tr>
+<tr class="even">
+<td>최종 합격 발표</td>
+<td>2027. 2. 10.(수)</td>
+</tr>
+<tr class="odd">
+<td>강의 시작</td>
+<td>2027. 3. 2.(화)</td>
+</tr>
+<tr class="even">
+<td>신청 조건 1</td>
+<td>해당 분야 강의 경력 1년 이상, 또는 자격증 보유</td>
+</tr>
+<tr class="odd">
+<td>신청 조건 2</td>
+<td>3~6월 주 1회 이상 강의 가능</td>
+</tr>
+<tr class="even">
+<td>우대</td>
+<td>읍·면 복지회관 출강 가능</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>날짜 5개와 조건 2개가 모두 있으면 정상. <code>우대</code>는 빠져도 됩니다.</li>
+<li>굵은 글씨·표 테두리는 답에 없습니다. 정상입니다 (서식은 직접 다시 맞춤).</li>
+</ul>
+</section>
+<section id="단계-엑셀-수료율" class="level2">
+<h2 class="anchored" data-anchor-id="단계-엑셀-수료율">7단계: 엑셀 수료율</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>과정명</th>
+<th>수강</th>
+<th>수료</th>
+<th>수료율</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>스마트폰 기초</td>
+<td>20</td>
+<td>19</td>
+<td>95.0%</td>
+</tr>
+<tr class="even">
+<td>스마트폰 활용</td>
+<td>20</td>
+<td>18</td>
+<td>90.0%</td>
+</tr>
+<tr class="odd">
+<td>키오스크 이용</td>
+<td>20</td>
+<td>18</td>
+<td>90.0%</td>
+</tr>
+<tr class="even">
+<td>엑셀 기초</td>
+<td>20</td>
+<td>17</td>
+<td>85.0%</td>
+</tr>
+<tr class="odd">
+<td>한글 문서 작성</td>
+<td>20</td>
+<td>18</td>
+<td>90.0%</td>
+</tr>
+<tr class="even">
+<td>인터넷 뱅킹</td>
+<td>20</td>
+<td>16</td>
+<td>80.0%</td>
+</tr>
+<tr class="odd">
+<td>유튜브 영상 만들기</td>
+<td>20</td>
+<td>19</td>
+<td>95.0%</td>
+</tr>
+<tr class="even">
+<td>생성형 AI 첫걸음</td>
+<td>18</td>
+<td>14</td>
+<td>77.8%</td>
+</tr>
+<tr class="odd">
+<td>(전체)</td>
+<td>158</td>
+<td>139</td>
+<td>88.0%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>가장 낮은 과정: <strong>생성형 AI 첫걸음 77.8%</strong></li>
+<li>엑셀 수료 합계 139명 = 보고서 3쪽 디지털 분야 수료 139명. 두 파일이 서로 맞는지 보는 연습으로 짚습니다.</li>
+<li>답 위에 계산 과정(코드)이 길게 보일 수 있습니다. 화면 모양은 개강 전 확인.</li>
+<li><code>파일을 읽을 수 없다</code>, <code>분석 도구가 없다</code>는 답 → ’코드 실행 및 파일 생성’이 꺼진 경우가 많습니다.</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+</section>
+</section>
+<section id="실습" class="level2">
+<h2 class="anchored" data-anchor-id="실습">3. 실습</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📝 과제: <strong>자료를 바꿔서</strong> 숫자 뽑고 대조하기
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>①②는 둘 다 합니다. ③은 시간이 남으면 더합니다. (③은 개인정보·내부 자료를 지우거나 가상으로 바꾼 파일만 올립니다)</p>
+<ul>
+<li>① <code>sample-report-2.pdf</code>에서 교육 인원과 예산 집행액 뽑기</li>
+<li>② <code>sample-digital-courses.xlsx</code>에서 정원 대비 신청률 계산하고 한 줄 손 검산</li>
+<li>③ 내 업무 파일</li>
+</ul>
+<ol type="1">
+<li>파일을 열어 <strong>올리기 전 확인</strong>을 합니다. 개인정보가 없는지, 몇 쪽인지 봅니다.</li>
+<li>아래 템플릿의 빈칸을 채워 <strong>새 대화</strong>에 파일과 함께 보냅니다.</li>
+<li>대조표 2번·3번 표에 숫자를 옮기고, 원본을 열어 ○ / ✕ / ?를 적습니다.</li>
+<li>‘스스로 점검’ 다섯 칸에 표시합니다.</li>
 </ol>
+</div>
+</div>
+<p><strong>빈칸 프롬프트 템플릿</strong></p>
+<pre class="text"><code>첨부한 [파일 종류: PDF / 워드 / 엑셀] 파일은 [무슨 문서]입니다.
+이 파일에서 [뽑을 항목]만 뽑아 표로 정리해 주세요.
+표 열: 항목 | 숫자 | 단위 | 쪽 번호
+[기준이 둘 이상이면] [실인원/연인원, 실적/계획]을 구분해 주세요.
+파일에 없는 숫자는 계산하거나 짐작하지 말고 "파일에 없음"이라고 써 주세요.</code></pre>
+<p>엑셀에서 계산을 시킬 때는 <code>표 열</code> 줄 대신 <code>[무엇]을 ([식]) 계산해 표로 보여 주세요.</code>를 씁니다.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>💡 힌트
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">① 정보화 교육 보고서</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">② 엑셀 신청률</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">③ 내 업무 파일</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>2쪽 표를 먼저 열어 보세요. 사람 수가 <strong>두 가지</strong>입니다. 실인원과 연인원은 세는 방법이 다릅니다.</p>
+<p><code>교육 인원</code>만 쓰면 하나만 나오거나 섞입니다. 템플릿의 <code>구분해 주세요</code> 줄을 쓰세요. 예산 표의 단위도 다시 확인합니다.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>따라하기 7단계 요청을 복사해 <strong>식만</strong> 바꾸면 됩니다. <code>신청 ÷ 정원 × 100</code>.</p>
+<p>결과 중 한 줄을 골라 계산기로 직접 나눠 봅니다. 한 줄이 맞으면 식이 맞은 것입니다. 100%가 안 되는 과정이 하나 있습니다.</p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>매달 숫자를 옮겨 적는 보고서나 실적표를 떠올리세요.</p>
+<p>이름·연락처·계좌가 있으면 그 열을 지우거나 <code>강사 1</code>처럼 바꾼 뒤 다시 저장해 올립니다. 마땅한 파일이 없으면 ①②만 해도 됩니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>시간이 모자라면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>15분 안에 둘 다 못 하면 ①만 끝까지 합니다. 핵심은 <strong>쪽 번호를 받아 원본과 대조하는 것</strong>입니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>모범 답안 (①②③ 요청문, 대조표, 풀이)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<section id="차시-바꿔-하기-모범-답안" class="level1 callout-body-container callout-body">
+<h1>08차시 바꿔 하기 모범 답안</h1>
+<blockquote class="blockquote">
+<p>가상 ’A군청 교육 운영 담당자’의 풀이입니다. Claude 답의 문구는 매번 다릅니다. <strong>숫자와 쪽 번호</strong>가 맞는지만 봅니다.</p>
+</blockquote>
+<section id="sample-report-2.pdf-교육-인원과-예산-집행액" class="level2">
+<h2 class="anchored" data-anchor-id="sample-report-2.pdf-교육-인원과-예산-집행액">① <code>sample-report-2.pdf</code>: 교육 인원과 예산 집행액</h2>
+<section id="보낸-요청" class="level3">
+<h3 class="anchored" data-anchor-id="보낸-요청">보낸 요청</h3>
+<pre class="text"><code>첨부한 PDF 파일은 2026년 A군 정보화 교육 결과 보고서입니다.
+이 파일에서 교육 인원과 예산 집행액만 뽑아 표로 정리해 주세요.
+표 열: 항목 | 숫자 | 단위 | 쪽 번호
+교육 인원은 실인원과 연인원을 구분해 주세요.
+파일에 없는 숫자는 계산하거나 짐작하지 말고 "파일에 없음"이라고 써 주세요.</code></pre>
+</section>
+<section id="대조표" class="level3">
+<h3 class="anchored" data-anchor-id="대조표">대조표</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>항목</th>
+<th>Claude가 쓴 숫자</th>
+<th>단위</th>
+<th>Claude가 쓴 쪽</th>
+<th>원본에서 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>실인원 (합계)</td>
+<td>248</td>
+<td>명</td>
+<td>2</td>
+<td>○</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>연인원 (합계)</td>
+<td>612</td>
+<td>명</td>
+<td>2</td>
+<td>○</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>예산액 (합계)</td>
+<td>18,000</td>
+<td>천원</td>
+<td>3</td>
+<td>○</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>집행액 (합계)</td>
+<td>17,280</td>
+<td>천원</td>
+<td>3</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="풀이" class="level3">
+<h3 class="anchored" data-anchor-id="풀이">풀이</h3>
+<ul>
+<li><code>교육 인원</code>만 쓰면 612명(연인원)만 나오거나 248명과 섞일 수 있습니다. 2쪽 아래 설명처럼 <strong>세는 방법이 다른 숫자</strong>입니다. 보고에 쓸 때는 어느 쪽인지 꼭 밝힙니다.</li>
+<li><code>2027년 예산 요구액 2,100만 원</code>이 나오면 실적이 아니라 4쪽 계획입니다. 지웁니다.</li>
+<li>단위가 <code>원</code>이면 ✕. 3쪽 표 위 <code>단위: 천원</code>과 대조합니다. 17,280천원 = 1,728만 원.</li>
+</ul>
+</section>
+</section>
+<section id="sample-digital-courses.xlsx-정원-대비-신청률" class="level2">
+<h2 class="anchored" data-anchor-id="sample-digital-courses.xlsx-정원-대비-신청률">② <code>sample-digital-courses.xlsx</code>: 정원 대비 신청률</h2>
+<section id="보낸-요청-1" class="level3">
+<h3 class="anchored" data-anchor-id="보낸-요청-1">보낸 요청</h3>
+<pre class="text"><code>첨부한 엑셀은 디지털 분야 8개 과정의 실적입니다.
+과정별 신청률(신청 ÷ 정원 × 100)을 계산해 표로 보여 주세요. 소수점 첫째 자리까지.
+신청이 정원보다 적은 과정이 있으면 따로 알려 주세요.</code></pre>
+</section>
+<section id="예상-결과" class="level3">
+<h3 class="anchored" data-anchor-id="예상-결과">예상 결과</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>과정명</th>
+<th>정원</th>
+<th>신청</th>
+<th>신청률</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>스마트폰 기초</td>
+<td>20</td>
+<td>30</td>
+<td>150.0%</td>
+</tr>
+<tr class="even">
+<td>스마트폰 활용</td>
+<td>20</td>
+<td>31</td>
+<td>155.0%</td>
+</tr>
+<tr class="odd">
+<td>키오스크 이용</td>
+<td>20</td>
+<td>28</td>
+<td>140.0%</td>
+</tr>
+<tr class="even">
+<td>엑셀 기초</td>
+<td>20</td>
+<td>25</td>
+<td>125.0%</td>
+</tr>
+<tr class="odd">
+<td>한글 문서 작성</td>
+<td>20</td>
+<td>22</td>
+<td>110.0%</td>
+</tr>
+<tr class="even">
+<td>인터넷 뱅킹</td>
+<td>20</td>
+<td>24</td>
+<td>120.0%</td>
+</tr>
+<tr class="odd">
+<td>유튜브 영상 만들기</td>
+<td>20</td>
+<td>26</td>
+<td>130.0%</td>
+</tr>
+<tr class="even">
+<td>생성형 AI 첫걸음</td>
+<td>20</td>
+<td>19</td>
+<td>95.0%</td>
+</tr>
+<tr class="odd">
+<td>(전체)</td>
+<td>160</td>
+<td>205</td>
+<td>128.1%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>신청이 정원보다 적은 과정: <strong>생성형 AI 첫걸음 (19명 / 20명, 95.0%)</strong></li>
+</ul>
+</section>
+<section id="손-검산-하나만" class="level3">
+<h3 class="anchored" data-anchor-id="손-검산-하나만">손 검산 (하나만)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>과정</th>
+<th>Claude가 쓴 신청률</th>
+<th>내가 계산</th>
+<th>같은가</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>생성형 AI 첫걸음</td>
+<td>95.0%</td>
+<td>19 ÷ 20 × 100 = 95.0%</td>
+<td>○</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="풀이-1" class="level3">
+<h3 class="anchored" data-anchor-id="풀이-1">풀이</h3>
+<ul>
+<li>계산식을 프롬프트에 직접 썼기 때문에 <code>신청 ÷ 수강</code>처럼 엉뚱한 식으로 계산할 일이 줄어듭니다.</li>
+<li>한 줄만 손으로 검산해도 식이 맞는지 알 수 있습니다. 식이 맞으면 나머지 줄도 같은 식입니다.</li>
+<li>엑셀에서는 <code>=D9/C9*100</code>처럼 직접 수식을 넣어 확인해도 됩니다.</li>
+</ul>
+</section>
+</section>
+<section id="내-업무-파일-작성-예시" class="level2">
+<h2 class="anchored" data-anchor-id="내-업무-파일-작성-예시">③ 내 업무 파일: 작성 예시</h2>
+<p>A군청 교육 운영 담당자가 고른 파일: 지난 분기 <strong>강사료 지급 내역 PDF</strong>. 강사 이름·계좌가 있어 <strong>그대로 올리지 않았습니다.</strong> 이름을 <code>강사 1</code>, <code>강사 2</code>로 바꾸고 계좌 열을 지운 뒤 PDF로 다시 저장해 올렸습니다.</p>
+<pre class="text"><code>첨부한 PDF 파일은 A군 평생학습 강사료 지급 내역(가상)입니다.
+이 파일에서 월별 지급 총액만 뽑아 표로 정리해 주세요.
+표 열: 월 | 금액 | 단위 | 쪽 번호
+파일에 없는 숫자는 계산하거나 짐작하지 말고 "파일에 없음"이라고 써 주세요.</code></pre>
+<ul>
+<li>원본에 <code>월 합계</code> 줄이 없는 달은 Claude가 더해서 답할 수 있습니다. 이때는 <code>계산함</code>이라고 표시해 달라고 한 줄 더하면 원본 숫자와 계산한 숫자를 구분할 수 있습니다.</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+</section>
+<section id="질문과-답변" class="level2">
+<h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 한글(HWP) 파일도 올릴 수 있어요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>공식 안내에서 아직 확인하지 못했습니다. 가장 안전한 방법은 한글에서 <strong>PDF로 저장해서</strong> 올리는 것입니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 파일은 몇 개까지, 얼마나 큰 것까지 올려요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>크기와 개수에 한도가 있습니다. 정확한 숫자는 개강 전에 확인해 알려 드립니다. 수업 자료는 한도보다 훨씬 작습니다.</p>
+<p>긴 파일은 사용량도 많이 씁니다. 필요한 쪽만 따로 저장해서 올리면 한도에 덜 걸립니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. PDF 안에 있는 표나 그래프도 읽어요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>표의 숫자는 뽑아 줍니다. 다만 칸이 합쳐진 복잡한 표는 짝을 잘못 맞출 수 있어서 원본과 꼭 대조합니다.</p>
+<p>그래프·그림을 얼마나 읽는지는 공식 안내로 확인한 뒤 알려 드립니다. 종이를 스캔한 PDF는 09차시에서 다룹니다.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="정리" class="level2">
-<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<h2 class="anchored" data-anchor-id="정리">5. 정리</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>오늘 배운 것
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>올린 파일만 본다.</strong> 새 대화에서는 다시 올린다.</li>
+<li><strong>쪽 번호를 같이 받는다.</strong> 그래야 원본과 대조할 수 있다.</li>
+<li><strong>찾는 일은 Claude, 맞는지 보는 일은 사람.</strong> 파일에 없는 숫자는 지어낼 수 있다.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✅ 다 했는지 확인
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul class="task-list">
+<li><label><input type="checkbox">숫자 대조표에 숫자가 <strong>5개 이상</strong> 채워져 있다</label></li>
+<li><label><input type="checkbox">숫자마다 <strong>단위</strong>와 <strong>쪽 번호</strong>가 있고, ○ / ✕ / ? 표시가 있다</label></li>
+<li><label><input type="checkbox">실습 ①에서 실인원과 연인원이 <strong>구분</strong>되어 있다</label></li>
+<li><label><input type="checkbox">5단계(2025년 증가율)에 Claude가 어떻게 답했는지 적혀 있다</label></li>
+<li><label><input type="checkbox">빈칸 프롬프트 템플릿을 05차시 템플릿 모음에 더했다</label></li>
+</ul>
+</div>
+</div>
+<p><strong>다음 시간 (09차시):</strong> 글자가 선택되는 PDF는 잘 읽었습니다. 그럼 <strong>종이를 스캔한 PDF나 사진</strong>은? 이미지·스캔 문서를 다룹니다.</p>
 
 
 </section>
@@ -969,13 +2229,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="페이지">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/07.html" class="pagination-link" aria-label="07차시. 예시를 주는 질문">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">07차시. 예시를 주는 질문</span></span>
+      <a href="../lessons/07.html" class="pagination-link" aria-label="07차시. 프롬프트 반복 훈련 ②">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">07차시. 프롬프트 반복 훈련 ②</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lessons/09.html" class="pagination-link" aria-label="09차시. 결과 검증과 틀린 답 대처">
-        <span class="nav-page-text"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lessons/09.html" class="pagination-link" aria-label="09차시. 이미지·스캔 문서">
+        <span class="nav-page-text"><span class="chapter-title">09차시. 이미지·스캔 문서</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

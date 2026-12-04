@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>04차시. 모델 선택과 사용량 한도 – Claude 현장 실무 활용 - 초급</title>
+<title>04차시. 프롬프트 기초 ① – Claude 현장 실무 활용 - 초급</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "검색"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -90,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/04.html"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/04.html"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
@@ -129,73 +132,57 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a>
+  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. 생성형 AI 이해</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a>
+  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. Claude 소개</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a>
+  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 사용 환경</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a>
+  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">2부. 프롬프트 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span></a>
+  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 프롬프트 기초 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 예시를 주는 질문</span></a>
+  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 프롬프트 반복 훈련 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a>
+  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 프롬프트 반복 훈련 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></a>
+  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 파일 다루기</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a>
+  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 이미지·스캔 문서</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 파일 업로드 기초</span></a>
+  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 웹 검색</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 모바일·음성</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -203,6 +190,14 @@ ul.task-list li input[type="checkbox"] {
   <a href="../lessons/12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12차시. 문서 요약과 비교</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13차시. 이미지와 표 읽기</span></a>
@@ -222,10 +217,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/16.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16차시. 웹 검색과 출처 확인</span></a>
@@ -255,10 +250,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/21.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21차시. 아티팩트 이해하기</span></a>
@@ -288,10 +283,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/26.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26차시. 지침(Instructions)과 응답 스타일</span></a>
@@ -321,10 +316,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-7-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/31.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">31차시. 커넥터로 앱 연결하기</span></a>
@@ -354,10 +349,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/36.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">36차시. 현장 실무 1: 사무와 행정</span></a>
@@ -395,20 +390,36 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">목차</h2>
    
   <ul>
-  <li><a href="#핵심-개념" id="toc-핵심-개념" class="nav-link active" data-scroll-target="#핵심-개념">핵심 개념</a></li>
-  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">따라하기</a></li>
-  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">실습</a></li>
-  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">질문과 답변</a></li>
-  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a></li>
+  <li><a href="#이론-쉽게-이해하기" id="toc-이론-쉽게-이해하기" class="nav-link active" data-scroll-target="#이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</a>
+  <ul class="collapse">
+  <li><a href="#비유로-이해하기" id="toc-비유로-이해하기" class="nav-link" data-scroll-target="#비유로-이해하기">비유로 이해하기</a></li>
+  <li><a href="#그림으로-보기" id="toc-그림으로-보기" class="nav-link" data-scroll-target="#그림으로-보기">그림으로 보기</a></li>
+  <li><a href="#요소-한눈에-보기" id="toc-요소-한눈에-보기" class="nav-link" data-scroll-target="#요소-한눈에-보기">4요소 한눈에 보기</a></li>
+  <li><a href="#나쁜-예와-좋은-예" id="toc-나쁜-예와-좋은-예" class="nav-link" data-scroll-target="#나쁜-예와-좋은-예">나쁜 예와 좋은 예</a></li>
+  <li><a href="#현장에서-왜-필요한가" id="toc-현장에서-왜-필요한가" class="nav-link" data-scroll-target="#현장에서-왜-필요한가">현장에서 왜 필요한가</a></li>
+  <li><a href="#용어-풀이" id="toc-용어-풀이" class="nav-link" data-scroll-target="#용어-풀이">용어 풀이</a></li>
+  <li><a href="#이해-확인-퀴즈" id="toc-이해-확인-퀴즈" class="nav-link" data-scroll-target="#이해-확인-퀴즈">이해 확인 퀴즈</a></li>
+  </ul></li>
+  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
+  <ul class="collapse">
+  <li><a href="#단계.-나쁜-예-보내기-작업만-4분" id="toc-단계.-나쁜-예-보내기-작업만-4분" class="nav-link" data-scroll-target="#단계.-나쁜-예-보내기-작업만-4분">1단계. 나쁜 예 보내기: 작업만 (4분)</a></li>
+  <li><a href="#단계.-맥락-더하기-6분" id="toc-단계.-맥락-더하기-6분" class="nav-link" data-scroll-target="#단계.-맥락-더하기-6분">2단계. 맥락 더하기 (6분)</a></li>
+  <li><a href="#단계.-형식-더하기-5분" id="toc-단계.-형식-더하기-5분" class="nav-link" data-scroll-target="#단계.-형식-더하기-5분">3단계. 형식 더하기 (5분)</a></li>
+  <li><a href="#단계.-역할-더해-4요소-완성하기-5분" id="toc-단계.-역할-더해-4요소-완성하기-5분" class="nav-link" data-scroll-target="#단계.-역할-더해-4요소-완성하기-5분">4단계. 역할 더해 4요소 완성하기 (5분)</a></li>
+  <li><a href="#단계.-나란히-비교하기-5분" id="toc-단계.-나란히-비교하기-5분" class="nav-link" data-scroll-target="#단계.-나란히-비교하기-5분">5단계. 나란히 비교하기 (5분)</a></li>
+  </ul></li>
+  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
+  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">5. 정리</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/04.html"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/04.html"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></h1>
+<h1 class="title"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></h1>
 </div>
 
 
@@ -425,24 +436,338 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>학습목표
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>좋은 프롬프트의 4요소: 역할·맥락·작업·형식</li>
+<li>나쁜 예와 좋은 예 비교하기</li>
+<li>나쁜 프롬프트를 4요소로 고쳐 쓰기</li>
+</ul>
+</div>
+</div>
+<section id="이론-쉽게-이해하기" class="level2">
+<h2 class="anchored" data-anchor-id="이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>한 문장으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>좋은 프롬프트는 <strong>누구처럼, 어떤 상황에서, 무엇을, 어떤 모양으로 할지</strong>를 함께 알려 주는 요청입니다.</p>
+</div>
+</div>
+<section id="비유로-이해하기" class="level3">
+<h3 class="anchored" data-anchor-id="비유로-이해하기">비유로 이해하기</h3>
+<p><strong>현수막 업체에 주문하기</strong>를 떠올려 보세요.</p>
+<p>“현수막 하나 만들어 주세요”라고만 하면 업체는 크기도, 문구도, 색도 모릅니다. 잘 주문하는 사람은 네 가지를 말합니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>요소</th>
+<th>묻는 것</th>
+<th>현수막 주문에서</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>역할</strong></td>
+<td>어느 업체에 맡기나</td>
+<td>“행사 현수막 잘하는 업체”</td>
+</tr>
+<tr class="even">
+<td><strong>맥락</strong></td>
+<td>어떤 상황인가</td>
+<td>“어르신 대상 행사, 군청 정문에 걸 것”</td>
+</tr>
+<tr class="odd">
+<td><strong>작업</strong></td>
+<td>무엇을 해 달라는가</td>
+<td>“행사 알림 현수막 문구와 디자인”</td>
+</tr>
+<tr class="even">
+<td><strong>형식</strong></td>
+<td>어떤 모양으로 받나</td>
+<td>“가로 5m, 한 줄, 글자 크게”</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">노트</span>## 학습 목표
+<span class="screen-reader-only">주의</span>이 비유가 틀리는 지점
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>업체는 모르면 전화로 되묻습니다. Claude는 되묻지 않고 <strong>짐작으로 채울 때가 많습니다.</strong> 그래서 처음부터 알려 줘야 합니다.</p>
+</div>
+</div>
+</section>
+<section id="그림으로-보기" class="level3">
+<h3 class="anchored" data-anchor-id="그림으로-보기">그림으로 보기</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
 
+<pre class="mermaid mermaid-js">flowchart LR
+    R["역할&lt;br&gt;누구처럼"] --&gt; P["프롬프트"]
+    C["맥락&lt;br&gt;어떤 상황에서"] --&gt; P
+    T["작업&lt;br&gt;무엇을"] --&gt; P
+    F["형식&lt;br&gt;어떤 모양으로"] --&gt; P
+    P --&gt; A["원하는 답에&lt;br&gt;가까워짐"]
+</pre>
+</div>
+<p></p></figure><p></p>
 </div>
 </div>
-<section id="핵심-개념" class="level2">
-<h2 class="anchored" data-anchor-id="핵심-개념">핵심 개념</h2>
+</div>
+</section>
+<section id="요소-한눈에-보기" class="level3">
+<h3 class="anchored" data-anchor-id="요소-한눈에-보기">4요소 한눈에 보기</h3>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>🎭 역할: 누구처럼
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude에게 맡기는 입장 <code>공공기관 홍보 담당자처럼</code></p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>📍 맥락: 어떤 상황에서
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>대상, 목적, 지금 상황 <code>어르신 대상, 작년엔 신청자가 적었음</code></p>
+</div>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✍️ 작업: 무엇을
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>해 달라는 일 자체 <code>수강생 모집 안내문을 써 주세요</code></p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>📐 형식: 어떤 모양으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>분량, 목록·표, 말투 <code>제목 1줄, 본문 5줄 이내</code></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="나쁜-예와-좋은-예" class="level3">
+<h3 class="anchored" data-anchor-id="나쁜-예와-좋은-예">나쁜 예와 좋은 예</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">❌ 나쁜 예</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">✅ 좋은 예</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">요소별로 보기</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<pre class="text"><code>교육 안내문 써 줘</code></pre>
+<p>짧지만, Claude가 <strong>대상·분량·말투를 다 짐작</strong>해야 합니다.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<pre class="text"><code>당신은 공공기관 안내문을 쉽게 쓰는 홍보 담당자입니다.
+A군청 평생학습센터가 4월에 어르신 스마트폰 교실을 엽니다. 작년에는 신청자가 적었습니다.
+수강생 모집 안내문을 써 주세요.
+제목 1줄, 본문 5줄 이내. 날짜·장소·문의처는 따로 목록으로.</code></pre>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>요소</th>
+<th>나쁜 예</th>
+<th>좋은 예</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>역할</td>
+<td>(없음)</td>
+<td><code>당신은 공공기관 안내문을 쉽게 쓰는 홍보 담당자입니다.</code></td>
+</tr>
+<tr class="even">
+<td>맥락</td>
+<td>(없음)</td>
+<td><code>A군청 평생학습센터가 4월에 어르신 스마트폰 교실을 엽니다. 작년에는 신청자가 적었습니다.</code></td>
+</tr>
+<tr class="odd">
+<td>작업</td>
+<td><code>교육 안내문 써 줘</code></td>
+<td><code>수강생 모집 안내문을 써 주세요.</code></td>
+</tr>
+<tr class="even">
+<td>형식</td>
+<td>(없음)</td>
+<td><code>제목 1줄, 본문 5줄 이내. 날짜·장소·문의처는 따로 목록으로.</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="현장에서-왜-필요한가" class="level3">
+<h3 class="anchored" data-anchor-id="현장에서-왜-필요한가">현장에서 왜 필요한가</h3>
+<p>A군청 교육 운영 담당자가 <code>교육 안내문 써 줘</code>라고만 보냈습니다. 답은 직장인 대상의 긴 글이었습니다. 어르신용으로, 짧게, 다시 고쳐 달라고 <strong>세 번을 더</strong> 보냈습니다.</p>
+<p>처음부터 <strong>맥락</strong>(어르신 대상)과 <strong>형식</strong>(5줄 이내)을 넣었다면 한 번에 끝났을 일입니다. 고치는 시간보다 <strong>처음 한 줄 더 쓰는 시간</strong>이 짧습니다.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>꼭 기억할 3가지
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>역할·맥락·작업·형식</strong>, 네 가지를 떠올린다.</li>
+<li><strong>가장 자주 빠지는 것은 맥락이다.</strong> 누구에게, 왜 쓰는지 한 줄 넣는다.</li>
+<li><strong>형식을 정하면 고칠 일이 줄어든다.</strong> 분량, 목록·표, 말투를 적는다.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="용어-풀이" class="level3">
+<h3 class="anchored" data-anchor-id="용어-풀이">용어 풀이</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>용어</th>
+<th>쉬운 말</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>프롬프트</td>
+<td>AI에게 보내는 요청 글 (01차시)</td>
+</tr>
+<tr class="even">
+<td>역할</td>
+<td>Claude에게 맡기는 입장. “○○ 담당자처럼”</td>
+</tr>
+<tr class="odd">
+<td>맥락</td>
+<td>일의 배경. 대상, 목적, 지금 상황</td>
+</tr>
+<tr class="even">
+<td>작업</td>
+<td>해 달라는 일 자체. “써 주세요”, “요약해 주세요”</td>
+</tr>
+<tr class="odd">
+<td>형식</td>
+<td>받고 싶은 결과의 모양. 분량, 목록·표, 말투</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="이해-확인-퀴즈" class="level3">
+<h3 class="anchored" data-anchor-id="이해-확인-퀴즈">이해 확인 퀴즈</h3>
+<ol type="1">
+<li><code>회의록 정리해 줘</code>에는 4요소 중 무엇이 있고, 무엇이 빠졌는가?</li>
+<li>다음 중 <strong>맥락</strong>에 해당하는 문장은? ① <code>표로 정리해 주세요</code> ② <code>내일 군수님 보고용입니다</code> ③ <code>요약해 주세요</code></li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>정답 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>작업만 있습니다.</strong> 역할(누구처럼), 맥락(누가 읽는지, 무슨 회의인지), 형식(분량, 목록·표)이 빠졌습니다.</li>
+<li><strong>②.</strong> 누가 왜 읽는지 알려 주는 배경입니다. ①은 형식, ③은 작업입니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📎 출처·확인일 (2026-12-04 확인)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>맥락을 주고, 분명하고 자세하게 요청하면 결과가 좋아짐. Claude를 “유능하지만 우리 업무 방식을 모르는 새 직원”처럼 생각하라는 설명: Claude 개발자 문서 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> (“Be clear and direct”, “Add context to improve performance”)</li>
+<li>원하는 결과 형식과 조건을 구체적으로 쓰기: 같은 문서 (“Be clear and direct”, “Control the format of responses”)</li>
+<li>역할 주기: 같은 문서 (“Give Claude a role”). 단, 문서의 예시는 개발자용 설정(시스템 프롬프트) 기준</li>
+<li>’역할·맥락·작업·형식 4요소’라는 묶음은 이 과정의 정리 방식입니다. 공식 문서의 용어가 아닙니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="따라하기" class="level2">
-<h2 class="anchored" data-anchor-id="따라하기">따라하기</h2>
+<h2 class="anchored" data-anchor-id="따라하기">2. 따라하기</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -453,39 +778,489 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.</p>
+<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.</p>
 </div>
 </div>
-<ol type="1">
-<li></li>
-</ol>
-</section>
-<section id="실습" class="level2">
-<h2 class="anchored" data-anchor-id="실습">실습</h2>
-</section>
-<section id="질문과-답변" class="level2">
-<h2 class="anchored" data-anchor-id="질문과-답변">질문과 답변</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>오늘의 흐름
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>작업만 → <strong>+ 맥락</strong> → <strong>+ 형식</strong> → <strong>+ 역할</strong> → 나란히 비교. 한 단계에 요소를 하나씩 더해 가며 답이 어떻게 바뀌는지 봅니다.</p>
+</div>
+</div>
+<section id="단계.-나쁜-예-보내기-작업만-4분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-나쁜-예-보내기-작업만-4분">1단계. 나쁜 예 보내기: 작업만 (4분)</h3>
+<p><code>claude.ai</code>에서 <strong>새 대화</strong>를 열고 보냅니다.</p>
+<pre class="text"><code>교육 안내문 써 줘</code></pre>
+<p>답을 보며 4요소 중 무엇을 Claude가 <strong>짐작했는지</strong> 소리 내어 짚어 봅니다.</p>
+<p><strong>✅ 확인:</strong> 안내문이 나오지만 교육 이름·날짜·대상이 지어낸 내용이거나 <code>[교육명]</code> 같은 빈칸으로 채워져 있다. 무슨 교육인지 되묻는 답도 정상이다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">힌트</span>Q.
+<span class="screen-reader-only">경고</span>막히면
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="A">
-<li></li>
+<p><strong>“잘 나왔는데요?”</strong> 날짜·장소·대상이 우리 자료와 맞는지 확인해 보세요. 지어낸 내용이 있다면 그게 Claude가 짐작한 부분입니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-맥락-더하기-6분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-맥락-더하기-6분">2단계. 맥락 더하기 (6분)</h3>
+<p>📥 <a href="../assets/04/sample-class-info.txt" download="sample-class-info.txt">교육 개요 내려받기</a> (강사가 메신저로 보내 준 내용을 써도 됩니다)</p>
+<p><strong>새 대화</strong>를 열고 아래 문장을 입력한 뒤, <strong>Shift + Enter</strong>로 줄을 바꿔 교육 개요를 붙여 넣고 보냅니다.</p>
+<pre class="text"><code>아래는 A군청 평생학습센터의 어르신 스마트폰 교실 개요입니다. 작년에는 "어렵겠다"는 걱정 때문에 신청자가 적었습니다. 이 자료로 수강생 모집 안내문을 써 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 날짜(4월 6일~29일), 장소(3층 배움터 1실), 무료·선착순 20명이 자료대로 들어가 있다. 1단계보다 어르신에게 맞춘 말이 보인다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>자료를 안 붙이고 보냈어요:</strong> 날짜를 또 지어냅니다. 새 대화로 다시 보냅니다.</li>
+<li><strong>같은 대화에 이어 썼어요:</strong> 1단계 답이 섞일 수 있습니다. <strong>새 대화</strong>에서 합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-형식-더하기-5분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-형식-더하기-5분">3단계. 형식 더하기 (5분)</h3>
+<p>2단계 질문을 <strong>수정(연필) 아이콘</strong>으로 열고(03차시에서 배운 수정), 끝에 아래 문장을 더해 보냅니다.</p>
+<pre class="text"><code>조건: 제목 1줄, 본문 5줄 이내. 날짜·장소·신청 방법·문의처는 본문 아래 따로 목록으로. 어려운 말 없이 존댓말로.</code></pre>
+<p><strong>✅ 확인:</strong> 제목 1줄 + 짧은 본문 + 목록 4개 모양으로 나온다. 2단계 답보다 짧아진다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>본문이 5줄을 넘어요:</strong> 그대로 두고 4단계로 갑니다. Claude가 조건을 다 지키지 못할 때도 있습니다. 05차시에서 다시 다룹니다.</li>
+<li><strong>수정 아이콘이 안 보여요:</strong> 질문에 마우스를 올려 봅니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-역할-더해-4요소-완성하기-5분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-역할-더해-4요소-완성하기-5분">4단계. 역할 더해 4요소 완성하기 (5분)</h3>
+<p>3단계 질문을 다시 <strong>수정</strong>해서, <strong>맨 앞에</strong> 아래 한 줄을 더해 보냅니다.</p>
+<pre class="text"><code>당신은 공공기관 안내문을 어르신도 읽기 쉽게 쓰는 홍보 담당자입니다.</code></pre>
+<p><strong>✅ 확인:</strong> 4요소(역할·맥락·작업·형식)가 다 들어간 질문 1개와, 걱정을 덜어 주는 말(예: “처음이셔도 괜찮습니다”, “오래된 폰도 됩니다”)이 들어간 안내문이 보인다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>3단계와 차이가 작아요:</strong> 정상입니다. 역할은 말투·관점을 조금 바꾸는 정도입니다. 맥락과 형식의 효과가 더 큽니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-나란히-비교하기-5분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-나란히-비교하기-5분">5단계. 나란히 비교하기 (5분)</h3>
+<p>대화 목록에서 1단계 대화와 4단계 답을 번갈아 열어 보고, 옆 사람과 말로 비교합니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>비교할 것</th>
+<th>1단계 (작업만)</th>
+<th>4단계 (4요소)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 날짜·장소가 맞나</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>② 길이가 알맞나</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>③ 어르신이 읽기 쉬운가</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>✅ 확인:</strong> 세 가지 모두 4단계 답이 낫다고 말할 수 있다.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+중요
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>4단계 답도 날짜·장소는 <strong>자료와 한 번 대조</strong>합니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1단계 대화를 못 찾겠어요:</strong> 대화 목록 맨 위 근처에 있습니다. 제목은 자동으로 붙어 있습니다.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="실습" class="level2">
+<h2 class="anchored" data-anchor-id="실습">3. 실습</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📝 과제: <strong>다른 업무의 나쁜 프롬프트</strong>를 4요소로 고쳐 쓰기
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>아래 활동지의 ①②③ 중 하나를 고릅니다. 시간이 남으면 내 업무의 짧은 요청 하나를 같은 방법으로 고칩니다. (개인정보·내부 자료는 가상으로 바꿔 씁니다)</p>
+<ol type="1">
+<li>고른 나쁜 프롬프트를 <strong>그대로</strong> 새 대화에 보내고 답을 봅니다.</li>
+<li>활동지 고쳐 쓰기 칸에 4요소를 한 줄씩 채웁니다.</li>
+<li>고쳐 쓴 프롬프트를 <strong>새 대화</strong>에 보내고, 1번 답과 비교합니다.</li>
+<li>활동지 ‘스스로 점검’ 네 칸에 표시합니다.</li>
 </ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📄 활동지 펼쳐 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<section id="고쳐-쓸-나쁜-프롬프트-바꿔-하기용" class="level1 callout-body-container callout-body">
+<h1>고쳐 쓸 나쁜 프롬프트 (바꿔 하기용)</h1>
+<blockquote class="blockquote">
+<p>수업용 가상 자료입니다. 셋 중 하나를 골라 역할·맥락·작업·형식 4요소로 고쳐 씁니다.</p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>나쁜 프롬프트</th>
+<th>업무 상황 (가상)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>①</td>
+<td><code>회의록 정리해 줘</code></td>
+<td>A군청 평생학습센터 하반기 강좌 기획 회의. 참석 5명, 메모가 두서없음. 내일 과장님께 보고</td>
+</tr>
+<tr class="even">
+<td>②</td>
+<td><code>민원 답변 써 줘</code></td>
+<td>“스마트폰 교실 신청 기간을 놓쳤는데 들을 수 없나요?”라는 군민 문의. 정원이 이미 찼음</td>
+</tr>
+<tr class="odd">
+<td>③</td>
+<td><code>문자 써 줘</code></td>
+<td>어르신 스마트폰 교실 첫 수업 하루 전, 수강생 20명에게 보낼 안내 문자</td>
+</tr>
+</tbody>
+</table>
+<section id="고쳐-쓰기-칸" class="level2">
+<h2 class="anchored" data-anchor-id="고쳐-쓰기-칸">고쳐 쓰기 칸</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>요소</th>
+<th>내가 쓴 문장</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>역할 (누구처럼)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>맥락 (누구에게, 왜, 지금 상황)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>작업 (무엇을)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>형식 (분량, 목록·표, 말투)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="스스로-점검" class="level2">
+<h2 class="anchored" data-anchor-id="스스로-점검">스스로 점검</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">네 칸이 모두 채워졌다.</label></li>
+<li><label><input type="checkbox">맥락에 <strong>읽는 사람</strong>이 들어 있다.</label></li>
+<li><label><input type="checkbox">형식에 <strong>분량</strong>(몇 줄, 몇 자)이 들어 있다.</label></li>
+<li><label><input type="checkbox">이름·전화번호 같은 실제 개인정보가 없다.</label></li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+<p><strong>빈칸 프롬프트 템플릿</strong></p>
+<pre class="text"><code>당신은 [어떤 일을 잘하는 담당자]입니다.            ← 역할
+[누구에게, 왜, 지금 상황]입니다.                  ← 맥락
+[자료나 상황]을 보고 [무엇]을 써 주세요.           ← 작업
+조건: [분량], [목록·표·문장], [말투]. [꼭 넣을 것]. ← 형식</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>💡 힌트
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>맥락부터 채우세요.</strong> “누가 읽나?”를 먼저 적으면 나머지가 쉽습니다. 예: <code>내일 과장님께 보고할 회의록입니다.</code></li>
+<li><strong>형식에는 숫자를 넣으세요.</strong> <code>짧게</code> 대신 <code>5줄 이내</code>, <code>90자 이내</code>, <code>표 3열(결정사항·담당자·기한)</code>.</li>
+<li><strong>역할은 한 줄이면 됩니다.</strong> <code>민원 답변을 정중하게 쓰는 주무관처럼</code> 정도로 충분합니다. 막히면 마지막에 씁니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>①번(회의록)을 골랐다면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>실제 회의 메모가 없으니, 고쳐 쓴 프롬프트에 <code>[회의 메모를 여기에 붙여 넣기]</code> 자리만 두고 보내도 됩니다. Claude가 메모를 달라고 하거나 양식만 보여 주면 정상입니다. 회의록 정리는 뒤의 현장 예제에서 실제로 해 봅니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>모범 답안 (가상 담당자가 ③ <code>문자 써 줘</code>를 고쳐 쓴 예시)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<section id="바꿔-하기-모범-답안-가상" class="level1 callout-body-container callout-body">
+<h1>바꿔 하기 모범 답안 (가상)</h1>
+<blockquote class="blockquote">
+<p>A군청 교육 운영 담당자가 <code>bad-prompts.md</code>의 ③ <code>문자 써 줘</code>를 4요소로 고쳐 쓴 예시입니다. 모든 내용은 가상입니다.</p>
+</blockquote>
+<section id="고쳐-쓴-프롬프트" class="level2">
+<h2 class="anchored" data-anchor-id="고쳐-쓴-프롬프트">고쳐 쓴 프롬프트</h2>
+<pre class="text"><code>당신은 공공기관 안내 문자를 쉽게 쓰는 교육 담당자입니다.
+A군청 평생학습센터 어르신 스마트폰 교실이 내일(4월 6일 화요일) 첫 수업을 합니다.
+수강생은 65세 이상 어르신 20명이고, 스마트폰이 익숙하지 않은 분이 많습니다.
+수강생에게 보낼 첫 수업 안내 문자를 써 주세요.
+조건: 90자 이내, 존댓말, 어려운 말 없이.
+시간(오전 10시), 장소(평생학습센터 3층 배움터 1실), 준비물(충전한 스마트폰)을 꼭 넣어 주세요.</code></pre>
+</section>
+<section id="요소-점검" class="level2">
+<h2 class="anchored" data-anchor-id="요소-점검">4요소 점검</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>요소</th>
+<th>쓴 문장</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>역할</td>
+<td>공공기관 안내 문자를 쉽게 쓰는 교육 담당자</td>
+</tr>
+<tr class="even">
+<td>맥락</td>
+<td>내일 첫 수업, 65세 이상 어르신 20명, 스마트폰이 익숙하지 않음</td>
+</tr>
+<tr class="odd">
+<td>작업</td>
+<td>첫 수업 안내 문자를 써 주세요</td>
+</tr>
+<tr class="even">
+<td>형식</td>
+<td>90자 이내, 존댓말, 쉬운 말, 시간·장소·준비물 포함</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="받은-답-예시-사람마다-표현은-다를-수-있음" class="level2">
+<h2 class="anchored" data-anchor-id="받은-답-예시-사람마다-표현은-다를-수-있음">받은 답 (예시, 사람마다 표현은 다를 수 있음)</h2>
+<blockquote class="blockquote">
+<p>[A군청] 내일(6일 화) 오전 10시, 평생학습센터 3층 배움터 1실에서 스마트폰 교실이 시작됩니다. 충전한 휴대폰을 꼭 가져오세요.</p>
+</blockquote>
+</section>
+<section id="고친-뒤-달라진-점-메모" class="level2">
+<h2 class="anchored" data-anchor-id="고친-뒤-달라진-점-메모">고친 뒤 달라진 점 (메모)</h2>
+<ul>
+<li>고치기 전(<code>문자 써 줘</code>): 무슨 문자인지 되묻거나, 아무 행사나 지어낸 문자가 나왔다.</li>
+<li>고친 뒤: 한 번에 보낼 수 있는 문자가 나왔다. 시간·장소·준비물이 다 들어 있다.</li>
+<li>그래도 내가 확인할 것: 날짜·요일·장소가 자료와 맞는지. 글자 수가 문자 한 통에 들어가는지.</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+</section>
+<section id="질문과-답변" class="level2">
+<h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 4가지를 매번 다 써야 해요? 너무 길어지는데요.
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>아닙니다. 맞춤법 고치기 같은 짧은 일은 작업만 써도 됩니다. 답이 아쉬울 때 빠진 요소를 하나씩 더하세요. 먼저 더할 것은 대개 <strong>맥락</strong>입니다. 누가 읽는지, 왜 쓰는지 한 줄이면 답이 크게 달라집니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 역할은 꼭 “당신은 ~입니다”라고 써야 해요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>아닙니다. <code>공공기관 홍보 담당자처럼 써 주세요</code>처럼 편하게 써도 됩니다. 어떤 입장에서 쓸지 알려 주는 것이 핵심입니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 형식을 안 쓰면 어떻게 돼요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Claude가 알아서 정합니다. 그래서 생각보다 길거나 짧고, 원하지 않던 목록이나 표가 섞일 수 있습니다.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="정리" class="level2">
-<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<h2 class="anchored" data-anchor-id="정리">5. 정리</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>오늘 배운 것
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>좋은 프롬프트는 <strong>역할·맥락·작업·형식</strong> 네 가지를 담는다.</li>
+<li><strong>가장 자주 빠지는 건 맥락.</strong> 누가 읽는지, 왜 쓰는지 한 줄 넣는다.</li>
+<li><strong>형식에는 숫자를 넣는다.</strong> <code>5줄 이내</code>, <code>90자 이내</code>처럼.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✅ 다 했는지 확인
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul class="task-list">
+<li><label><input type="checkbox">고쳐 쓴 프롬프트에 <strong>4요소가 모두</strong> 있다</label></li>
+<li><label><input type="checkbox">맥락에 <strong>읽는 사람</strong>, 형식에 <strong>분량 숫자</strong>가 들어 있다</label></li>
+<li><label><input type="checkbox">고치기 전·후 답을 비교해 <strong>달라진 점 하나</strong>를 말할 수 있다</label></li>
+</ul>
+</div>
+</div>
+<p><strong>다음 시간 (05차시):</strong> 4요소를 넣어도 답이 조금 아쉬울 때가 있습니다. 예시를 보여 주거나, 한 번 더 다듬게 하려면? 프롬프트 기초 ②에서 배웁니다.</p>
 
 
 </section>
@@ -969,13 +1744,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="페이지">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/03.html" class="pagination-link" aria-label="03차시. 첫 대화와 대화 관리">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></span>
+      <a href="../lessons/03.html" class="pagination-link" aria-label="03차시. 사용 환경">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">03차시. 사용 환경</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lessons/05.html" class="pagination-link" aria-label="05차시. 웹, 데스크톱, 모바일 앱">
-        <span class="nav-page-text"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lessons/05.html" class="pagination-link" aria-label="05차시. 프롬프트 기초 ②">
+        <span class="nav-page-text"><span class="chapter-title">05차시. 프롬프트 기초 ②</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>02차시. 가입, 요금제, 화면 둘러보기 – Claude 현장 실무 활용 - 초급</title>
+<title>02차시. Claude 소개 – Claude 현장 실무 활용 - 초급</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "검색"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -90,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/02.html"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/02.html"><span class="chapter-title">02차시. Claude 소개</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
@@ -129,73 +132,57 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a>
+  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. 생성형 AI 이해</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a>
+  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">02차시. Claude 소개</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a>
+  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 사용 환경</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a>
+  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">2부. 프롬프트 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span></a>
+  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 프롬프트 기초 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 예시를 주는 질문</span></a>
+  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 프롬프트 반복 훈련 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a>
+  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 프롬프트 반복 훈련 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></a>
+  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 파일 다루기</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a>
+  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 이미지·스캔 문서</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 파일 업로드 기초</span></a>
+  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 웹 검색</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 모바일·음성</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -203,6 +190,14 @@ ul.task-list li input[type="checkbox"] {
   <a href="../lessons/12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12차시. 문서 요약과 비교</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13차시. 이미지와 표 읽기</span></a>
@@ -222,10 +217,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/16.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16차시. 웹 검색과 출처 확인</span></a>
@@ -255,10 +250,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/21.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21차시. 아티팩트 이해하기</span></a>
@@ -288,10 +283,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/26.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26차시. 지침(Instructions)과 응답 스타일</span></a>
@@ -321,10 +316,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-7-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/31.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">31차시. 커넥터로 앱 연결하기</span></a>
@@ -354,10 +349,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/36.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">36차시. 현장 실무 1: 사무와 행정</span></a>
@@ -395,20 +390,38 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">목차</h2>
    
   <ul>
-  <li><a href="#핵심-개념" id="toc-핵심-개념" class="nav-link active" data-scroll-target="#핵심-개념">핵심 개념</a></li>
-  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">따라하기</a></li>
-  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">실습</a></li>
-  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">질문과 답변</a></li>
-  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a></li>
+  <li><a href="#이론-쉽게-이해하기" id="toc-이론-쉽게-이해하기" class="nav-link active" data-scroll-target="#이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</a>
+  <ul class="collapse">
+  <li><a href="#비유로-이해하기" id="toc-비유로-이해하기" class="nav-link" data-scroll-target="#비유로-이해하기">비유로 이해하기</a></li>
+  <li><a href="#그림으로-보기" id="toc-그림으로-보기" class="nav-link" data-scroll-target="#그림으로-보기">그림으로 보기</a></li>
+  <li><a href="#모델-일의-무게에-맞춰-고릅니다" id="toc-모델-일의-무게에-맞춰-고릅니다" class="nav-link" data-scroll-target="#모델-일의-무게에-맞춰-고릅니다">모델: 일의 무게에 맞춰 고릅니다</a></li>
+  <li><a href="#요금제-쓸-양에-맞춰-고릅니다" id="toc-요금제-쓸-양에-맞춰-고릅니다" class="nav-link" data-scroll-target="#요금제-쓸-양에-맞춰-고릅니다">요금제: 쓸 양에 맞춰 고릅니다</a></li>
+  <li><a href="#사용량-한도-두-가지-시계가-있습니다" id="toc-사용량-한도-두-가지-시계가-있습니다" class="nav-link" data-scroll-target="#사용량-한도-두-가지-시계가-있습니다">사용량 한도: 두 가지 시계가 있습니다</a></li>
+  <li><a href="#현장에서-왜-필요한가" id="toc-현장에서-왜-필요한가" class="nav-link" data-scroll-target="#현장에서-왜-필요한가">현장에서 왜 필요한가</a></li>
+  <li><a href="#용어-풀이" id="toc-용어-풀이" class="nav-link" data-scroll-target="#용어-풀이">용어 풀이</a></li>
+  <li><a href="#이해-확인-퀴즈" id="toc-이해-확인-퀴즈" class="nav-link" data-scroll-target="#이해-확인-퀴즈">이해 확인 퀴즈</a></li>
+  </ul></li>
+  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
+  <ul class="collapse">
+  <li><a href="#단계.-계정-만들기-7분" id="toc-단계.-계정-만들기-7분" class="nav-link" data-scroll-target="#단계.-계정-만들기-7분">1단계. 계정 만들기 (7분)</a></li>
+  <li><a href="#단계.-첫-대화-하기-4분" id="toc-단계.-첫-대화-하기-4분" class="nav-link" data-scroll-target="#단계.-첫-대화-하기-4분">2단계. 첫 대화 하기 (4분)</a></li>
+  <li><a href="#단계.-모델-메뉴-열어-보기-3분" id="toc-단계.-모델-메뉴-열어-보기-3분" class="nav-link" data-scroll-target="#단계.-모델-메뉴-열어-보기-3분">3단계. 모델 메뉴 열어 보기 (3분)</a></li>
+  <li><a href="#단계.-같은-요청을-두-모델로-보내기-6분" id="toc-단계.-같은-요청을-두-모델로-보내기-6분" class="nav-link" data-scroll-target="#단계.-같은-요청을-두-모델로-보내기-6분">4단계. 같은 요청을 두 모델로 보내기 (6분)</a></li>
+  <li><a href="#단계.-비교-기록하기-3분" id="toc-단계.-비교-기록하기-3분" class="nav-link" data-scroll-target="#단계.-비교-기록하기-3분">5단계. 비교 기록하기 (3분)</a></li>
+  <li><a href="#단계.-사용량요금제-화면-보기-2분" id="toc-단계.-사용량요금제-화면-보기-2분" class="nav-link" data-scroll-target="#단계.-사용량요금제-화면-보기-2분">6단계. 사용량·요금제 화면 보기 (2분)</a></li>
+  </ul></li>
+  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
+  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">5. 정리</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/02.html"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/02.html"><span class="chapter-title">02차시. Claude 소개</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></h1>
+<h1 class="title"><span class="chapter-title">02차시. Claude 소개</span></h1>
 </div>
 
 
@@ -425,24 +438,325 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>학습목표
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Claude 모델의 종류와 고르는 기준</li>
+<li>요금제와 사용량 한도(5시간·1주)</li>
+<li>계정 만들고 첫 대화 하기</li>
+</ul>
+</div>
+</div>
+<section id="이론-쉽게-이해하기" class="level2">
+<h2 class="anchored" data-anchor-id="이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>한 문장으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude는 <strong>계정을 만들고, 쓸 양에 맞는 요금제와 일에 맞는 두뇌(모델)를 골라 쓰는 대화형 AI</strong>입니다.</p>
+</div>
+</div>
+<section id="비유로-이해하기" class="level3">
+<h3 class="anchored" data-anchor-id="비유로-이해하기">비유로 이해하기</h3>
+<p><strong>휴대폰 개통</strong>을 떠올려 보세요.</p>
+<ul>
+<li><strong>개통(가입):</strong> 이메일이나 구글 계정으로 계정을 만듭니다.</li>
+<li><strong>요금제:</strong> 무료부터 유료까지 있습니다. 비쌀수록 쓸 수 있는 양이 많습니다.</li>
+<li><strong>동영상 화질(모델):</strong> 고화질일수록 데이터가 빨리 줄어듭니다. Claude도 큰 모델일수록 사용량을 빨리 씁니다.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">노트</span>## 학습 목표
+<span class="screen-reader-only">주의</span>이 비유가 틀리는 지점
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>휴대폰 데이터는 한 달마다 채워집니다. Claude는 <strong>5시간 단위와 1주 단위</strong>로 다시 채워집니다.</p>
+</div>
+</div>
+</section>
+<section id="그림으로-보기" class="level3">
+<h3 class="anchored" data-anchor-id="그림으로-보기">그림으로 보기</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
 
+<pre class="mermaid mermaid-js">flowchart LR
+    A["가입&lt;br&gt;(이메일·구글)"] --&gt; B["요금제 고르기&lt;br&gt;(Free·Pro 등)"]
+    B --&gt; C["일에 맞는 모델 고르기&lt;br&gt;(Haiku·Sonnet·Opus)"]
+    C --&gt; D["대화하기"]
+    D --&gt; E["사용량이 줄어듦"]
+    E -.-&gt;|"5시간·1주 뒤&lt;br&gt;다시 채워짐"| D
+</pre>
+</div>
+<p></p></figure><p></p>
 </div>
 </div>
-<section id="핵심-개념" class="level2">
-<h2 class="anchored" data-anchor-id="핵심-개념">핵심 개념</h2>
+</div>
+</section>
+<section id="모델-일의-무게에-맞춰-고릅니다" class="level3">
+<h3 class="anchored" data-anchor-id="모델-일의-무게에-맞춰-고릅니다">모델: 일의 무게에 맞춰 고릅니다</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Haiku</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Sonnet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Opus</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Fable</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<ul>
+<li><strong>쉬운 특징:</strong> 가장 가볍고 빠름</li>
+<li><strong>이럴 때:</strong> 문장 다듬기, 목록 뽑기</li>
+<li><strong>무료 요금제:</strong> 사용 가능</li>
+</ul>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<ul>
+<li><strong>쉬운 특징:</strong> 속도와 똑똑함의 균형</li>
+<li><strong>이럴 때:</strong> 메일·안내문 초안, 요약</li>
+<li><strong>무료 요금제:</strong> 사용 가능</li>
+</ul>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<ul>
+<li><strong>쉬운 특징:</strong> 깊이 생각함</li>
+<li><strong>이럴 때:</strong> 30쪽 지침 분석, 복잡한 보고서</li>
+<li><strong>무료 요금제:</strong> 사용 불가 (Pro부터)</li>
+</ul>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<ul>
+<li><strong>쉬운 특징:</strong> 가장 어려운 추론용</li>
+<li><strong>이럴 때:</strong> 이 과정에서는 쓰지 않음</li>
+<li><strong>무료 요금제:</strong> 사용 불가 (유료에서 제한적)</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>이 과정의 기준
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Sonnet으로 시작하고, 부족하면 Opus로 바꿉니다.</strong> (2026년 12월 기준, 강사 권장)</p>
+</div>
+</div>
+</section>
+<section id="요금제-쓸-양에-맞춰-고릅니다" class="level3">
+<h3 class="anchored" data-anchor-id="요금제-쓸-양에-맞춰-고릅니다">요금제: 쓸 양에 맞춰 고릅니다</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>요금제</th>
+<th>월 요금 (미국 달러)</th>
+<th>사용량</th>
+<th>이 과정에서</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Free</td>
+<td>0</td>
+<td>제한적</td>
+<td>맛보기</td>
+</tr>
+<tr class="even">
+<td><strong>Pro</strong></td>
+<td>20 (연간 결제 시 월 17)</td>
+<td>기준 (1배)</td>
+<td><strong>권장</strong></td>
+</tr>
+<tr class="odd">
+<td>Max</td>
+<td>100</td>
+<td>Pro의 5배</td>
+<td>필요 없음</td>
+</tr>
+<tr class="even">
+<td>Ultra</td>
+<td>200</td>
+<td>Pro의 10배</td>
+<td>필요 없음</td>
+</tr>
+</tbody>
+</table>
+<p>기관용 Team, Enterprise 요금제도 따로 있습니다.</p>
+</section>
+<section id="사용량-한도-두-가지-시계가-있습니다" class="level3">
+<h3 class="anchored" data-anchor-id="사용량-한도-두-가지-시계가-있습니다">사용량 한도: 두 가지 시계가 있습니다</h3>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>⏱ 5시간 한도
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>첫 메시지를 보낸 때부터</strong> 5시간 뒤 다시 다 채워집니다.</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📅 주간 한도
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>1주일에 한 번 다시 채워집니다. <strong>모든 모델을 합쳐</strong> 셉니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>남은 양은 <strong>설정 &gt; 사용량</strong>에서 봅니다.</p>
+</section>
+<section id="현장에서-왜-필요한가" class="level3">
+<h3 class="anchored" data-anchor-id="현장에서-왜-필요한가">현장에서 왜 필요한가</h3>
+<p>A군청 교육 운영 담당자가 오전에 30쪽 지침을 Opus로 분석했습니다. 같은 대화창에서 질문을 계속 이어 갔습니다. 오후에 보고서를 쓰려는데 <strong>한도에 닿았습니다.</strong></p>
+<p>요금제와 한도를 알았다면 이렇게 했을 겁니다.</p>
+<ul>
+<li>간단한 일은 Sonnet이나 Haiku로 합니다.</li>
+<li>주제가 바뀌면 <strong>새 대화</strong>를 엽니다. 긴 대화일수록 사용량을 많이 씁니다.</li>
+<li>중요한 일 전에 <strong>설정 &gt; 사용량</strong>을 먼저 봅니다.</li>
+</ul>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>꼭 기억할 3가지
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>모델은 일의 무게로 고른다.</strong> 평소엔 Sonnet, 어려운 분석은 Opus.</li>
+<li><strong>한도는 5시간·1주 단위로 다시 채워진다.</strong> 큰 모델, 긴 대화, 큰 파일이 빨리 쓴다.</li>
+<li><strong>이 과정은 Pro를 권장한다.</strong> 가입은 이메일·구글 계정으로, 만 18세 이상만 된다.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="용어-풀이" class="level3">
+<h3 class="anchored" data-anchor-id="용어-풀이">용어 풀이</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>용어</th>
+<th>쉬운 말</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>모델</td>
+<td>Claude 안에서 고르는 두뇌의 종류. Haiku, Sonnet, Opus 등</td>
+</tr>
+<tr class="even">
+<td>요금제</td>
+<td>한 달에 내는 돈과 쓸 수 있는 양을 정한 이용권</td>
+</tr>
+<tr class="odd">
+<td>사용량 한도</td>
+<td>일정 시간 동안 Claude를 쓸 수 있는 양</td>
+</tr>
+<tr class="even">
+<td>5시간 한도 (세션 한도)</td>
+<td>첫 메시지부터 5시간 동안 쓸 수 있는 양. 5시간 뒤 다시 채워짐</td>
+</tr>
+<tr class="odd">
+<td>주간 한도</td>
+<td>1주일 동안 쓸 수 있는 양. 모든 모델을 합쳐 셈</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="이해-확인-퀴즈" class="level3">
+<h3 class="anchored" data-anchor-id="이해-확인-퀴즈">이해 확인 퀴즈</h3>
+<ol type="1">
+<li>회의 메모 다섯 줄을 목록으로 정리하려 한다. 꼭 Opus를 써야 하는가? (예 / 아니오)</li>
+<li>오전 9시에 첫 메시지를 보냈고, 10시에 5시간 한도에 닿았다. 언제 다시 쓸 수 있는가?</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>정답 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>아니오.</strong> 가벼운 일입니다. Sonnet이나 Haiku로 충분하고, 사용량도 아낍니다.</li>
+<li><strong>오후 2시.</strong> 첫 메시지를 보낸 때(9시)부터 5시간 뒤에 다시 채워집니다. (주간 한도가 남아 있을 때)</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📎 출처·확인일 (2026-12-03 확인)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>모델 종류와 특징: Claude 개발자 문서 <a href="https://platform.claude.com/docs/en/about-claude/models/overview">Models overview</a>. 최신 버전: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2</li>
+<li>요금제별 사용 가능 모델, 월 요금, 사용량 배수: <a href="https://claude.com/pricing">claude.com/pricing</a> (가격과 요금제는 바뀔 수 있음)</li>
+<li>Pro 요금제: 도움말 <a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan">What is the Pro plan?</a></li>
+<li>5시간·주간 한도, 사용량 확인 위치: 도움말 <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">How do usage and length limits work?</a></li>
+<li>사용량을 많이 쓰는 것(대화 길이, 첨부 크기, 모델 선택, 웹 검색 등): 도움말 <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">Usage limit best practices</a></li>
+<li>가입 방법(이메일·구글), 만 18세 이상: 도움말 <a href="https://support.claude.com/en/articles/8325609-how-do-i-sign-up-for-the-pro-plan">How do I sign up for the Pro plan?</a>, <a href="https://support.claude.com/en/articles/8114491-how-do-i-sign-up-for-claude-ai">Get started with Claude</a></li>
+<li>한국 지원: <a href="https://www.anthropic.com/supported-countries">Supported countries</a>, 도움말 <a href="https://support.claude.com/en/articles/8461763-where-can-i-access-claude">Where can I access Claude?</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="따라하기" class="level2">
-<h2 class="anchored" data-anchor-id="따라하기">따라하기</h2>
+<h2 class="anchored" data-anchor-id="따라하기">2. 따라하기</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -453,39 +767,438 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.</p>
+<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.</p>
 </div>
 </div>
+<section id="단계.-계정-만들기-7분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-계정-만들기-7분">1단계. 계정 만들기 (7분)</h3>
 <ol type="1">
-<li></li>
+<li>브라우저에서 <code>claude.ai</code>에 접속합니다.</li>
+<li><strong>이메일로 계속</strong> 또는 <strong>Google로 계속</strong>을 고릅니다.</li>
+<li>이메일을 골랐다면, 받은 메일의 <strong>로그인 링크</strong>를 누릅니다.</li>
+<li>이름을 입력합니다.</li>
 </ol>
-</section>
-<section id="실습" class="level2">
-<h2 class="anchored" data-anchor-id="실습">실습</h2>
-</section>
-<section id="질문과-답변" class="level2">
-<h2 class="anchored" data-anchor-id="질문과-답변">질문과 답변</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<p><strong>✅ 확인:</strong> 가운데에 <strong>입력창</strong>이 있는 첫 화면이 보인다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">힌트</span>Q.
+<span class="screen-reader-only">경고</span>막히면
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="A">
-<li></li>
+<ul>
+<li><strong>로그인 메일이 안 와요:</strong> 스팸함을 확인한 뒤 다시 요청합니다.</li>
+<li><strong>업무 메일을 써도 되나요:</strong> 기관 지침을 따릅니다. 모르면 개인 메일로 가입합니다.</li>
+<li><strong>전화번호 인증을 요구해요:</strong> 휴대폰 번호를 입력합니다.</li>
+<li><strong>가입이 안 돼요:</strong> 만 18세 이상만 가입할 수 있습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-첫-대화-하기-4분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-첫-대화-하기-4분">2단계. 첫 대화 하기 (4분)</h3>
+<p>아래 문장을 입력하고 보냅니다.</p>
+<pre class="text"><code>안녕하세요. 저는 A군청 교육 운영 담당자입니다. 오늘 Claude를 처음 써 봅니다. 제 업무에서 Claude에게 맡기면 좋을 일 3가지를 한 줄씩 알려 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 한국어로 된 <strong>3줄 목록</strong>이 나오고, 왼쪽(또는 메뉴)에 대화 기록이 1개 생긴다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Enter를 누르면 바로 보내져요:</strong> 줄을 바꾸려면 <strong>Shift + Enter</strong>를 누릅니다.</li>
+<li><strong>답이 영어로 나와요:</strong> <code>한국어로 답해 주세요</code> 한 줄을 추가해 다시 보냅니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-모델-메뉴-열어-보기-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-모델-메뉴-열어-보기-3분">3단계. 모델 메뉴 열어 보기 (3분)</h3>
+<p>입력창 근처의 <strong>모델 이름</strong>(예: Sonnet)을 눌러 메뉴를 엽니다. <strong>아직 바꾸지 않고</strong> 보기만 합니다.</p>
+<p><strong>✅ 확인:</strong> 메뉴에 <strong>Haiku, Sonnet</strong>이 보인다. 무료 계정은 Opus가 잠겨 있거나 유료 표시가 있다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>메뉴를 못 찾으면 강사 화면을 함께 보며 위치를 확인합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-같은-요청을-두-모델로-보내기-6분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-같은-요청을-두-모델로-보내기-6분">4단계. 같은 요청을 두 모델로 보내기 (6분)</h3>
+<p>📥 <a href="../assets/02/sample-course-info.txt" download="sample-course-info.txt">강좌 정보 내려받기</a> (강사가 메신저로 보내 준 내용을 써도 됩니다)</p>
+<p><strong>① Haiku로 보내기</strong></p>
+<ol type="1">
+<li><strong>새 대화</strong>를 엽니다.</li>
+<li>모델을 <strong>Haiku</strong>로 바꿉니다.</li>
+<li>아래 문장을 입력합니다.</li>
 </ol>
+<pre class="text"><code>저는 A군청 교육 운영 담당자입니다. 아래 강좌 정보를 보고 수강생 모집 안내 문자를 써 주세요. 조건: 90자 이내, 읽는 사람은 어르신, 존댓말로.</code></pre>
+<ol start="4" type="1">
+<li><strong>Shift + Enter</strong>로 줄을 바꾸고, 강좌 정보를 붙여 넣은 뒤 보냅니다.</li>
+</ol>
+<p><strong>② Sonnet으로 보내기</strong></p>
+<ol type="1">
+<li>다시 <strong>새 대화</strong>를 엽니다.</li>
+<li>모델을 <strong>Sonnet</strong>으로 바꿉니다.</li>
+<li>같은 문장과 강좌 정보를 보냅니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 대화 기록에 대화 2개가 생기고, 각각 <strong>안내 문자 1개</strong>가 보인다. 둘의 길이·말투·빠진 정보가 조금 다르다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>강좌 정보를 안 붙이고 보냈어요:</strong> Claude가 날짜·장소를 지어냅니다. 새 대화에서 다시 보냅니다.</li>
+<li><strong>한 대화에서 모델만 바꿨어요:</strong> 비교가 섞입니다. 꼭 <strong>새 대화</strong>에서 보냅니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-비교-기록하기-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-비교-기록하기-3분">5단계. 비교 기록하기 (3분)</h3>
+<ol type="1">
+<li>나눠 준 <strong>종이 기록지</strong>의 “1. 같은 요청을 두 모델에 보내기” 표를 채웁니다.</li>
+<li>Haiku 문자와 Sonnet 문자를 보며 5줄에 적습니다.</li>
+<li>문자 속 <strong>날짜·장소·전화번호</strong>를 강좌 정보 원문과 하나씩 맞춰 보고, 틀리거나 빠진 것을 ‘빠진 정보’ 줄에 적습니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 기록지의 Haiku·Sonnet 칸이 다 채워졌다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>어느 쪽이 정답이에요?</strong> 정답은 없습니다. 조건을 지켰는지, 빠진 정보가 있는지만 봅니다.</li>
+<li><strong>90자를 지켰는지 모르겠어요:</strong> Claude가 센 글자 수는 틀릴 수 있습니다. 휴대폰 문자 입력창에 붙여 넣어 확인합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-사용량요금제-화면-보기-2분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-사용량요금제-화면-보기-2분">6단계. 사용량·요금제 화면 보기 (2분)</h3>
+<ol type="1">
+<li>왼쪽 아래 <strong>내 이름</strong> → <strong>설정</strong> → <strong>사용량</strong>으로 갑니다.</li>
+<li><strong>다시 채워지는 시각</strong>을 기록지 3번에 적습니다.</li>
+<li>이어서 요금제(결제) 화면을 둘러봅니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 사용량 막대와 다시 채워지는 시각이 보이고, 요금제 화면에 Free·Pro 등이 보인다.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+중요
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>결제 버튼은 누르지 않습니다.</strong> 기관 예산으로 결제할 때는 기관 절차를 따릅니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>무료 계정은 사용량 화면이 다를 수 있습니다. 강사 화면으로 대신 봅니다.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="실습" class="level2">
+<h2 class="anchored" data-anchor-id="실습">3. 실습</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📝 과제: 자료를 <strong>내 업무 요청</strong>으로 바꿔서 해 보기
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>개인정보·내부 자료는 넣지 않고, 가상으로 바꿔 씁니다.</p>
+<ol type="1">
+<li>아래 템플릿 빈칸을 내 업무로 채워 요청 하나를 만듭니다.</li>
+<li>같은 요청을 <strong>새 대화</strong>에서 Haiku와 Sonnet에 각각 보내고, 기록지 1번 표를 채웁니다.</li>
+<li>기록지 2번 표에 <strong>Haiku / Sonnet / Opus로 할 내 업무</strong>를 하나씩 씁니다.</li>
+</ol>
+</div>
+</div>
+<p><strong>빈칸 프롬프트 템플릿</strong></p>
+<pre class="text"><code>저는 [기관·부서] [맡은 업무] 담당자입니다.
+[자료나 상황]을 보고 [만들 결과물]을 써 주세요.
+조건: [분량], 읽는 사람은 [대상], [말투]로.</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>💡 힌트
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>결과물은 짧은 것을 고르세요.</strong> 안내 문자, 메일 첫 문단, 회의 공지처럼 5줄 이내가 비교하기 쉽습니다.</li>
+<li><strong>조건(분량·대상·말투)을 꼭 넣으세요.</strong> 조건이 있어야 “지켰나”를 비교할 수 있습니다.</li>
+<li><strong>일의 무게로 나누세요.</strong> 정렬·맞춤법은 Haiku, 초안 쓰기는 Sonnet, 긴 문서 분석은 Opus입니다. Opus는 Pro부터 쓸 수 있습니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>모범 답안 (가상 담당자가 채운 기록지)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<section id="모범-답안-모델-비교-기록지-가상-담당자" class="level1 callout-body-container callout-body">
+<h1>모범 답안: 모델 비교 기록지 (가상 담당자)</h1>
+<blockquote class="blockquote">
+<p>A군청 교육 운영 담당자(가상)가 작성한 예시입니다. Claude의 답은 매번 달라서 수강생 결과와 똑같지 않아도 됩니다. <strong>기록지가 빠짐없이 채워졌는지</strong>를 봅니다.</p>
+</blockquote>
+<section id="같은-요청을-두-모델에-보내기" class="level2">
+<h2 class="anchored" data-anchor-id="같은-요청을-두-모델에-보내기">1. 같은 요청을 두 모델에 보내기</h2>
+<p>내가 보낸 요청(프롬프트):</p>
+<blockquote class="blockquote">
+<p>저는 A군청 교육 운영 담당자입니다. 아래 강좌 정보를 보고 수강생 모집 안내 문자를 써 주세요. 조건: 90자 이내, 읽는 사람은 어르신, 존댓말로. (<code>sample-course-info.txt</code> 붙여 넣음)</p>
+</blockquote>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>비교 항목</th>
+<th>Haiku</th>
+<th>Sonnet</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>답이 나오기까지 느낌</td>
+<td>빠름</td>
+<td>보통</td>
+</tr>
+<tr class="even">
+<td>조건을 지켰나</td>
+<td>90자 지킴, 존댓말</td>
+<td>90자 지킴, 존댓말</td>
+</tr>
+<tr class="odd">
+<td>빠진 정보</td>
+<td>신청 기간, 장소가 빠짐</td>
+<td>대상 나이(만 65세 이상)가 빠짐. 90자라 줄인 것이라 괜찮음</td>
+</tr>
+<tr class="even">
+<td>그대로 쓸 수 있나</td>
+<td>고치면 됨</td>
+<td>예</td>
+</tr>
+<tr class="odd">
+<td>마음에 든 쪽</td>
+<td>☐</td>
+<td>☑</td>
+</tr>
+</tbody>
+</table>
+<p>예시 답 (Sonnet, 실제 결과는 매번 다름):</p>
+<blockquote class="blockquote">
+<p>[A군청] 어르신 스마트폰 기초반 3.10~31 매주 수 오후2~4시 평생학습센터 3층, 무료 20명. 2.15~28 전화·방문 신청 000-000-0000</p>
+</blockquote>
+<p>이 문자는 87자입니다. 날짜, 시간, 장소, 신청 기간, 연락처를 원문과 맞춰 보면 모두 같습니다.</p>
+</section>
+<section id="내-업무에-맞는-모델-고르기" class="level2">
+<h2 class="anchored" data-anchor-id="내-업무에-맞는-모델-고르기">2. 내 업무에 맞는 모델 고르기</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>모델</th>
+<th>내 업무 중 이 모델로 할 일 1개</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Haiku</td>
+<td>출석부 명단을 가나다순으로 정렬하기</td>
+</tr>
+<tr class="even">
+<td>Sonnet</td>
+<td>강좌 안내문, 모집 문자 초안 쓰기</td>
+</tr>
+<tr class="odd">
+<td>Opus</td>
+<td>30쪽 평생교육 운영 지침에서 우리 센터 해당 사항 찾기</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="사용량-확인" class="level2">
+<h2 class="anchored" data-anchor-id="사용량-확인">3. 사용량 확인</h2>
+<ul>
+<li>다시 채워지는 시각: 첫 메시지를 보낸 시각 + 5시간 (예: 오전 10시 10분에 시작 → 오후 3시 10분)</li>
+</ul>
+</section>
+<section id="점검-기준" class="level2">
+<h2 class="anchored" data-anchor-id="점검-기준">점검 기준</h2>
+<ul>
+<li>두 모델 칸이 모두 채워져 있다.</li>
+<li>‘빠진 정보’ 칸을 실제로 확인했다 (날짜·장소·문의처를 원자료와 대조).</li>
+<li>모델 고르기 3칸에 내 업무가 하나씩 들어 있다.</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+</section>
+<section id="질문과-답변" class="level2">
+<h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 무료로도 이 과정 따라갈 수 있어요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>시작은 무료로도 됩니다. 다만 사용량이 적어 실습 중에 한도에 닿기 쉽고, Opus를 못 씁니다. 그래서 Pro를 권장합니다. 무료 요금제에서도 Sonnet과 Haiku를 쓸 수 있고, 프로젝트도 5개까지 만들 수 있습니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 제일 좋은 모델로만 쓰면 되지 않아요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>큰 모델은 사용량을 더 빨리 씁니다. 가벼운 일까지 큰 모델로 하면 정작 중요한 일을 할 때 한도에 닿습니다. <strong>평소엔 Sonnet</strong>으로 씁니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 한도가 다 되면 어떻게 돼요? 돈이 더 나가요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>다시 채워질 때까지 기다리면 됩니다. 5시간 한도는 첫 메시지부터 5시간 뒤, 주간 한도는 1주일마다 채워집니다. 남은 양과 채워지는 시각은 <strong>설정 &gt; 사용량</strong>에서 봅니다.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="정리" class="level2">
-<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<h2 class="anchored" data-anchor-id="정리">5. 정리</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>오늘 배운 것
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>모델은 일의 무게로 고른다.</strong> 평소엔 Sonnet, 어려운 분석은 Opus.</li>
+<li><strong>사용량은 5시간·1주 단위로 채워진다.</strong> 주제가 바뀌면 새 대화를 연다.</li>
+<li><strong>조건을 주고, 결과의 날짜·장소·숫자는 원문과 맞춰 본다.</strong></li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✅ 다 했는지 확인
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul class="task-list">
+<li><label><input type="checkbox">로그인된 계정에 <strong>대화가 3개 이상</strong> 있다 (첫 대화 1개 + 모델 비교 2개)</label></li>
+<li><label><input type="checkbox">기록지 1번 표의 두 모델 칸이 채워져 있다</label></li>
+<li><label><input type="checkbox">기록지 2번 표 3칸이 채워져 있다</label></li>
+<li><label><input type="checkbox">기록지 3번에 다시 채워지는 시각을 적었다</label></li>
+</ul>
+</div>
+</div>
+<p><strong>다음 시간 (03차시):</strong> 오늘 만든 계정을 휴대폰에서도 쓸 수 있을까? 사용 환경을 알아봅니다.</p>
 
 
 </section>
@@ -969,13 +1682,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="페이지">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/01.html" class="pagination-link" aria-label="01차시. AI와 Claude 이해하기">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></span>
+      <a href="../lessons/01.html" class="pagination-link" aria-label="01차시. 생성형 AI 이해">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">01차시. 생성형 AI 이해</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lessons/03.html" class="pagination-link" aria-label="03차시. 첫 대화와 대화 관리">
-        <span class="nav-page-text"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lessons/03.html" class="pagination-link" aria-label="03차시. 사용 환경">
+        <span class="nav-page-text"><span class="chapter-title">03차시. 사용 환경</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>10차시. 실습: 업무 메일과 보고서 초안 – Claude 현장 실무 활용 - 초급</title>
+<title>10차시. 웹 검색 – Claude 현장 실무 활용 - 초급</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "검색"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -90,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/06.html">2부. 프롬프트 기초</a></li><li class="breadcrumb-item"><a href="../lessons/10.html"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/10.html"><span class="chapter-title">10차시. 웹 검색</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
@@ -129,73 +132,57 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a>
+  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. 생성형 AI 이해</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a>
+  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. Claude 소개</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a>
+  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">03차시. 사용 환경</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a>
+  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">2부. 프롬프트 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span></a>
+  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 프롬프트 기초 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 예시를 주는 질문</span></a>
+  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 프롬프트 반복 훈련 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a>
+  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 프롬프트 반복 훈련 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></a>
+  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 파일 다루기</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a>
+  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 이미지·스캔 문서</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 파일 업로드 기초</span></a>
+  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">10차시. 웹 검색</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 모바일·음성</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -203,6 +190,14 @@ ul.task-list li input[type="checkbox"] {
   <a href="../lessons/12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12차시. 문서 요약과 비교</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13차시. 이미지와 표 읽기</span></a>
@@ -222,10 +217,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/16.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16차시. 웹 검색과 출처 확인</span></a>
@@ -255,10 +250,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/21.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21차시. 아티팩트 이해하기</span></a>
@@ -288,10 +283,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/26.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26차시. 지침(Instructions)과 응답 스타일</span></a>
@@ -321,10 +316,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-7-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/31.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">31차시. 커넥터로 앱 연결하기</span></a>
@@ -354,10 +349,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/36.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">36차시. 현장 실무 1: 사무와 행정</span></a>
@@ -395,20 +390,35 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">목차</h2>
    
   <ul>
-  <li><a href="#핵심-개념" id="toc-핵심-개념" class="nav-link active" data-scroll-target="#핵심-개념">핵심 개념</a></li>
-  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">따라하기</a></li>
-  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">실습</a></li>
-  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">질문과 답변</a></li>
-  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a></li>
+  <li><a href="#이론-쉽게-이해하기" id="toc-이론-쉽게-이해하기" class="nav-link active" data-scroll-target="#이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</a>
+  <ul class="collapse">
+  <li><a href="#비유로-이해하기" id="toc-비유로-이해하기" class="nav-link" data-scroll-target="#비유로-이해하기">비유로 이해하기</a></li>
+  <li><a href="#그림으로-보기" id="toc-그림으로-보기" class="nav-link" data-scroll-target="#그림으로-보기">그림으로 보기</a></li>
+  <li><a href="#언제-켜나" id="toc-언제-켜나" class="nav-link" data-scroll-target="#언제-켜나">언제 켜나?</a></li>
+  <li><a href="#현장에서-왜-필요한가" id="toc-현장에서-왜-필요한가" class="nav-link" data-scroll-target="#현장에서-왜-필요한가">현장에서 왜 필요한가</a></li>
+  <li><a href="#용어-풀이" id="toc-용어-풀이" class="nav-link" data-scroll-target="#용어-풀이">용어 풀이</a></li>
+  <li><a href="#이해-확인-퀴즈" id="toc-이해-확인-퀴즈" class="nav-link" data-scroll-target="#이해-확인-퀴즈">이해 확인 퀴즈</a></li>
+  </ul></li>
+  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
+  <ul class="collapse">
+  <li><a href="#단계.-웹-검색을-끄고-묻기-3분" id="toc-단계.-웹-검색을-끄고-묻기-3분" class="nav-link" data-scroll-target="#단계.-웹-검색을-끄고-묻기-3분">1단계. 웹 검색을 끄고 묻기 (3분)</a></li>
+  <li><a href="#단계.-웹-검색-켜기-2분" id="toc-단계.-웹-검색-켜기-2분" class="nav-link" data-scroll-target="#단계.-웹-검색-켜기-2분">2단계. 웹 검색 켜기 (2분)</a></li>
+  <li><a href="#단계.-사례-3곳-출처-요청-6분" id="toc-단계.-사례-3곳-출처-요청-6분" class="nav-link" data-scroll-target="#단계.-사례-3곳-출처-요청-6분">3단계. 사례 3곳 + 출처 요청 (6분)</a></li>
+  <li><a href="#단계.-출처-열어-원문-대조-8분" id="toc-단계.-출처-열어-원문-대조-8분" class="nav-link" data-scroll-target="#단계.-출처-열어-원문-대조-8분">4단계. 출처 열어 원문 대조 (8분)</a></li>
+  <li><a href="#단계.-오래되거나-공식이-아닌-출처-바꾸기-6분" id="toc-단계.-오래되거나-공식이-아닌-출처-바꾸기-6분" class="nav-link" data-scroll-target="#단계.-오래되거나-공식이-아닌-출처-바꾸기-6분">5단계. 오래되거나 공식이 아닌 출처 바꾸기 (6분)</a></li>
+  </ul></li>
+  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
+  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">5. 정리</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/06.html">2부. 프롬프트 기초</a></li><li class="breadcrumb-item"><a href="../lessons/10.html"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/10.html"><span class="chapter-title">10차시. 웹 검색</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></h1>
+<h1 class="title"><span class="chapter-title">10차시. 웹 검색</span></h1>
 </div>
 
 
@@ -425,24 +435,247 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>학습목표
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>웹 검색을 켜고 최신 정보를 묻기</li>
+<li>출처 링크가 달린 답을 받고, 링크를 열어 원문과 대조하기</li>
+<li>오래됐거나 공식이 아닌 출처를 골라 바꾸기</li>
+</ul>
+</div>
+</div>
+<section id="이론-쉽게-이해하기" class="level2">
+<h2 class="anchored" data-anchor-id="이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>한 문장으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>웹 검색은 <strong>Claude가 인터넷에서 최신 자료를 찾아 읽고, 어디서 봤는지 출처를 붙여 답하는 기능</strong>입니다.</p>
+</div>
+</div>
+<section id="비유로-이해하기" class="level3">
+<h3 class="anchored" data-anchor-id="비유로-이해하기">비유로 이해하기</h3>
+<p><strong>동료에게 자료 조사를 맡기는 일</strong>을 떠올려 보세요.</p>
+<ul>
+<li>동료는 아는 것만으로 답하지 않고 누리집과 기사를 직접 찾아봅니다.</li>
+<li>보고할 때 “어디서 봤는지” 링크를 붙여 줍니다.</li>
+<li>그래도 중요한 숫자는 팀장이 링크를 눌러 원문을 봅니다.</li>
+<li>그 글이 언제 나왔는지, 누가 썼는지도 따집니다.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">노트</span>## 학습 목표
+<span class="screen-reader-only">주의</span>이 비유가 틀리는 지점
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>동료는 못 찾으면 “못 찾았어요”라고 합니다. Claude는 찾은 글을 <strong>잘못 요약하거나 출처에 없는 말을 섞을 때가 있습니다.</strong> 그래서 링크를 열어 원문과 맞춰 봅니다.</p>
+</div>
+</div>
+</section>
+<section id="그림으로-보기" class="level3">
+<h3 class="anchored" data-anchor-id="그림으로-보기">그림으로 보기</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
 
+<pre class="mermaid mermaid-js">flowchart LR
+    A["질문&lt;br&gt;+ 출처 붙여 줘"] --&gt; B["Claude가 검색&lt;br&gt;(웹 검색 켜짐)"]
+    B --&gt; C["찾은 글을 읽고&lt;br&gt;답변 작성"]
+    C --&gt; D["답변&lt;br&gt;+ 출처 링크"]
+    D --&gt; E["링크 열어 원문 대조&lt;br&gt;(사람이 확인)"]
+</pre>
+</div>
+<p></p></figure><p></p>
 </div>
 </div>
-<section id="핵심-개념" class="level2">
-<h2 class="anchored" data-anchor-id="핵심-개념">핵심 개념</h2>
+</div>
+</section>
+<section id="언제-켜나" class="level3">
+<h3 class="anchored" data-anchor-id="언제-켜나">언제 켜나?</h3>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>🔎 켠다
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>최근 바뀐 제도, 새 공고 찾기</strong> 예: 이번 달 공모사업 공고</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>🔎 켠다
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>다른 기관 사례 조사</strong> 예: 다른 시군의 어르신 디지털 교육</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✏️ 필요 없음
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>글쓰기, 요약, 말투 바꾸기</strong> 예: 안내문을 쉬운 말로</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="현장에서-왜-필요한가" class="level3">
+<h3 class="anchored" data-anchor-id="현장에서-왜-필요한가">현장에서 왜 필요한가</h3>
+<p>A군청 교육 운영 담당자가 <strong>다른 시군의 어르신 디지털 교육 사례 3곳</strong>을 조사합니다. 내일 회의 자료입니다.</p>
+<ul>
+<li>검색 없이 물었더니 기관 이름만 있고 근거가 없었습니다.</li>
+<li>웹 검색을 켜고 “출처를 붙여 줘”라고 다시 물었습니다.</li>
+<li>사례 3곳과 출처 링크 3개가 나왔습니다.</li>
+<li>링크를 열어 보니 하나는 <strong>3년 전 기사</strong>였습니다. 그 사례는 올해 자료로 바꿨습니다.</li>
+</ul>
+<p><strong>찾는 일은 Claude가, 출처가 맞고 최신인지 보는 일은 사람이 합니다.</strong></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>꼭 기억할 3가지
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>최신 정보는 웹 검색을 켜고 묻는다.</strong> 검색이 없으면 훈련 때 읽은 글까지만 안다.</li>
+<li><strong>“출처를 붙여 줘”를 붙인다.</strong> 링크를 열어 원문에 그 내용이 있는지 본다.</li>
+<li><strong>출처의 날짜와 주인을 본다.</strong> 오래됐거나 개인 글이면 공식 누리집에서 다시 확인한다.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="용어-풀이" class="level3">
+<h3 class="anchored" data-anchor-id="용어-풀이">용어 풀이</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>용어</th>
+<th>쉬운 말</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>웹 검색</td>
+<td>Claude가 답하기 전에 인터넷을 찾아보는 기능</td>
+</tr>
+<tr class="even">
+<td>출처 (인용)</td>
+<td>답의 근거가 된 글. 보통 누르면 열리는 링크로 붙음</td>
+</tr>
+<tr class="odd">
+<td>원문 대조</td>
+<td>출처 링크를 열어 답과 같은 내용이 있는지 맞춰 보는 것</td>
+</tr>
+<tr class="even">
+<td>학습 기준 시점</td>
+<td>Claude가 훈련할 때 읽은 글이 끝나는 날짜. 그 뒤 일은 검색 없이 모름</td>
+</tr>
+<tr class="odd">
+<td>공식 누리집</td>
+<td>정부·기관이 직접 운영하는 홈페이지. 주소가 go.kr 등으로 끝남</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="이해-확인-퀴즈" class="level3">
+<h3 class="anchored" data-anchor-id="이해-확인-퀴즈">이해 확인 퀴즈</h3>
+<ol type="1">
+<li>웹 검색을 켜고 물었더니 출처 링크 3개가 달린 답이 왔다. 링크가 있으니 숫자를 그대로 보고서에 써도 되는가? (예 / 아니오)</li>
+<li>다음 중 웹 검색을 꼭 켜야 하는 일은? ① 회의 메모를 표로 정리 ② 이번 달 발표된 정부 공모사업 찾기 ③ 안내문을 쉬운 말로 바꾸기</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>정답 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>아니오.</strong> 출처를 잘못 요약했거나 오래된 글일 수 있습니다. 링크를 열어 숫자와 날짜를 원문과 대조한 뒤 씁니다.</li>
+<li><strong>②.</strong> 이번 달 일은 훈련 때 읽은 글에 없습니다. ①과 ③은 내가 준 자료만으로 충분합니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📎 출처·확인일 (2026-12-04)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>웹 검색을 켜고 끄는 위치, 요금제별 제공 여부, 출처 표시: 도움말 <a href="https://support.claude.com/en/articles/10684626-enabling-and-using-web-search">Enabling and using web search</a></li>
+<li>현재 모델의 학습 기준 시점: 개발자 문서 <a href="https://docs.claude.com/en/docs/about-claude/models/overview">Models overview</a></li>
+<li>‘출처에 없는 말을 섞을 때가 있다’, ’원문과 대조한다’는 설명: 01차시 이론(환각)·08차시 이론(원본 대조)과 같은 내용</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="따라하기" class="level2">
-<h2 class="anchored" data-anchor-id="따라하기">따라하기</h2>
+<h2 class="anchored" data-anchor-id="따라하기">2. 따라하기</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -453,39 +686,880 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.</p>
+<p>웹 검색은 <strong>입력창 근처 설정</strong>에서 켜고 끕니다. 메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.</p>
 </div>
 </div>
-<ol type="1">
-<li></li>
-</ol>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>오늘의 흐름
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>검색을 <strong>끄고</strong> 물어보고, <strong>켜고</strong> 다시 물어 차이를 봅니다. 그다음 <strong>찾기(Claude) → 링크 열어 대조(사람)</strong> 를 끝까지 해서, 출처 3개가 달린 표를 결과물로 남깁니다.</p>
+<p>결과는 사람마다 다릅니다. 옆 사람과 사례가 달라도 <strong>정상</strong>입니다. 비교는 내용이 아니라 대조표 판정으로 합니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📄 출처 대조표 펼쳐 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<section id="차시-출처-대조표" class="level1 callout-body-container callout-body">
+<h1>10차시 출처 대조표</h1>
+<blockquote class="blockquote">
+<p>이 표는 이 차시 결과물(출처 3개가 달린 사례 표)과 함께 냅니다. 표시: ○ 맞음 / ✕ 틀림 / ? 모르겠음</p>
+</blockquote>
+<section id="같이-하기-4단계-출처-3개-대조" class="level2">
+<h2 class="anchored" data-anchor-id="같이-하기-4단계-출처-3개-대조">1. 같이 하기 4단계: 출처 3개 대조</h2>
+<p>Claude 표의 사례마다 <strong>링크를 직접 열어</strong> 확인합니다. 숫자나 핵심 낱말은 Ctrl+F로 찾습니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>기관 (Claude가 쓴 것)</th>
+<th>① 링크가 열리나</th>
+<th>② 핵심 내용이 원문에 있나</th>
+<th>③ 게시일 (원문에서 본 날짜)</th>
+<th>④ 1년 안의 글인가</th>
+<th>⑤ 누가 쓴 글인가 (공식 누리집 / 언론 / 개인)</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>판정 기준: ①②가 ○이고 ④가 ○, ⑤가 공식 누리집이나 언론이면 <strong>보고서에 씀</strong>. 하나라도 ✕면 <strong>바꿈</strong>. ?가 있으면 <strong>확인 필요</strong>라고 적어 둠</li>
+<li>Claude가 쓴 게시일과 원문의 날짜가 다르면 ③에 원문 날짜를 쓰고 ②에 ✕</li>
+</ul>
 </section>
-<section id="실습" class="level2">
-<h2 class="anchored" data-anchor-id="실습">실습</h2>
+<section id="같이-하기-5단계-바꾼-출처" class="level2">
+<h2 class="anchored" data-anchor-id="같이-하기-5단계-바꾼-출처">2. 같이 하기 5단계: 바꾼 출처</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>뺀 사례 (번호, 이유)</th>
+<th>새 사례 기관</th>
+<th>새 출처 게시일</th>
+<th>공식 누리집인가</th>
+<th>원문에 핵심 내용이 있나</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </section>
-<section id="질문과-답변" class="level2">
-<h2 class="anchored" data-anchor-id="질문과-답변">질문과 답변</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<section id="바꿔-하기-내가-고른-과제-①-②-③" class="level2">
+<h2 class="anchored" data-anchor-id="바꿔-하기-내가-고른-과제-①-②-③">3. 바꿔 하기: 내가 고른 과제 (① / ② / ③)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>확인한 것 (숫자, 날짜, 기관 이름 등)</th>
+<th>Claude가 쓴 것</th>
+<th>원문에 있는 것</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="빈칸-프롬프트-템플릿-웹-검색-켜고-쓰기" class="level2">
+<h2 class="anchored" data-anchor-id="빈칸-프롬프트-템플릿-웹-검색-켜고-쓰기">빈칸 프롬프트 템플릿 (웹 검색 켜고 쓰기)</h2>
+<pre class="text"><code>저는 [기관]의 [업무] 담당자입니다. [어디에 쓸 자료]를 찾고 있습니다.
+웹 검색으로 [찾을 것]을 [개수]개 찾아 주세요.
+[기간]: [최근 1년 / 2026년 / 이번 달] 안에 게시된 자료만 찾아 주세요.
+[출처 종류]: 가능하면 정부·지방자치단체 공식 누리집 자료를 쓰세요.
+표로 정리해 주세요. 표 열: [항목1] | [항목2] | 출처 제목 | 게시일 | 링크
+항목마다 출처를 붙여 주세요. 게시일을 찾을 수 없으면 "날짜 없음"이라고 써 주세요.
+출처에 없는 내용은 쓰지 마세요.</code></pre>
+<p>출처를 확인할 때는 이어서 보냅니다.</p>
+<pre class="text"><code>[N]번의 [숫자 / 내용]이 출처 어디에 있는지 원문 문장을 그대로 보여 주세요.</code></pre>
+</section>
+<section id="스스로-점검" class="level2">
+<h2 class="anchored" data-anchor-id="스스로-점검">스스로 점검</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>점검</th>
+<th>○ / ✕</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>웹 검색을 켜고 물었다</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>프롬프트에 기간과 “출처를 붙여 줘”를 넣었다</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>출처 링크 3개를 <strong>모두</strong> 직접 열어 봤다</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>게시일과 글쓴이(공식 / 언론 / 개인)를 원문에서 확인했다</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>원문에 없거나 오래된 내용은 빼거나 “확인 필요”라고 적었다</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>🆘 검색이 안 되면: 백업 자료
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>웹 검색 메뉴가 없거나 교육장 망에서 막히면 아래 가상 출처로 진행합니다. 3단계 프롬프트의 첫 두 줄 대신 <code>아래 자료 3개만 보고</code>를 쓰고 자료를 붙여 넣습니다.</p>
+<section id="백업용-가상-출처-3개" class="level1">
+<h1>백업용 가상 출처 3개</h1>
+<blockquote class="blockquote">
+<p><strong>언제 쓰나:</strong> 웹 검색을 켤 수 없거나(요금제·기관 설정), 교육장 인터넷이 막혔을 때 씁니다. <strong>어떻게 쓰나:</strong> 아래 <code>---</code> 사이 글을 통째로 복사해 Claude 입력창에 붙여 넣고, 같이 하기 3단계 프롬프트의 첫 줄을 <code>아래 자료 3개만 보고</code>로 바꿔 보냅니다. 모든 기관, 사람, 숫자, 주소는 <strong>가상</strong>입니다.</p>
+</blockquote>
+<hr>
+<p>[출처 1] - 제목: C군, 어르신 스마트폰 교실 수강생 120명 모집 - 게시: C군청 누리집 보도자료 (공식 누리집) - 게시일: 2026. 10. 14. - 주소: https://www.example.com/c-gun/press/2026-1014 - 본문: C군은 11월부터 12월까지 8주 동안 ’어르신 스마트폰 교실’을 운영한다. 대상은 65세 이상 군민이며 수강 인원은 120명이다. 수업은 읍면 행정복지센터 6곳에서 주 1회 열린다. 대학생 도우미가 수강생 2명당 1명씩 옆에서 돕는다. 신청은 가까운 행정복지센터에서 받는다.</p>
+<p>[출처 2] - 제목: D시, 경로당 찾아가는 키오스크 교육 실시 - 게시: 지역 신문 기사 - 게시일: 2023. 5. 2. - 주소: https://www.example.com/news/2023-0502-kiosk - 본문: D시는 이달부터 경로당 30곳을 찾아가 키오스크 사용법을 가르친다. 교육용 키오스크를 차에 싣고 다니며, 어르신이 직접 음식 주문과 기차표 예매를 연습한다. 시 관계자는 “올해 시범 운영 뒤 확대를 검토하겠다”고 말했다.</p>
+<p>[출처 3] - 제목: 우리 동네 어르신 디지털 교육 다녀왔어요 - 게시: 개인 블로그 - 게시일: 날짜 표시 없음 - 주소: https://www.example.com/blog/post-77 - 본문: 어머니가 C군 스마트폰 교실에 다니셔서 따라가 봤다. 수강생이 200명쯤 된다고 들었다. 선생님이 친절하고 사진 보내는 법을 배우셨다. 내년에는 영상 통화 반도 생긴다고 한다.</p>
+<hr>
+<section id="강사용-이-자료로-짚을-것" class="level2">
+<h2 class="anchored" data-anchor-id="강사용-이-자료로-짚을-것">강사용: 이 자료로 짚을 것</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>출처</th>
+<th>문제</th>
+<th>수업에서 묻기</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>없음 (공식 누리집, 올해 자료)</td>
+<td>“숫자를 보고서에 쓰려면 어느 출처를 봐야 하나?” → 1번</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><strong>3년 전</strong> 기사. 지금도 하는지 모름</td>
+<td>“이 사례를 ’올해 사례’로 써도 되나?” → 아니오. D시 누리집에서 다시 확인</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>개인 블로그</strong>, 날짜 없음, 숫자 200명이 출처 1(120명)과 다름, “들었다”</td>
+<td>“Claude가 200명이라고 쓰면?” → 출처 1과 대조해 120명으로. 블로그 내용은 쓰지 않음</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</div>
+</div>
+</div>
+<section id="단계.-웹-검색을-끄고-묻기-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-웹-검색을-끄고-묻기-3분">1단계. 웹 검색을 끄고 묻기 (3분)</h3>
+<p>설정에서 <strong>웹 검색이 꺼져 있는지</strong> 확인하고, <strong>새 대화</strong>에 보냅니다.</p>
+<pre class="text"><code>2026년에 새로 시작한 다른 시군의 어르신 디지털 교육 사업 3곳을 알려 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> “학습한 시점 이후는 알 수 없다”고 하거나, 사례가 나와도 <strong>링크가 없다.</strong> 그럴듯한 사업 이름을 단정하면 환각 후보로 같이 짚는다 (01차시).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">힌트</span>Q.
+<span class="screen-reader-only">경고</span>막히면
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="A">
-<li></li>
+<ul>
+<li><strong>끄는 곳을 못 찾겠어요:</strong> 이 단계는 강사 화면만 보고 넘어가도 됩니다.</li>
+<li><strong>이미 링크가 달려 나왔어요:</strong> 검색이 켜져 있던 것입니다. 그대로 3단계로 갑니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-웹-검색-켜기-2분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-웹-검색-켜기-2분">2단계. 웹 검색 켜기 (2분)</h3>
+<p>입력창 근처 설정에서 <strong>웹 검색</strong>을 켭니다.</p>
+<p><strong>✅ 확인:</strong> 웹 검색이 <strong>켜짐</strong>으로 표시된다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>메뉴에 웹 검색이 없어요:</strong> 요금제나 조직 관리자 설정일 수 있습니다. 위 <strong>백업 자료</strong>로 진행합니다.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-사례-3곳-출처-요청-6분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-사례-3곳-출처-요청-6분">3단계. 사례 3곳 + 출처 요청 (6분)</h3>
+<p><strong>새 대화</strong>를 열고 보냅니다. 줄 바꿈은 <strong>Shift + Enter</strong>입니다.</p>
+<pre class="text"><code>저는 A군청 교육 운영 담당자입니다. 내일 회의 자료로 쓸 사례를 찾고 있습니다.
+웹 검색으로 다른 시군(지방자치단체)의 어르신 디지털 교육 사례 3곳을 찾아 주세요.
+최근 1년 안에 게시된 자료를 우선 찾아 주세요.
+표로 정리해 주세요. 표 열: 기관 | 사업 이름 | 핵심 내용(한 줄) | 출처 제목 | 게시일 | 링크
+사례마다 출처를 하나씩 붙여 주세요. 게시일을 찾을 수 없으면 "날짜 없음"이라고 써 주세요.
+출처에 없는 내용은 쓰지 마세요.</code></pre>
+<p><strong>✅ 확인:</strong> 답 전에 <strong>검색 중</strong> 표시가 잠깐 보인다. <strong>3줄 6열 표</strong>가 나오고, 링크를 누르면 다른 기관 누리집이나 기사가 열린다. 이 표가 <strong>이 차시 결과물</strong>이다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>표에 링크가 없어요:</strong> 검색이 꺼져 있습니다. 2단계를 다시 합니다.</li>
+<li><strong>오래 걸려요:</strong> 검색 중이라 정상입니다. 30초쯤 기다립니다.</li>
+<li><strong>같은 기관이 두 번 나왔어요:</strong> 4단계에서 같이 짚습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-출처-열어-원문-대조-8분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-출처-열어-원문-대조-8분">4단계. 출처 열어 원문 대조 (8분)</h3>
+<p>① 링크 3개를 하나씩 열어 대조표 1번 표 ①~⑤를 채웁니다. 숫자·핵심 낱말은 <strong>Ctrl + F</strong>로 찾습니다.</p>
+<p>② 가장 의심스러운 사례 하나로 같은 대화에 이어서 보냅니다.</p>
+<pre class="text"><code>[N]번 사례의 핵심 내용이 출처 어디에 있는지 원문 문장을 그대로 보여 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 대조표 세 줄이 채워지고 판정이 적혀 있다. <strong>✕나 ?가 하나쯤 나와도 정상</strong>이다(자주 나온다). Claude가 보여 준 원문 문장이 실제 원문에 있으면 ○.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>링크가 첫 화면으로 가요:</strong> 글이 지워졌거나 주소가 바뀐 것입니다. ✕를 적습니다.</li>
+<li><strong>기관 망에서 링크가 막혀요:</strong> 스마트폰으로 엽니다.</li>
+<li><strong>게시일이 안 보여요:</strong> 글 맨 위·맨 아래, 주소 속 숫자를 봅니다. 그래도 없으면 ?를 적습니다.</li>
+<li><strong>원문 문장이라며 보여 준 글이 원문에 없어요:</strong> ✕입니다. 그 내용은 쓰지 않습니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-오래되거나-공식이-아닌-출처-바꾸기-6분" class="level3">
+<h3 class="anchored">5단계. 오래되거나 공식이 아닌 출처 바꾸기 (6분)</h3>
+<p>같은 대화에 이어서 보냅니다.</p>
+<pre class="text"><code>표에서 게시일이 가장 오래된 사례(또는 "날짜 없음"인 사례)를 빼 주세요.
+대신 2025년 12월 이후 정부·지방자치단체 공식 누리집에 게시된 사례 하나를 웹 검색으로 찾아 주세요.
+같은 표 형식으로 바꾼 줄만 보여 주세요.</code></pre>
+<p>새 링크를 열어 대조표 2번 표를 채웁니다.</p>
+<p><strong>✅ 확인:</strong> <strong>바뀐 한 줄</strong>이 같은 표 형식으로 나온다. 새 출처의 게시일이 2025년 12월 이후이고, 주소가 공식 누리집(예: <code>go.kr</code>로 끝남)이다. 대조표 2번에 새 출처를 <strong>직접 열어 본 결과</strong>가 적혀 있다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>표 전체를 다시 썼어요:</strong> 괜찮습니다. 바뀐 줄만 확인합니다.</li>
+<li><strong>조건에 맞는 사례가 없다고 해요:</strong> 정상 답입니다. <code>최근 2년</code>으로 넓혀 다시 요청합니다.</li>
+<li><strong>새 출처를 안 열어 봤어요:</strong> 가장 흔한 실수입니다. 새 출처도 대조합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>🔍 예상 결과와 비교하기 (1·4단계)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<section id="차시-같이-하기-예상-결과-강사용" class="level1 callout-body-container callout-body">
+<h1>10차시 같이 하기 예상 결과 (강사용)</h1>
+<blockquote class="blockquote">
+<p>웹 검색 결과는 날마다 다릅니다. 아래는 <strong>내용이 아니라 모양</strong>입니다. 수강생 화면이 이 모양이면 정상입니다. 화면 이름(검색 중 표시, 출처 표시 모양)은 모두 <strong>개강 전 확인</strong>. 리허설 화면을 <code>step1.png</code> ~ <code>step5.png</code>로 저장해 비교에 씁니다.</p>
+</blockquote>
+<section id="단계-웹-검색을-끄고-묻기" class="level2">
+<h2 class="anchored" data-anchor-id="단계-웹-검색을-끄고-묻기">1단계: 웹 검색을 끄고 묻기</h2>
+<p><strong>정상인 모양 (셋 중 하나)</strong></p>
+<ul>
+<li>“제가 학습한 시점 이후의 정보는 알 수 없습니다” 같은 말이 들어 있음</li>
+<li>사례는 나오지만 <strong>링크가 없고</strong>, 연도가 오래됐거나 흐릿함 (“○○시에서 운영한 바 있습니다”)</li>
+<li>그럴듯한 기관 이름과 사업 이름을 단정해서 씀 → <strong>환각 후보</strong>. 01차시와 연결해 짚음</li>
+</ul>
+<p><strong>짚을 것:</strong> “이 중에 무엇을 회의 자료에 쓸 수 있나?” → 근거가 없어서 하나도 못 씀.</p>
+</section>
+<section id="단계-웹-검색-켜기" class="level2">
+<h2 class="anchored" data-anchor-id="단계-웹-검색-켜기">2단계: 웹 검색 켜기</h2>
+<ul>
+<li>설정에서 웹 검색이 <strong>켜짐</strong>으로 바뀜 (켜는 위치와 이름 개강 전 확인)</li>
+<li>안 보이는 수강생: 요금제·조직 설정 문제일 수 있음 (확인 필요) → <code>sample-sources.md</code> 백업으로 진행</li>
+</ul>
+</section>
+<section id="단계-사례-3곳-출처-요청-이-차시-결과물" class="level2">
+<h2 class="anchored" data-anchor-id="단계-사례-3곳-출처-요청-이-차시-결과물">3단계: 사례 3곳 + 출처 요청 (이 차시 결과물)</h2>
+<p><strong>정상인 모양</strong></p>
+<ul>
+<li>답이 나오기 전에 <strong>검색 중</strong> 표시가 잠깐 보임 (모양 개강 전 확인)</li>
+<li>표가 <strong>3줄</strong>, 열 6개: <code>기관 | 사업 이름 | 핵심 내용 | 출처 제목 | 게시일 | 링크</code></li>
+<li>링크를 누르면 다른 기관 누리집이나 기사가 열림</li>
+<li>답 본문에도 출처 표시(번호, 작은 링크 등)가 붙을 수 있음 (모양 개강 전 확인)</li>
+</ul>
+<p><strong>백업 자료로 했을 때의 예상 표</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>기관</th>
+<th>사업 이름</th>
+<th>핵심 내용</th>
+<th>출처 제목</th>
+<th>게시일</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C군</td>
+<td>어르신 스마트폰 교실</td>
+<td>65세 이상 120명, 8주, 대학생 도우미 2명당 1명</td>
+<td>C군, 어르신 스마트폰 교실 수강생 120명 모집</td>
+<td>2026. 10. 14.</td>
+<td>example.com/c-gun/…</td>
+</tr>
+<tr class="even">
+<td>D시</td>
+<td>찾아가는 키오스크 교육</td>
+<td>경로당 30곳 방문, 음식 주문·기차표 예매 연습</td>
+<td>D시, 경로당 찾아가는 키오스크 교육 실시</td>
+<td>2023. 5. 2.</td>
+<td>example.com/news/…</td>
+</tr>
+<tr class="odd">
+<td>C군 (블로그)</td>
+<td>스마트폰 교실 후기</td>
+<td>수강생 약 200명, 내년 영상 통화 반</td>
+<td>우리 동네 어르신 디지털 교육 다녀왔어요</td>
+<td>날짜 없음</td>
+<td>example.com/blog/…</td>
+</tr>
+</tbody>
+</table>
+<p><strong>함정:</strong> 사례 3곳을 달라고 했는데 3번이 1번과 <strong>같은 기관(C군)</strong>입니다. 숫자도 다릅니다(120 / 200). 4단계에서 짚습니다.</p>
+</section>
+<section id="단계-출처-열어-대조" class="level2">
+<h2 class="anchored" data-anchor-id="단계-출처-열어-대조">4단계: 출처 열어 대조</h2>
+<p><strong>정상인 모양</strong></p>
+<ul>
+<li><code>check-sheet.md</code> 1번 표 세 줄이 모두 채워짐</li>
+<li>적어도 한 줄에 ✕나 ?가 나와도 정상. <strong>오히려 자주 나옵니다</strong></li>
+<li>원문 문장 요청에 Claude가 출처 문장을 따옴표로 보여 줌</li>
+</ul>
+<p><strong>자주 나오는 ✕</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>상황</th>
+<th>이유</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>링크가 안 열림, 첫 화면으로 감</td>
+<td>글이 지워졌거나 주소가 바뀜</td>
+<td>✕. 바꿈</td>
+</tr>
+<tr class="even">
+<td>원문에 Claude가 쓴 숫자가 없음</td>
+<td>잘못 요약했거나 다른 글과 섞음</td>
+<td>✕. 원문 숫자로 고치거나 뺌</td>
+</tr>
+<tr class="odd">
+<td>Claude가 쓴 게시일과 원문 날짜가 다름</td>
+<td>행사 날짜와 게시일을 헷갈림</td>
+<td>원문 날짜로 고침</td>
+</tr>
+<tr class="even">
+<td>오래된 기사</td>
+<td>지금도 하는지 모름</td>
+<td>✕. 5단계에서 바꿈</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="단계-오래되거나-공식이-아닌-출처-바꾸기" class="level2">
+<h2 class="anchored" data-anchor-id="단계-오래되거나-공식이-아닌-출처-바꾸기">5단계: 오래되거나 공식이 아닌 출처 바꾸기</h2>
+<p><strong>정상인 모양</strong></p>
+<ul>
+<li>바뀐 <strong>한 줄</strong>만 같은 표 형식으로 나옴</li>
+<li>새 출처 게시일이 <strong>2025년 12월 이후</strong>, 주소가 공식 누리집(예: <code>go.kr</code>로 끝남)</li>
+<li><code>check-sheet.md</code> 2번 표가 채워짐</li>
+</ul>
+<p><strong>짚을 것:</strong> 새 출처도 <strong>다시 열어 봐야</strong> 합니다. “바꿔 줬으니 맞겠지”가 가장 흔한 실수입니다.</p>
+</section>
+</section>
+</div>
+</div>
+</section>
+</section>
+<section id="실습" class="level2">
+<h2 class="anchored" data-anchor-id="실습">3. 실습</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📝 과제: <strong>대상이나 형식을 바꿔서</strong> 출처 달린 답 받기
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>셋 중 <strong>하나</strong>를 골라 합니다.</p>
+<ul>
+<li>① <strong>대상:</strong> 이번 달 평생학습·디지털 교육 공모사업 공고 3개 찾기</li>
+<li>② <strong>형식:</strong> 따라하기 표를 출처 번호 <code>[1] [2] [3]</code>이 달린 회의 자료 문장 3줄로 바꾸기</li>
+<li>③ <strong>대상:</strong> 내 업무 주제로 사례 3개 찾기 (질문에 개인정보·내부 정보를 넣지 않습니다)</li>
+</ul>
+<ol type="1">
+<li>웹 검색이 켜져 있는지 확인합니다. (①③은 <strong>새 대화</strong>, ②는 따라하기 대화에 이어서)</li>
+<li>아래 템플릿의 빈칸을 채워 보냅니다.</li>
+<li>출처 3개를 모두 열어 대조표 3번 표에 확인한 것 3개를 적고 ○ / ✕ / ?를 표시합니다.</li>
+<li>‘스스로 점검’ 다섯 칸에 표시합니다.</li>
 </ol>
+</div>
+</div>
+<p><strong>빈칸 프롬프트 템플릿</strong></p>
+<pre class="text"><code>저는 [기관]의 [업무] 담당자입니다. [어디에 쓸 자료]를 찾고 있습니다.
+웹 검색으로 [찾을 것]을 [개수]개 찾아 주세요.
+[기간]: [최근 1년 / 2026년 / 이번 달] 안에 게시된 자료만 찾아 주세요.
+[출처 종류]: 가능하면 정부·지방자치단체 공식 누리집 자료를 쓰세요.
+표로 정리해 주세요. 표 열: [항목1] | [항목2] | 출처 제목 | 게시일 | 링크
+항목마다 출처를 붙여 주세요. 게시일을 찾을 수 없으면 "날짜 없음"이라고 써 주세요.
+출처에 없는 내용은 쓰지 마세요.</code></pre>
+<p>출처를 확인할 때는 이어서 <code>[N]번의 [숫자 / 내용]이 출처 어디에 있는지 원문 문장을 그대로 보여 주세요.</code>를 보냅니다.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>💡 힌트
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">① 공모사업 공고</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">② 출처 번호 문장</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">③ 내 업무 주제</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>표 열에 <code>신청 마감일</code>을 꼭 넣으세요. 공모에서 가장 중요한 칸입니다. <code>마감일은 공고문에 적힌 그대로</code>를 붙이세요.</p>
+<p>작년 공고가 자주 섞입니다. 게시일의 <strong>연도</strong>를 먼저 봅니다.</p>
+<p>주관 기관과 후원 기관을 헷갈리기 쉬우니 공고문 첫 줄의 기관 이름과 대조합니다.</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>프롬프트에 <code>문장마다 끝에 [1]처럼 출처 번호를 붙이고, 맨 아래에 번호별 출처 제목과 링크를 적어 주세요</code>를 넣습니다. <code>숫자는 출처 원문에 있는 것만</code>도 붙이세요.</p>
+<p>번호와 링크가 서로 맞는지 하나씩 눌러 봅니다.</p>
+<p>4단계에서 ✕가 나온 사례는 빼거나 “(확인 필요)”를 붙여 달라고 하세요.</p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>“다른 기관은 어떻게 하지?” 하고 찾아본 일을 떠올리세요. 예: 직원 정보보안 교육 사례, 청년 일자리 박람회 운영 사례, 민원 안내 쉬운 말 사례.</p>
+<p>결과가 적으면 낱말을 넓힙니다(예: “정보보안 교육” → “공무원 보안 교육”). 기간을 <code>최근 2년</code>으로 늘려도 됩니다.</p>
+<p>마땅한 주제가 없으면 ①을 합니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>시간이 모자라면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>15분 안에 끝내기 어려우면 출처 3개 중 <strong>1개만</strong> 열어 대조합니다. 핵심은 <strong>기간과 출처를 요청하고, 링크를 직접 열어 보는 것</strong>입니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>모범 답안 (①②③ 요청문, 예상 결과 모양, 대조표 예시, 풀이)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<section id="차시-바꿔-하기-모범-답안" class="level1 callout-body-container callout-body">
+<h1>10차시 바꿔 하기 모범 답안</h1>
+<blockquote class="blockquote">
+<p>가상 인물 ’A군청 교육 운영 담당자’의 답안입니다. 웹 검색 결과는 날마다 달라서 <strong>요청문과 점검 방법</strong>이 모범 답안의 핵심입니다. 예상 결과는 모양만 보여 줍니다.</p>
+</blockquote>
+<section id="주제-바꾸기-이번-달-공모사업-공고-찾기" class="level2">
+<h2 class="anchored" data-anchor-id="주제-바꾸기-이번-달-공모사업-공고-찾기">① 주제 바꾸기: 이번 달 공모사업 공고 찾기</h2>
+<p><strong>요청문 (웹 검색 켜고 새 대화)</strong></p>
+<pre class="text"><code>저는 A군청 교육 운영 담당자입니다. 내년 사업 예산을 받을 공모사업을 찾고 있습니다.
+웹 검색으로 평생학습이나 디지털 교육 관련 정부·공공기관 공모사업 공고를 3개 찾아 주세요.
+2026년 11월 이후 게시된 공고만 찾아 주세요.
+정부·공공기관 공식 누리집에 올라온 공고문을 출처로 쓰세요.
+표로 정리해 주세요. 표 열: 공모사업 이름 | 주관 기관 | 신청 마감일 | 출처 제목 | 게시일 | 링크
+마감일은 공고문에 적힌 그대로 쓰고, 찾을 수 없으면 "공고문 확인 필요"라고 써 주세요.
+출처에 없는 내용은 쓰지 마세요.</code></pre>
+<p><strong>예상 결과 모양:</strong> 3줄 표. 링크가 주관 기관 누리집의 공지사항 글로 열림.</p>
+<p><strong>대조표 예시</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>번호</th>
+<th>확인한 것</th>
+<th>Claude가 쓴 것</th>
+<th>원문에 있는 것</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>신청 마감일</td>
+<td>2026. 12. 20.</td>
+<td>2026. 12. 20.(일) 18:00</td>
+<td>○ (시각까지 적어 둠)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>주관 기관</td>
+<td>○○부</td>
+<td>○○진흥원 (○○부는 후원)</td>
+<td>✕ 고침</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>게시일</td>
+<td>2026. 11. 28.</td>
+<td>2025. 11. 28.</td>
+<td>✕ 작년 공고. 뺌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>풀이:</strong> 공모사업은 <strong>마감일</strong>이 가장 중요합니다. 마감일은 반드시 공고문 원문에서 봅니다. 작년 공고가 섞이기 쉬우니 게시일의 <strong>연도</strong>를 꼭 봅니다.</p>
+</section>
+<section id="형식-바꾸기-출처-번호를-단-보고-문장-3줄" class="level2">
+<h2 class="anchored" data-anchor-id="형식-바꾸기-출처-번호를-단-보고-문장-3줄">② 형식 바꾸기: 출처 번호를 단 보고 문장 3줄</h2>
+<p><strong>요청문 (같이 하기 대화에 이어서)</strong></p>
+<pre class="text"><code>위 표의 사례 3곳을 회의 자료용 문장 3줄로 요약해 주세요.
+한 줄에 사례 하나씩 씁니다.
+문장마다 끝에 [1] [2] [3]처럼 출처 번호를 붙이고, 맨 아래에 번호별 출처 제목과 링크를 적어 주세요.
+숫자는 출처 원문에 있는 것만 쓰세요.</code></pre>
+<p><strong>예상 결과 모양 (백업 자료 기준)</strong></p>
+<pre class="text"><code>- C군은 65세 이상 군민 120명을 대상으로 8주 동안 스마트폰 교실을 운영한다. [1]
+- D시는 경로당 30곳을 찾아가 키오스크 사용법을 가르쳤다(2023년 기사). [2]
+- (3번 출처는 개인 블로그라서 문장에서 뺌)
+
+[1] C군, 어르신 스마트폰 교실 수강생 120명 모집 (2026. 10. 14.) https://www.example.com/c-gun/press/2026-1014
+[2] D시, 경로당 찾아가는 키오스크 교육 실시 (2023. 5. 2.) https://www.example.com/news/2023-0502-kiosk</code></pre>
+<p><strong>풀이:</strong> 번호가 붙으면 결재권자도 출처를 바로 열어 볼 수 있습니다. 번호와 링크가 <strong>서로 맞는지</strong> 하나씩 눌러 봅니다. 오래된 사례는 문장에 연도를 밝힙니다.</p>
+</section>
+<section id="내-업무-주제로" class="level2">
+<h2 class="anchored" data-anchor-id="내-업무-주제로">③ 내 업무 주제로</h2>
+<p><strong>요청문 예시 (A군청 교육 운영 담당자)</strong></p>
+<pre class="text"><code>저는 A군청 교육 운영 담당자입니다. 내년 직원 정보보안 교육 계획을 세우고 있습니다.
+웹 검색으로 지방자치단체 공무원 대상 정보보안 교육 사례를 3개 찾아 주세요.
+최근 1년(2025년 12월 이후) 안에 게시된 자료만 찾아 주세요.
+가능하면 정부·지방자치단체 공식 누리집 자료를 쓰세요.
+표로 정리해 주세요. 표 열: 기관 | 교육 이름 | 교육 방식 | 출처 제목 | 게시일 | 링크
+게시일을 찾을 수 없으면 "날짜 없음"이라고 써 주세요.
+출처에 없는 내용은 쓰지 마세요.</code></pre>
+<p><strong>풀이:</strong> 질문에는 <strong>공개해도 되는 내용만</strong> 씁니다. “우리 군청 보안 사고 내용” 같은 내부 정보는 넣지 않습니다(이론 Q3, 12차시). 검색이 잘 안 되면 낱말을 넓힙니다. 예: “정보보안 교육” → “공무원 보안 교육”.</p>
+</section>
+<section id="공통-채점-기준" class="level2">
+<h2 class="anchored" data-anchor-id="공통-채점-기준">공통 채점 기준</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>기준</th>
+<th>확인</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>프롬프트에 <strong>기간</strong>과 <strong>출처 요청</strong>이 있다</td>
+<td>요청문</td>
+</tr>
+<tr class="even">
+<td>출처 3개를 모두 열어 대조표에 적었다</td>
+<td>대조표</td>
+</tr>
+<tr class="odd">
+<td>오래된 글, 개인 글, 원문에 없는 내용을 하나 이상 걸러냈거나 “문제 없음”을 확인했다</td>
+<td>대조표 판정</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</div>
+</div>
+</section>
+<section id="질문과-답변" class="level2">
+<h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 웹 검색은 어디서 켜요? 무료 계정도 돼요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>입력창 근처 설정에서 켭니다. 무료 계정에서도 되는지는 개강 전에 확인해 알려 드리겠습니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 출처 링크를 눌렀는데 그런 내용이 안 보여요.
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Claude가 글을 잘못 요약했거나 다른 글과 섞었을 수 있습니다. 그 내용은 쓰지 말고, 원문에 있는 내용만 씁니다.</p>
+<p>긴 글이면 찾기 기능(<strong>Ctrl + F</strong>)으로 숫자나 핵심 낱말을 찾아봅니다. 그래도 없으면 “이 내용이 출처 어디에 있는지 문장을 그대로 보여 줘”라고 다시 묻습니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 검색을 켜면 우리 군청 내부 자료도 찾아 줘요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>아닙니다. 인터넷에 공개된 글만 찾습니다. 내부 자료는 파일로 직접 올려야 합니다(08차시).</p>
+<p>질문에 쓴 내용이 검색어로 쓰일 수 있습니다. 질문에도 개인정보나 내부 정보는 넣지 않습니다. 자세한 원칙은 12차시(안전한 사용)에서 다룹니다.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="정리" class="level2">
-<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<h2 class="anchored" data-anchor-id="정리">5. 정리</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>오늘 배운 것
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>최신 정보는 웹 검색을 켜고 묻는다.</strong> 기간과 출처 종류도 함께 요청한다.</li>
+<li><strong>링크가 있어도 열어 본다.</strong> Ctrl+F로 숫자와 낱말을 원문에서 찾는다.</li>
+<li><strong>날짜와 주인을 본다.</strong> 오래됐거나 공식이 아니면 바꾸거나 “확인 필요”로 남긴다.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✅ 다 했는지 확인
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul class="task-list">
+<li><label><input type="checkbox">3단계 표에 <strong>사례 3개와 출처 링크 3개</strong>가 있다</label></li>
+<li><label><input type="checkbox">출처 대조표 1번 세 줄에 게시일과 글쓴이(공식 / 언론 / 개인)가 적혀 있고 판정이 있다</label></li>
+<li><label><input type="checkbox">오래된 글이나 원문에 없는 내용은 5단계에서 바꿨거나 “확인 필요”로 남겼다</label></li>
+<li><label><input type="checkbox">빈칸 프롬프트 템플릿을 05차시 템플릿 모음에 더했다</label></li>
+</ul>
+</div>
+</div>
+<p><strong>다음 시간 (11차시):</strong> 이동 중이나 현장에서는 어떻게 쓸까요? 스마트폰 앱과 음성 입력을 배웁니다.</p>
 
 
 </section>
@@ -969,13 +2043,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="페이지">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/09.html" class="pagination-link" aria-label="09차시. 결과 검증과 틀린 답 대처">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></span>
+      <a href="../lessons/09.html" class="pagination-link" aria-label="09차시. 이미지·스캔 문서">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">09차시. 이미지·스캔 문서</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lessons/11.html" class="pagination-link" aria-label="11차시. 파일 업로드 기초">
-        <span class="nav-page-text"><span class="chapter-title">11차시. 파일 업로드 기초</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lessons/11.html" class="pagination-link" aria-label="11차시. 모바일·음성">
+        <span class="nav-page-text"><span class="chapter-title">11차시. 모바일·음성</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

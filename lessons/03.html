@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>03차시. 첫 대화와 대화 관리 – Claude 현장 실무 활용 - 초급</title>
+<title>03차시. 사용 환경 – Claude 현장 실무 활용 - 초급</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,6 +76,9 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "검색"
   }
 }</script>
+<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -90,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/03.html"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/03.html"><span class="chapter-title">03차시. 사용 환경</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="검색" onclick="window.quartoOpenSearch();">
@@ -129,73 +132,57 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. AI와 Claude 이해하기</span></a>
+  <a href="../lessons/01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">01차시. 생성형 AI 이해</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></a>
+  <a href="../lessons/02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">02차시. Claude 소개</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a>
+  <a href="../lessons/03.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">03차시. 사용 환경</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></a>
+  <a href="../lessons/04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 웹, 데스크톱, 모바일 앱</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">2부. 프롬프트 기초</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 좋은 질문의 구조: 역할, 맥락, 작업, 형식</span></a>
+  <a href="../lessons/05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">05차시. 프롬프트 기초 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 예시를 주는 질문</span></a>
+  <a href="../lessons/06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">06차시. 프롬프트 반복 훈련 ①</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 단계별 요청과 이어서 묻기</span></a>
+  <a href="../lessons/07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">07차시. 프롬프트 반복 훈련 ②</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 결과 검증과 틀린 답 대처</span></a>
+  <a href="../lessons/08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">08차시. 파일 다루기</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 실습: 업무 메일과 보고서 초안</span></a>
+  <a href="../lessons/09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">09차시. 이미지·스캔 문서</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-3-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 파일 업로드 기초</span></a>
+  <a href="../lessons/10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10차시. 웹 검색</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lessons/11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11차시. 모바일·음성</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -203,6 +190,14 @@ ul.task-list li input[type="checkbox"] {
   <a href="../lessons/12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12차시. 문서 요약과 비교</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">3부. 파일과 자료</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13차시. 이미지와 표 읽기</span></a>
@@ -222,10 +217,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-4-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">4부. 웹 검색과 리서치</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/16.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16차시. 웹 검색과 출처 확인</span></a>
@@ -255,10 +250,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-5-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">5부. 결과물 만들기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/21.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21차시. 아티팩트 이해하기</span></a>
@@ -288,10 +283,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-6-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">6부. 나에게 맞추기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/26.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">26차시. 지침(Instructions)과 응답 스타일</span></a>
@@ -321,10 +316,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-7-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">7부. 확장 기능 맛보기</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/31.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">31차시. 커넥터로 앱 연결하기</span></a>
@@ -354,10 +349,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">8부. 현장 실무 종합</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lessons/36.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">36차시. 현장 실무 1: 사무와 행정</span></a>
@@ -395,20 +390,37 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">목차</h2>
    
   <ul>
-  <li><a href="#핵심-개념" id="toc-핵심-개념" class="nav-link active" data-scroll-target="#핵심-개념">핵심 개념</a></li>
-  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">따라하기</a></li>
-  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">실습</a></li>
-  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">질문과 답변</a></li>
-  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">정리</a></li>
+  <li><a href="#이론-쉽게-이해하기" id="toc-이론-쉽게-이해하기" class="nav-link active" data-scroll-target="#이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</a>
+  <ul class="collapse">
+  <li><a href="#비유로-이해하기" id="toc-비유로-이해하기" class="nav-link" data-scroll-target="#비유로-이해하기">비유로 이해하기</a></li>
+  <li><a href="#그림으로-보기" id="toc-그림으로-보기" class="nav-link" data-scroll-target="#그림으로-보기">그림으로 보기</a></li>
+  <li><a href="#어디서-쓸까요" id="toc-어디서-쓸까요" class="nav-link" data-scroll-target="#어디서-쓸까요">어디서 쓸까요?</a></li>
+  <li><a href="#현장에서-왜-필요한가" id="toc-현장에서-왜-필요한가" class="nav-link" data-scroll-target="#현장에서-왜-필요한가">현장에서 왜 필요한가</a></li>
+  <li><a href="#재생성과-수정-언제-쓸까요" id="toc-재생성과-수정-언제-쓸까요" class="nav-link" data-scroll-target="#재생성과-수정-언제-쓸까요">재생성과 수정, 언제 쓸까요?</a></li>
+  <li><a href="#용어-풀이" id="toc-용어-풀이" class="nav-link" data-scroll-target="#용어-풀이">용어 풀이</a></li>
+  <li><a href="#이해-확인-퀴즈" id="toc-이해-확인-퀴즈" class="nav-link" data-scroll-target="#이해-확인-퀴즈">이해 확인 퀴즈</a></li>
+  </ul></li>
+  <li><a href="#따라하기" id="toc-따라하기" class="nav-link" data-scroll-target="#따라하기">2. 따라하기</a>
+  <ul class="collapse">
+  <li><a href="#단계.-pc-웹에서-대화-시작하기-3분" id="toc-단계.-pc-웹에서-대화-시작하기-3분" class="nav-link" data-scroll-target="#단계.-pc-웹에서-대화-시작하기-3분">1단계. PC 웹에서 대화 시작하기 (3분)</a></li>
+  <li><a href="#단계.-답-다시-받기-재생성-3분" id="toc-단계.-답-다시-받기-재생성-3분" class="nav-link" data-scroll-target="#단계.-답-다시-받기-재생성-3분">2단계. 답 다시 받기 (재생성, 3분)</a></li>
+  <li><a href="#단계.-질문-고치기-수정-5분" id="toc-단계.-질문-고치기-수정-5분" class="nav-link" data-scroll-target="#단계.-질문-고치기-수정-5분">3단계. 질문 고치기 (수정, 5분)</a></li>
+  <li><a href="#단계.-휴대폰-앱-설치로그인-6분" id="toc-단계.-휴대폰-앱-설치로그인-6분" class="nav-link" data-scroll-target="#단계.-휴대폰-앱-설치로그인-6분">4단계. 휴대폰 앱 설치·로그인 (6분)</a></li>
+  <li><a href="#단계.-휴대폰에서-이어-쓰기-4분" id="toc-단계.-휴대폰에서-이어-쓰기-4분" class="nav-link" data-scroll-target="#단계.-휴대폰에서-이어-쓰기-4분">5단계. 휴대폰에서 이어 쓰기 (4분)</a></li>
+  <li><a href="#단계.-pc에서-공유하고-끄기-4분" id="toc-단계.-pc에서-공유하고-끄기-4분" class="nav-link" data-scroll-target="#단계.-pc에서-공유하고-끄기-4분">6단계. PC에서 공유하고 끄기 (4분)</a></li>
+  </ul></li>
+  <li><a href="#실습" id="toc-실습" class="nav-link" data-scroll-target="#실습">3. 실습</a></li>
+  <li><a href="#질문과-답변" id="toc-질문과-답변" class="nav-link" data-scroll-target="#질문과-답변">4. 질문과 답변</a></li>
+  <li><a href="#정리" id="toc-정리" class="nav-link" data-scroll-target="#정리">5. 정리</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/03.html"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="사이트 이동 경로"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lessons/01.html">1부. 시작하기</a></li><li class="breadcrumb-item"><a href="../lessons/03.html"><span class="chapter-title">03차시. 사용 환경</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">03차시. 첫 대화와 대화 관리</span></h1>
+<h1 class="title"><span class="chapter-title">03차시. 사용 환경</span></h1>
 </div>
 
 
@@ -425,24 +437,298 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-empty-content callout-titled">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>학습목표
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>웹·PC 앱·휴대폰 앱의 차이와 쓰임</li>
+<li>답 다시 받기(재생성)와 질문 고치기(수정)</li>
+<li>대화 공유하고 끄기</li>
+</ul>
+</div>
+</div>
+<section id="이론-쉽게-이해하기" class="level2">
+<h2 class="anchored" data-anchor-id="이론-쉽게-이해하기">1. 이론: 쉽게 이해하기</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>한 문장으로
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude는 <strong>PC 화면, PC 앱, 휴대폰 앱 어디서든 같은 계정으로 열어 쓰는 대화창</strong>입니다.</p>
+</div>
+</div>
+<section id="비유로-이해하기" class="level3">
+<h3 class="anchored" data-anchor-id="비유로-이해하기">비유로 이해하기</h3>
+<p><strong>업무 메일함</strong>을 떠올려 보세요.</p>
+<ul>
+<li><strong>어디서 열어도 같은 메일함:</strong> 사무실 PC든 휴대폰이든, 같은 계정이면 같은 메일이 보입니다. Claude의 대화 목록도 같습니다.</li>
+<li><strong>고쳐 쓰기(수정):</strong> 쓴 글이 마음에 안 들면 고쳐서 다시 보냅니다.</li>
+<li><strong>전달(공유):</strong> 메일을 전달하면 <strong>전달한 순간까지의 내용</strong>만 갑니다. 그 뒤에 오간 메일은 가지 않습니다. Claude의 공유도 같습니다.</li>
+</ul>
+<div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">노트</span>## 학습 목표
+<span class="screen-reader-only">주의</span>이 비유가 틀리는 지점
 </div>
 </div>
 <div class="callout-body-container callout-body">
+<p>보낸 메일은 회수하기 어렵습니다. Claude는 <strong>앞에 보낸 질문을 고쳐 다시 보낼 수 있고</strong>, 공유 링크도 <strong>나중에 끌 수 있습니다.</strong></p>
+</div>
+</div>
+</section>
+<section id="그림으로-보기" class="level3">
+<h3 class="anchored" data-anchor-id="그림으로-보기">그림으로 보기</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
 
+<pre class="mermaid mermaid-js">flowchart LR
+    W["웹&lt;br&gt;(브라우저에서 claude.ai)"] --&gt; A
+    D["PC 앱&lt;br&gt;(데스크톱)"] --&gt; A
+    M["휴대폰 앱&lt;br&gt;(모바일)"] --&gt; A
+    A["같은 계정으로 로그인&lt;br&gt;같은 대화 목록"] --&gt; B["대화 하나 열기"]
+    B --&gt; E["질문 고치기&lt;br&gt;(수정)"]
+    B --&gt; R["답 다시 받기&lt;br&gt;(재생성)"]
+    B --&gt; S["링크로 보여 주기&lt;br&gt;(공유)"]
+</pre>
+</div>
+<p></p></figure><p></p>
 </div>
 </div>
-<section id="핵심-개념" class="level2">
-<h2 class="anchored" data-anchor-id="핵심-개념">핵심 개념</h2>
+</div>
+</section>
+<section id="어디서-쓸까요" class="level3">
+<h3 class="anchored" data-anchor-id="어디서-쓸까요">어디서 쓸까요?</h3>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>🌐 웹 (claude.ai)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>설치 없이 바로 씁니다. <strong>이 과정의 기본</strong>입니다.</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>💻 PC 앱
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>자주 쓰는 사람에게 편합니다. 설치는 <strong>기관 승인 먼저</strong>입니다.</p>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📱 휴대폰 앱
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>현장·출장 중에 이어서 볼 때 씁니다.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="현장에서-왜-필요한가" class="level3">
+<h3 class="anchored" data-anchor-id="현장에서-왜-필요한가">현장에서 왜 필요한가</h3>
+<p>A군청 교육 운영 담당자가 사무실 PC에서 행사 안내문 초안을 받았습니다. 첫 답은 너무 딱딱했습니다.</p>
+<ul>
+<li>새 대화를 열지 않고 <strong>질문을 고쳐</strong> 다시 받았습니다.</li>
+<li>오후에 행사장 점검을 나가서 <strong>휴대폰 앱</strong>으로 같은 대화를 열어 장소를 고쳤습니다.</li>
+<li>돌아와서 PC에서 <strong>공유 링크</strong>를 만들어 팀장에게 보냈습니다. 보내기 전에 개인정보가 없는지 먼저 확인했습니다.</li>
+</ul>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>꼭 기억할 3가지
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>같은 계정이면 어디서 열어도 같은 대화다.</strong> 수업은 웹으로 한다.</li>
+<li><strong>답이 마음에 안 들면 고치거나 다시 받는다.</strong> 질문을 고쳐도 앞 내용은 남는다. 다시 받기 전에는 앞 답을 메모해 둔다.</li>
+<li><strong>공유 링크는 링크를 가진 사람이 본다.</strong> 공유한 순간까지만 보인다. 개인정보가 든 대화는 공유하지 않는다.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="재생성과-수정-언제-쓸까요" class="level3">
+<h3 class="anchored" data-anchor-id="재생성과-수정-언제-쓸까요">재생성과 수정, 언제 쓸까요?</h3>
+<div class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>↻ 재생성 (답 다시 받기)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>같은 질문으로 답을 <strong>다시</strong> 받습니다.</li>
+<li>내용은 괜찮은데 <strong>표현만</strong> 바꾸고 싶을 때</li>
+<li>⚠️ 앞 답은 다시 볼 수 없습니다. <strong>미리 메모</strong>하세요.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✏️ 수정 (질문 고치기)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>앞에 보낸 질문을 <strong>고쳐서</strong> 다시 보냅니다.</li>
+<li><strong>조건을 바꾸고</strong> 싶을 때</li>
+<li>앞 답은 <strong>다른 버전으로 남습니다.</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="용어-풀이" class="level3">
+<h3 class="anchored" data-anchor-id="용어-풀이">용어 풀이</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>용어</th>
+<th>쉬운 말</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>웹</td>
+<td>프로그램 설치 없이 인터넷 창(브라우저)에서 쓰는 방식</td>
+</tr>
+<tr class="even">
+<td>데스크톱 앱</td>
+<td>PC에 설치해서 쓰는 Claude 프로그램</td>
+</tr>
+<tr class="odd">
+<td>모바일 앱</td>
+<td>휴대폰에 설치해서 쓰는 Claude 앱</td>
+</tr>
+<tr class="even">
+<td>수정</td>
+<td>앞에 보낸 질문을 고쳐 다시 보내는 것. 앞 답은 다른 버전으로 남음</td>
+</tr>
+<tr class="odd">
+<td>재생성</td>
+<td>같은 질문으로 답을 다시 받는 것 (답변 아래 ↻ 아이콘). 앞 답은 다시 볼 수 없음</td>
+</tr>
+<tr class="even">
+<td>공유 링크</td>
+<td>대화를 남에게 보여 주는 주소. 공유한 순간의 모습(스냅숏)만 보임</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="이해-확인-퀴즈" class="level3">
+<h3 class="anchored" data-anchor-id="이해-확인-퀴즈">이해 확인 퀴즈</h3>
+<ol type="1">
+<li>질문을 고쳐 다시 보냈다. 처음 받은 답은 지워졌는가? (예 / 아니오)</li>
+<li>오전에 대화를 공유하고, 오후에 같은 대화에서 내용을 더 썼다. 링크를 받은 팀장은 오후 내용도 보는가? (예 / 아니오)</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>정답 보기
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>아니오.</strong> 다른 버전으로 남습니다. 앞 내용을 잃지 않고 다른 방향을 시험해 볼 수 있습니다.</li>
+<li><strong>아니오.</strong> 공유한 순간까지만 보입니다. 오후 내용까지 보여 주려면 공유를 다시 업데이트합니다.</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📎 출처·확인일 (2026-12-04 확인)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>PC 앱 설치, 사양(윈도 10 이상, macOS 13 이상), 내려받는 곳(claude.ai/download): 도움말 <a href="https://support.claude.com/en/articles/10065433-install-claude-desktop">Install Claude Desktop</a></li>
+<li>휴대폰 앱(아이폰·안드로이드): 도움말 <a href="https://support.claude.com/en/articles/9266462-install-claude-for-ios">Install Claude for iOS</a>, <a href="https://support.claude.com/en/articles/9612887-install-claude-for-android">Install Claude for Android</a></li>
+<li>여러 기기에서 같은 이메일로 로그인: 도움말 <a href="https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account">Log in to your Claude account</a></li>
+<li>앞 질문을 고치면 다른 버전이 생기고 이전 내용은 남음: 도움말 <a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">What are artifacts and how do I use them?</a> (“Edit and iterate”)</li>
+<li>공유(오른쪽 위 공유 버튼, 공유한 순간까지만 보임, 첨부 파일은 안 보임, 나중에 끌 수 있음, 휴대폰 앱에서는 아직 공유 안 됨, Team·Enterprise는 기본적으로 기관 안에서만 공유): 도움말 <a href="https://support.claude.com/en/articles/10593882-share-and-unshare-chats">Share and unshare chats</a>, <a href="https://support.claude.com/en/articles/16762437-public-links-for-shared-chats">Public links for shared chats</a>, <a href="https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people">Share a chat with specific people</a></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="따라하기" class="level2">
-<h2 class="anchored" data-anchor-id="따라하기">따라하기</h2>
+<h2 class="anchored" data-anchor-id="따라하기">2. 따라하기</h2>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -453,39 +739,422 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다.</p>
+<p>메뉴 이름이나 위치는 업데이트로 바뀔 수 있습니다. 화면이 다르면 강사에게 알려 주세요.</p>
 </div>
 </div>
+<section id="단계.-pc-웹에서-대화-시작하기-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-pc-웹에서-대화-시작하기-3분">1단계. PC 웹에서 대화 시작하기 (3분)</h3>
+<p>📥 <a href="../assets/03/sample-event-info.txt" download="sample-event-info.txt">행사 정보 내려받기</a> (강사가 메신저로 보내 준 내용을 써도 됩니다)</p>
 <ol type="1">
-<li></li>
+<li>브라우저에서 <code>claude.ai</code>에 접속해 <strong>새 대화</strong>를 엽니다.</li>
+<li>아래 문장을 입력하고, <strong>Shift + Enter</strong>로 줄을 바꿔 행사 정보를 붙여 넣은 뒤 보냅니다.</li>
 </ol>
-</section>
-<section id="실습" class="level2">
-<h2 class="anchored" data-anchor-id="실습">실습</h2>
-</section>
-<section id="질문과-답변" class="level2">
-<h2 class="anchored" data-anchor-id="질문과-답변">질문과 답변</h2>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<pre class="text"><code>저는 A군청 교육 운영 담당자입니다. 아래 행사 정보를 보고 군민에게 보낼 안내 문자를 써 주세요. 조건: 100자 이내.</code></pre>
+<p><strong>✅ 확인:</strong> 안내 문자 1개가 보이고, 왼쪽(또는 메뉴) 대화 목록에 새 대화가 1개 생긴다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">힌트</span>Q.
+<span class="screen-reader-only">경고</span>막히면
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="A">
-<li></li>
+<ul>
+<li><strong>행사 정보를 안 붙이고 보냈어요:</strong> 날짜·장소를 지어냅니다. 새 대화로 다시 보냅니다.</li>
+<li><strong>로그인이 풀려 있어요:</strong> 02차시에 만든 계정으로 다시 로그인합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-답-다시-받기-재생성-3분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-답-다시-받기-재생성-3분">2단계. 답 다시 받기 (재생성, 3분)</h3>
+<ol type="1">
+<li>첫 답의 <strong>첫 문장을 메모</strong>해 둡니다.</li>
+<li>답변 아래 <strong>↻ 아이콘</strong>을 1번 누릅니다.</li>
+<li>새 답의 첫 문장과 비교합니다.</li>
 </ol>
+<p><strong>✅ 확인:</strong> 같은 질문인데 문구가 다른 새 답이 보인다.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+중요
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>재생성하면 <strong>앞 답은 다시 볼 수 없습니다.</strong> 그래서 비교할 문장을 미리 메모합니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>↻ 아이콘이 안 보이면 답변 위에 마우스를 올려 봅니다. 01차시에서 배운 “답이 매번 다르다”를 떠올려 보세요.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-질문-고치기-수정-5분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-질문-고치기-수정-5분">3단계. 질문 고치기 (수정, 5분)</h3>
+<ol type="1">
+<li>내가 보낸 질문에 마우스를 올립니다.</li>
+<li><strong>수정(연필) 아이콘</strong>을 누릅니다.</li>
+<li>질문 끝에 아래 문장을 더해 보냅니다.</li>
+</ol>
+<pre class="text"><code>읽는 사람은 어르신입니다. 존댓말로 쓰고, 문의 전화번호를 꼭 넣어 주세요.</code></pre>
+<p><strong>✅ 확인:</strong> 새 답에 존댓말과 문의 전화번호(000-000-0000)가 들어가 있다. 질문 옆 화살표로 고치기 전 버전도 볼 수 있다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>아래 입력창에 새로 썼어요:</strong> 대화가 이어질 뿐 버전이 생기지 않습니다. 수정 아이콘으로 다시 합니다.</li>
+<li><strong>앞 답이 사라졌어요:</strong> 이전 버전으로 남아 있습니다. 질문 옆 화살표로 돌아가 봅니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-휴대폰-앱-설치로그인-6분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-휴대폰-앱-설치로그인-6분">4단계. 휴대폰 앱 설치·로그인 (6분)</h3>
+<ol type="1">
+<li>앱스토어(아이폰) 또는 Play 스토어(안드로이드)에서 <code>Claude</code>를 검색합니다.</li>
+<li>만든 곳이 <strong>Anthropic</strong>인지 확인하고 설치합니다.</li>
+<li>PC와 <strong>같은 이메일(또는 같은 구글 계정)</strong>으로 로그인합니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 휴대폰 대화 목록에 1단계에서 만든 대화가 보인다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>대화가 안 보여요:</strong> PC와 다른 계정으로 로그인했는지 확인합니다.</li>
+<li><strong>이름이 비슷한 앱이 여러 개예요:</strong> 만든 곳이 Anthropic인지 확인합니다.</li>
+<li><strong>휴대폰이 없거나 설치가 안 돼요:</strong> 옆 사람 화면을 함께 보거나, 휴대폰 브라우저에서 claude.ai에 접속합니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-휴대폰에서-이어-쓰기-4분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-휴대폰에서-이어-쓰기-4분">5단계. 휴대폰에서 이어 쓰기 (4분)</h3>
+<ol type="1">
+<li>휴대폰에서 1단계 대화를 열고 아래 문장을 보냅니다.</li>
+</ol>
+<pre class="text"><code>장소가 3층 배움터 2실로 바뀌었어요. 안내 문자를 다시 써 주세요.</code></pre>
+<ol start="2" type="1">
+<li>PC로 돌아와 브라우저를 <strong>새로고침(F5)</strong>합니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 휴대폰에 장소가 바뀐 문자가 보이고, PC를 새로고침하면 같은 질문과 답이 보인다.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>PC에 안 보여요:</strong> 새로고침(F5)을 합니다.</li>
+<li><strong>휴대폰에서 새 대화를 열어 버렸어요:</strong> 대화 목록에서 1단계 대화를 다시 찾아 엽니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="단계.-pc에서-공유하고-끄기-4분" class="level3">
+<h3 class="anchored" data-anchor-id="단계.-pc에서-공유하고-끄기-4분">6단계. PC에서 공유하고 끄기 (4분)</h3>
+<ol type="1">
+<li>PC에서 대화 오른쪽 위 <strong>공유(Share)</strong> 버튼을 누릅니다.</li>
+<li>공개 링크를 만들고 복사합니다.</li>
+<li>옆 사람이 자기 브라우저에서 링크를 열어 봅니다.</li>
+<li>다시 공유 창에서 <strong>공유 끄기</strong>를 합니다.</li>
+</ol>
+<p><strong>✅ 확인:</strong> 옆 사람 화면에 대화가 보이고, 공유를 끈 뒤에는 그 링크가 열리지 않는다.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+중요
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>실제 업무 대화는 공유하지 않습니다.</strong> 오늘은 가상 내용으로만 공유합니다.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">경고</span>막히면
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>휴대폰에 공유 버튼이 없어요:</strong> 휴대폰 앱은 아직 공유가 안 됩니다. PC에서 합니다.</li>
+<li><strong>붙여 넣은 행사 정보 파일이 안 보여요:</strong> 공유에는 첨부 파일이 안 보입니다. 붙여 넣은 글은 보입니다.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="실습" class="level2">
+<h2 class="anchored" data-anchor-id="실습">3. 실습</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>📝 과제: 자료를 <strong>내 업무 요청</strong>으로 바꿔서 해 보기
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>개인정보·내부 자료는 넣지 않고, 가상으로 바꿔 씁니다.</p>
+<ol type="1">
+<li>아래 템플릿 빈칸을 내 업무로 채워 <strong>PC 웹</strong>에서 보냅니다.</li>
+<li>첫 답의 첫 문장을 메모한 뒤 <strong>재생성</strong>을 1번 하고, 표현이 어떻게 달라졌는지 봅니다.</li>
+<li><strong>수정</strong>으로 질문에 조건을 하나 더합니다.</li>
+<li><strong>휴대폰 앱</strong>에서 같은 대화를 열어 한 가지를 바꿔 달라고 합니다. PC를 새로고침해 같은 내용이 보이는지 확인합니다.</li>
+<li>(선택) PC에서 <strong>공유 링크</strong>를 만들어 옆 사람에게 보여 주고, <strong>공유를 끕니다.</strong></li>
+</ol>
+</div>
+</div>
+<p><strong>빈칸 프롬프트 템플릿</strong></p>
+<pre class="text"><code>저는 [기관·부서] [맡은 업무] 담당자입니다.
+[자료나 상황]을 보고 [보낼 사람]에게 보낼 [안내 메시지·문자·메일]을 써 주세요.
+조건: [분량], 읽는 사람은 [대상], [말투]로.</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>💡 힌트
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>재생성과 수정을 나눠 쓰세요.</strong> 표현만 바꾸고 싶으면 재생성, 조건을 바꾸고 싶으면 수정입니다.</li>
+<li><strong>휴대폰에서는 한 줄로 요청하세요.</strong> 예: <code>날짜가 하루 늦춰졌어요. 다시 써 주세요.</code> 긴 글은 PC에서 씁니다.</li>
+<li><strong>공유 전에 이름·전화번호·내부 자료가 없는지 먼저 보세요.</strong></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>모범 답안 (가상 담당자가 다섯 가지 조작을 해 본 기록)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<section id="모범-답안-바꿔-하기-가상-담당자" class="level1 callout-body-container callout-body">
+<h1>모범 답안: 바꿔 하기 (가상 담당자)</h1>
+<blockquote class="blockquote">
+<p>A군청 교육 운영 담당자(가상)가 한 예시입니다. Claude의 답은 매번 달라서 수강생 결과와 똑같지 않아도 됩니다. <strong>다섯 가지 조작을 다 해 봤는지</strong>를 봅니다.</p>
+</blockquote>
+<section id="채운-프롬프트-pc-웹에서-보냄" class="level2">
+<h2 class="anchored" data-anchor-id="채운-프롬프트-pc-웹에서-보냄">1. 채운 프롬프트 (PC 웹에서 보냄)</h2>
+<blockquote class="blockquote">
+<p>저는 A군청 평생학습센터 강좌 운영 담당자입니다. 다음 주 강사 회의 일정을 보고 강사님들께 보낼 안내 메시지를 써 주세요. 조건: 5줄 이내, 읽는 사람은 외부 강사, 정중한 존댓말로. (회의: 2027년 3월 3일 수요일 오후 3시, 평생학습센터 2층 회의실, 1학기 강좌 일정 확정)</p>
+</blockquote>
+</section>
+<section id="한-일과-결과" class="level2">
+<h2 class="anchored" data-anchor-id="한-일과-결과">2. 한 일과 결과</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>조작</th>
+<th>한 일</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>재생성</td>
+<td>첫 답의 첫 문장을 메모하고 ↻을 1번 누름</td>
+<td>새 답은 인사말이 “안녕하십니까”에서 “강사님, 안녕하세요”로 바뀜</td>
+</tr>
+<tr class="even">
+<td>수정</td>
+<td>질문 끝에 <code>회의 자료는 따로 보내 드린다는 말도 넣어 주세요</code> 추가</td>
+<td>마지막 줄에 자료 안내가 들어감. 앞 답은 이전 버전으로 남아 있음</td>
+</tr>
+<tr class="odd">
+<td>휴대폰에서 이어 쓰기</td>
+<td>휴대폰 앱에서 같은 대화를 열어 <code>회의실이 3층 소회의실로 바뀌었어요. 다시 써 주세요</code> 입력</td>
+<td>장소가 바뀐 메시지. PC로 돌아와 새로고침하니 같은 내용이 보임</td>
+</tr>
+<tr class="even">
+<td>공유 (선택)</td>
+<td>PC에서 공유 링크를 만들고 옆 사람에게 보여 준 뒤 공유 끄기</td>
+<td>옆 사람 화면에 대화가 보였고, 끈 뒤에는 열리지 않음</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="재생성과-수정-언제-쓰나-담당자-메모" class="level2">
+<h2 class="anchored" data-anchor-id="재생성과-수정-언제-쓰나-담당자-메모">3. 재생성과 수정, 언제 쓰나 (담당자 메모)</h2>
+<ul>
+<li>내용은 괜찮은데 <strong>표현만</strong> 바꾸고 싶을 때: 재생성</li>
+<li><strong>조건을 더하거나 바꾸고</strong> 싶을 때: 수정</li>
+</ul>
+</section>
+<section id="점검-기준" class="level2">
+<h2 class="anchored" data-anchor-id="점검-기준">점검 기준</h2>
+<ul>
+<li>한 대화 안에 수정 전·후 두 버전이 있다.</li>
+<li>휴대폰에서 보낸 메시지가 PC 화면에서도 보인다.</li>
+<li>공유했다면 공유를 끄는 것까지 해 봤다. 개인정보가 든 대화는 공유하지 않았다.</li>
+</ul>
+</section>
+</section>
+</div>
+</div>
+</section>
+<section id="질문과-답변" class="level2">
+<h2 class="anchored" data-anchor-id="질문과-답변">4. 질문과 답변</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 사무실 PC에 프로그램을 못 깔아요. 수업 들을 수 있어요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>네. 이 과정은 설치가 필요 없는 <strong>웹(claude.ai)</strong>으로 진행합니다. PC 앱 설치는 기관 정보화 부서의 승인이 먼저입니다. 웹과 PC 앱 모두 같은 계정, 같은 대화로 씁니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 공유 링크를 보내면 아무나 볼 수 있어요?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>공개 링크는 <strong>링크를 가진 사람이면 누구나</strong> 봅니다. 계정이 없어도 보입니다. 그래서 개인정보나 내부 자료가 든 대화는 공유하지 않습니다.</p>
+<p>특정 이메일 주소에만 보여 주는 방법도 있습니다. 이때는 받는 사람이 Claude 계정(무료 가능)으로 로그인해야 합니다. 받은 사람은 보기만 하고 이어서 대화하지는 못합니다.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">힌트</span>Q. 휴대폰에서는 공유 버튼이 안 보여요.
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>정상입니다. 휴대폰 앱에서는 아직 공유가 안 됩니다. PC(웹이나 PC 앱)에서 공유합니다.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="정리" class="level2">
-<h2 class="anchored" data-anchor-id="정리">정리</h2>
+<h2 class="anchored" data-anchor-id="정리">5. 정리</h2>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">중요</span>오늘 배운 것
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>같은 계정이면 웹·PC 앱·휴대폰 어디서든 같은 대화</strong>가 보인다.</li>
+<li><strong>표현만 바꾸려면 재생성, 조건을 바꾸려면 수정.</strong> 재생성 전에는 앞 답을 메모한다.</li>
+<li><strong>공유는 공유한 순간까지만</strong> 보인다. 개인정보가 든 대화는 공유하지 않고, 다 보면 끈다.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>✅ 다 했는지 확인
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul class="task-list">
+<li><label><input type="checkbox">한 대화 안에 <strong>수정 전·후 두 버전</strong>이 있다</label></li>
+<li><label><input type="checkbox"><strong>휴대폰에서 보낸 메시지가 PC 화면에도</strong> 보인다</label></li>
+<li><label><input type="checkbox">공유를 했다면 <strong>공유 끄기</strong>까지 했다</label></li>
+</ul>
+</div>
+</div>
+<p><strong>다음 시간 (04차시):</strong> 고치는 법은 배웠습니다. 처음부터 원하는 답을 받으려면 어떻게 물어야 할까요? 프롬프트 기초를 배웁니다.</p>
 
 
 </section>
@@ -969,13 +1638,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="페이지">
   <div class="nav-page nav-page-previous">
-      <a href="../lessons/02.html" class="pagination-link" aria-label="02차시. 가입, 요금제, 화면 둘러보기">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">02차시. 가입, 요금제, 화면 둘러보기</span></span>
+      <a href="../lessons/02.html" class="pagination-link" aria-label="02차시. Claude 소개">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">02차시. Claude 소개</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lessons/04.html" class="pagination-link" aria-label="04차시. 모델 선택과 사용량 한도">
-        <span class="nav-page-text"><span class="chapter-title">04차시. 모델 선택과 사용량 한도</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lessons/04.html" class="pagination-link" aria-label="04차시. 프롬프트 기초 ①">
+        <span class="nav-page-text"><span class="chapter-title">04차시. 프롬프트 기초 ①</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
