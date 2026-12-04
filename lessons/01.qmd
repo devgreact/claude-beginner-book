@@ -1,4 +1,4 @@
-# 01차시. AI와 Claude 이해하기
+# 01차시. 생성형 AI 이해
 
 ::: {.callout-note appearance="simple" icon=false}
 ## 학습목표
